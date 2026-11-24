@@ -82,6 +82,17 @@ dashboard with an offer per segment, and hands off to the user's own sender
 behind a dry-run/confirm gate. Its state (`brief.md`, `cohorts/`,
 `campaigns.md`) is product-specific and gitignored.
 
+**[capcut-edit](skills/capcut-edit/SKILL.md)** is the editing step for
+person-on-camera videos when the final cut happens in CapCut desktop: the
+agent writes a copy of the CapCut project (drafts are plain JSON) with cuts on
+re-transcribed joins, punch-ins, keyword subtitles, titles, sounds, baked
+screen-recording cards and transitions, then a human opens it and polishes.
+Library `scripts/capcut.py` (copy/register, clone segments with their
+per-segment materials, text, sounds, Beauty, save to all 5 mirror files,
+verify), plus inspect/verify/transcribe/try_joins/fx scripts. Hard rules:
+CapCut fully quit before writes, new media inside the project folder
+(sandbox), inserts never mirrored.
+
 Prompts in [prompts/](prompts/) are standalone (startup roast, Meta ads
 safe-zones).
 
