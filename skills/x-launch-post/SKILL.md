@@ -37,6 +37,7 @@ Only the first lines are read in the feed. They must stand alone.
 
 ### 5. Plan the quote series
 Prepare 2-3 extra hooks and post them as quotes of the main post a few hours apart: a result, a behind-the-scenes detail, a user reaction, a revenue or analytics screenshot. Each quote is a new original post with its own chance at the For You feed, and it sends viewers back to the main one.
+Keep the gap. Posts from the same author that are candidates in the same feed request discount each other (2nd ×0.625, 3rd ×0.4375 by default), and posts a viewer has already seen are filtered out, so a burst of posts mostly competes with itself.
 If sales move, post the proof (revenue dashboard screenshot, a short reaction video). "We're taking off" posts often add another wave.
 
 ### 6. First hours
