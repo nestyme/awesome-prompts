@@ -80,4 +80,5 @@ When drafting, give 2-3 hook variants with the hook type labeled, then the full 
 ## What not to claim
 - Do not say "one report cancels N likes". The code comments explicitly say weights multiply predicted probabilities, not counts.
 - Do not say video is boosted. Video-specific weights in the main scorer are 0; video helps only through the actions it causes.
+- Do not turn weight ratios into counts ("one reply = 7 likes", "a mutual reply is worth 28 likes"). "~7x a like" means a reply adds 7x more to the score than a like would if the viewer were equally likely to do either. Replies are much rarer than likes, so a post still needs both, and the ratio says nothing about how many likes a single reply replaces.
 - Weights are configuration and change over time. Cite the date and file when quoting them, and re-check `references/algorithm-notes.md` against the current repo.
