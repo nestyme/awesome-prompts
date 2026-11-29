@@ -93,6 +93,13 @@ verify), plus inspect/verify/transcribe/try_joins/fx scripts. Hard rules:
 CapCut fully quit before writes, new media inside the project folder
 (sandbox), inserts never mirrored.
 
+**[x-launch-post](skills/x-launch-post/SKILL.md)** is a standalone skill for
+launch posts on X (not TikTok/Reels): hook → broad pain → impossible demo →
+quote-post series → first-hours replies → relaunch. Algorithm claims are tied
+to `xai-org/x-algorithm` in `references/algorithm-notes.md` (weights, author
+cold start ≤50k followers, 48 h recommendation window); re-check them against
+the current repo before quoting numbers.
+
 Prompts in [prompts/](prompts/) are standalone (startup roast, Meta ads
 safe-zones).
 
