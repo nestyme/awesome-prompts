@@ -40,7 +40,7 @@ Prepare 2-3 extra hooks and post them as quotes of the main post a few hours apa
 If sales move, post the proof (revenue dashboard screenshot, a short reaction video). "We're taking off" posts often add another wave.
 
 ### 6. First hours
-- Be online and reply to every comment quickly and substantively. Replies are weighted 5x a like, 20x when the replier and author follow each other.
+- Be online and reply to every comment quickly and substantively. A reply is worth about 7x a like, and about 28x when the replier and author follow each other (weight 5, plus a 15 boost for mutuals, vs 0.708 for a like).
 - Engagement only counts when it happens on a post served in Home Timeline. Sending the link to a group chat and asking for likes does not move ranking (stated in the code comments). Getting real mutuals to see it in their feed does.
 - A post stays eligible for For You recommendations for about 48 hours. After that, a fresh post or quote is the way to get new reach.
 
@@ -55,7 +55,7 @@ The ranking code treats small and large accounts differently, so adjust the plan
 - There is an explicit cold-start mechanism: original posts (not replies, not reposts; quotes count) from authors with ≤50,000 followers, less than 2 hours old and with fewer than 200 impressions can get a reserved exploration slot in some viewers' feeds. The first ~200 impressions are effectively a test, and how those viewers react decides what happens next.
 - Implication: the hook has to work on strangers from the very first impressions. Post when your audience is awake, and treat each quote in the series as another cold-start test.
 - Most reach comes from out-of-network recommendations, where the model matches the post to viewers by interests. Make the topic obvious from the first line.
-- Mutual follows are a lever: build real relationships with accounts of similar size who will genuinely reply. Their replies carry the 20x mutual boost.
+- Mutual follows are a lever: build real relationships with accounts of similar size who will genuinely reply. Their replies get the mutual boost and count about 28x a like.
 
 **Large accounts.**
 - No cold-start slot; reach starts from followers seeing it in network. The first audience is warmer, so the hook can lean on context the audience already has.
