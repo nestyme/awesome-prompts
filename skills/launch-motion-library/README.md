@@ -1,3 +1,5 @@
+> By [Dora Akulshina](https://github.com/acooldora). Original repo: [acooldora/launch-video-skills](https://github.com/acooldora/launch-video-skills).
+
 # Launch Motion Library
 
 A skill for agents that build product launch films as Remotion code.
