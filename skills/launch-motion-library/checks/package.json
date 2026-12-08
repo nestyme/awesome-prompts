@@ -1,0 +1,9 @@
+{
+  "name": "launch-motion-checks",
+  "private": true,
+  "type": "module",
+  "description": "Node checks of the launch motion library. npm install adds puppeteer-core for check-text-clip.mjs; it uses the Chrome that is already installed.",
+  "optionalDependencies": {
+    "puppeteer-core": ">=22.0.0"
+  }
+}

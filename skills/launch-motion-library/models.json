@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0.0",
+  "skill_version": "6",
+  "last_verified": "2026-12-04",
+  "refresh_policy": {
+    "cadence_months": 6,
+    "immediate_triggers": [
+      "A new flagship coding, multimodal vision, or audio model ships from a major provider",
+      "An API model ID deprecates, changes pricing, or updates commercial licensing terms",
+      "A new top-team launch film raises the craft bar in quality-bar.md"
+    ],
+    "swap_procedure": [
+      "1. Run python3 regression/run-regression.py to record the current baseline.",
+      "2. Test the candidate model on at least one fixed brief from regression/briefs.json without changing skill rules.",
+      "3. Verify 100% pass across all automated checks (pixel, geometry, audio, script) and >= 4.5 rubric average side-by-side against quality-bar/ originals.",
+      "4. Update only models.json (with new verified_on date)."
+    ]
+  },
+  "roles": {
+    "skill_and_script_author": {
+      "label": "Skill & Viewer Script Author",
+      "current_default": {
+        "name": "Claude Opus 5.5",
+        "model_id": "claude-opus-5-5",
+        "effort": "default",
+        "verified_on": "2026-12-04"
+      },
+      "responsibilities": [
+        "Maintains and upgrades this skill, catalogs, recipes, and automated checks",
+        "Writes viewer-first script.md (audience, doubt, plain-language captions, real site facts, recipe picks, camera-lock windows, caption-only test)"
+      ],
+      "selection_criteria": [
+        "Strong visual taste and ruthless honesty when comparing frames against original top-team launch films",
+        "Disciplined plain-language copywriting in English and Cyrillic without marketing fluff or decorative dots",
+        "Reliable multimodal inspection of 0.25 s contact sheets and 390 px phone previews"
+      ]
+    },
+    "film_builder_and_reviewer": {
+      "label": "Film Builder & Self-Reviewer",
+      "current_default": {
+        "name": "Opus 5.5 High",
+        "model_id": "claude-opus-5-5",
+        "effort": "high",
+        "verified_on": "2026-12-04"
+      },
+      "responsibilities": [
+        "Builds Remotion code strictly from script.md, shot-plan.md, and this skill without rewriting script.md",
+        "Runs every automated check and iterates >= 3 visual rubric passes until every dimension >= 4.0 and average >= 4.5"
+      ],
+      "selection_criteria": [
+        "High precision in React/Remotion animation math, SVG path geometry, and zero-clipping layouts",
+        "Strict adherence to the handoff contract (does not alter script captions or invent site facts)",
+        "Consistent visual self-critique across >= 3 render-review-fix loops"
+      ]
+    },
+    "music_generator": {
+      "label": "Calm Instrumental Music Bed Generator",
+      "current_default": {
+        "provider": "ElevenLabs",
+        "model_id": "music_v2_5",
+        "key_params": "composition_plan with exact bar counts, force_instrumental=true, 48 kHz WAV",
+        "commercial_license": "Paid plan commercial rights (verify current terms before commercial campaigns)",
+        "approx_cost_usd": "~0.08-0.25 per 20 s track",
+        "verified_on": "2026-12-04"
+      },
+      "selection_criteria": [
+        "Deterministic exact-duration instrumental stems with zero stray vocals",
+        "Clean stereo phase (mono correlation > +0.50 after mastering) and low rhythmic clutter around 3.2 kHz"
+      ]
+    },
+    "stem_separator": {
+      "label": "Stem Verification & Beat-Phase Separator",
+      "current_default": {
+        "provider": "ElevenLabs",
+        "model_id": "six_stems_v1",
+        "key_params": "6-stem split to verify vocals silence and align visual cuts to kick beat-0",
+        "commercial_license": "Paid plan utility processing",
+        "verified_on": "2026-12-04"
+      },
+      "selection_criteria": [
+        "Clean isolation of vocals and percussive transients at 48 kHz"
+      ]
+    },
+    "sfx_generator": {
+      "label": "Soft ASMR Tactile Sound-Effects Generator",
+      "current_default": {
+        "provider": "ElevenLabs",
+        "model_id": "eleven_text_to_sound_v3",
+        "key_params": "48 kHz 24-bit WAV, onset-trimmed to < 10 ms leading silence, dry studio acoustic prompts",
+        "commercial_license": "Paid plan commercial rights",
+        "approx_cost_usd": "~0.02-0.06 per cue",
+        "verified_on": "2026-12-04"
+      },
+      "selection_criteria": [
+        "Clean, dry, soft ASMR clicks, pops, airy swells, and gentle chimes without harsh sub-bass booms or metallic clipping",
+        "Supports onset trimming below 10 ms and subtle pitch/gain round-robin micro-variation"
+      ]
+    },
+    "visual_asset_generator": {
+      "label": "Custom Icon & Editorial Asset Generator",
+      "current_default": {
+        "name": "Procedural bespoke SVG icon generator (icons/make-icon-set.mjs) + frontier image model when photography/3D stills are absent",
+        "model_id": "procedural-svg-v4n",
+        "verified_on": "2026-12-04"
+      },
+      "selection_criteria": [
+        "Generates a brand-specific visual signature per film (passes checks/check-icons.py with zero generic stock icons)"
+      ]
+    }
+  },
+  "dated_external_facts": [
+    {
+      "topic": "Film build & script LLM defaults",
+      "fact": "Skill & script author = claude-opus-5-5; Film builder = claude-opus-5-5 (effort high)",
+      "verified_on": "2026-12-04",
+      "refresh_trigger": "Next major flagship model release or every 6 months"
+    },
+    {
+      "topic": "Commercial AI music & ASMR SFX stack",
+      "fact": "ElevenLabs music_v2_5 + six_stems_v1 + eleven_text_to_sound_v3 + deterministic ffmpeg cue sheet",
+      "verified_on": "2026-12-04",
+      "refresh_trigger": "API deprecation, licence/pricing change, or new commercial audio benchmark"
+    },
+    {
+      "topic": "Audio loudness & phone mono targets",
+      "fact": "-14.0 +- 0.5 LUFS integrated, < -1.5 dBTP true peak, SFX -7 to -15 dB under local music peak, mono correlation > +0.50",
+      "verified_on": "2026-12-04",
+      "refresh_trigger": "Platform loudness standard shift (YouTube, X, LinkedIn, Instagram)"
+    },
+    {
+      "topic": "Top-team visual quality bar",
+      "fact": "Original launch films in quality-bar/: bar film A (the voice notes film) and bar film B (the agent team film)",
+      "verified_on": "2026-12-04",
+      "refresh_trigger": "When clearly stronger studio launch films set a higher bar for motion variety, pacing, or phone legibility"
+    }
+  ]
+}

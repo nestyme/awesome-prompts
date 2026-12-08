@@ -1,0 +1,21 @@
+{
+  "name": "ref-metaphor-blobs-merge",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts Film out/still.png --frame=660",
+    "render": "remotion render src/index.ts Film out/film.mp4"
+  },
+  "dependencies": {
+    "@fontsource/iosevka": "5.3.0",
+    "@remotion/cli": "4.0.508",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.508"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "typescript": "5.9.3"
+  }
+}

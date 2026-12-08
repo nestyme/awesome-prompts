@@ -1,0 +1,140 @@
+{
+  "version": "5.0-audited",
+  "audited": "2026-12-04",
+  "default_font": "Inter (the best original loads weights 400, 500, 600, 700, references/agent-team-panels/src/ui.tsx:6); load a Cyrillic subset when the text is Russian",
+  "size_rule": "House rule: every text is at least 40 px on a 1920x1080 frame. The originals break this on small card labels (13 to 38 px in references/agent-team-panels/src/scenes/Collage.tsx and 13 to 28 px in references/dashboard-motion-city/src/product.tsx); do not copy those sizes.",
+  "cyrillic_rules": [
+    "Load fonts with a Cyrillic subset (Inter, Inter Tight, Manrope, Golos Text).",
+    "Never split Cyrillic text into per-letter spans: it breaks kerning.",
+    "Use text-wrap: balance on 2-line captions so no single word sits alone on line 2.",
+    "Keep real names, titles and numbers exact. Never put decorative middle dots between words; use commas or line breaks."
+  ],
+  "owner_rules": [
+    "No word-by-word text.",
+    "Never zoom live text.",
+    "Every element appears whole."
+  ],
+  "roles": [
+    {
+      "id": "type-hook-display",
+      "role": "Headline / Hero Line",
+      "origin": "original",
+      "size_px": [
+        94,
+        111
+      ],
+      "weight": "400 (default)",
+      "tracking_px": [
+        -0.5,
+        -0.3
+      ],
+      "line_height": 1,
+      "use": "One big line: a headline or a huge button label",
+      "evidence": [
+        "references/agent-team-panels/src/scenes/Bring.tsx:22",
+        "references/agent-team-panels/src/scenes/Create.tsx:45",
+        "references/router-lines-to-cards/src/scenes/Intro.tsx:21"
+      ],
+      "note": "router uses 95 px, letter spacing -0.8"
+    },
+    {
+      "id": "type-caption-story",
+      "role": "Story Bubble Text",
+      "origin": "original",
+      "size_px": [
+        50,
+        55
+      ],
+      "weight": "400 (default)",
+      "tracking_px": -0.2,
+      "line_height_px": [
+        71,
+        77
+      ],
+      "use": "The sentence that carries the story, in a chat bubble",
+      "evidence": [
+        "references/agent-team-panels/src/ui.tsx:47",
+        "references/agent-team-panels/src/ui.tsx:58",
+        "references/agent-team-panels/src/scenes/Hello.tsx:14",
+        "references/agent-team-panels/src/scenes/Working.tsx:34"
+      ]
+    },
+    {
+      "id": "type-metric-hero",
+      "role": "Big Number on a Card",
+      "origin": "original",
+      "size_px": [
+        64,
+        64
+      ],
+      "weight": 700,
+      "tabular_nums": false,
+      "use": "A result number such as a price or a percent on a collage card",
+      "evidence": [
+        "references/agent-team-panels/src/scenes/Collage.tsx:32"
+      ]
+    },
+    {
+      "id": "type-card-title",
+      "role": "Card Title",
+      "origin": "original",
+      "size_px": [
+        41,
+        41
+      ],
+      "weight": [
+        500,
+        600
+      ],
+      "use": "Title or sender name on a card",
+      "evidence": [
+        "references/agent-team-panels/src/scenes/Working.tsx:37",
+        "references/agent-team-panels/src/scenes/ChatThread.tsx:17"
+      ]
+    },
+    {
+      "id": "type-body-copy",
+      "role": "Body / Message",
+      "origin": "original",
+      "size_px": [
+        40,
+        42
+      ],
+      "weight": "400 (default)",
+      "use": "Message text and time on a card. 40 px is the floor (house rule)",
+      "evidence": [
+        "references/agent-team-panels/src/scenes/ChatThread.tsx:18",
+        "references/agent-team-panels/src/scenes/ChatThread.tsx:19"
+      ]
+    },
+    {
+      "id": "type-end-wordmark",
+      "role": "End Wordmark",
+      "origin": "original",
+      "size_px": [
+        120,
+        120
+      ],
+      "weight": 500,
+      "tracking_px": -1,
+      "line_height_px": 132,
+      "use": "Product name next to the end mark",
+      "evidence": [
+        "references/agent-team-panels/src/scenes/End.tsx:29"
+      ]
+    },
+    {
+      "id": "type-tag-pill",
+      "role": "Category Pill / URL",
+      "origin": "agent-made (not seen in any original)",
+      "size_px": [
+        40,
+        48
+      ],
+      "weight": 500,
+      "use": "Closing web address or category tags",
+      "evidence": []
+    }
+  ],
+  "preview": "previews/type-scale-specimen.png"
+}

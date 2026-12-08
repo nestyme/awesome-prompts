@@ -1,0 +1,51 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Good card: padding inside, crop includes it</title>
+<!-- A dashboard screen inside a fixed window; the camera zooms from the whole screen into the
+     "Active members" card between t = 0 and t = 2 s, then holds until 3 s. The other cards fade out in the
+     first 0.4 s, before they reach the window edge. window.setTime(t) sets the frame. -->
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; background: #e9ebef; font-family: Inter, system-ui, sans-serif; color: #15171a; overflow: hidden; }
+  .window { position: absolute; left: 360px; top: 190px; width: 1200px; height: 700px; border-radius: 20px; overflow: hidden; background: #f7f8fa; box-shadow: 0 30px 80px rgba(20, 24, 30, 0.18); }
+  .screen { position: absolute; left: 0; top: 0; width: 2400px; height: 1400px; transform-origin: 0 0; }
+  .card { position: absolute; width: 560px; height: 320px; box-sizing: border-box; background: #fff; border-radius: 24px; box-shadow: 0 2px 10px rgba(20, 24, 30, 0.06); padding: 40px 48px; }
+  .card.focus { padding: 40px 48px; }
+  .label { font-size: 28px; font-weight: 400; color: #5b616b; }
+  .num { font-size: 104px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; margin-top: 18px; }
+  .delta { display: flex; align-items: center; gap: 10px; font-size: 26px; color: #1d7a4f; margin-top: 14px; }
+  .delta svg { width: 34px; height: 34px; }
+  h1 { position: absolute; left: 120px; top: 110px; margin: 0; font-size: 56px; font-weight: 300; }
+  .wide { left: 120px; top: 760px; width: 2160px; height: 480px; }
+</style>
+<div class="window"><div class="screen" id="screen">
+  <h1 class="dim">Overview</h1>
+  <div class="card dim" style="left:120px;top:300px"><div class="label">Revenue</div><div class="num">$84,210</div></div>
+  <div class="card focus" id="members" style="left:920px;top:300px">
+    <div class="label">Active members</div>
+    <div class="num">12,480</div>
+    <div class="delta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="up arrow"><path d="M7 17L17 7M9 7h8v8"/></svg>18% this month</div>
+  </div>
+  <div class="card dim" style="left:1720px;top:300px"><div class="label">Churn</div><div class="num">1.9%</div></div>
+  <div class="card dim wide"><div class="label">Weekly activity</div></div>
+</div></div>
+<script>
+  const W = 1200, H = 700, SCREEN = {w: 2400, h: 1400};
+  const FOCUS = {x: 872, y: 252, w: 656, h: 416};
+  const view = (f, fill) => {
+    const s = fill ? W / f.w : Math.min(W / f.w, H / f.h);
+    return {s, x: -f.x * s + (W - f.w * s) / 2, y: -f.y * s + (H - f.h * s) / 2};
+  };
+  const A = view({x: 0, y: 0, w: SCREEN.w, h: SCREEN.h});
+  const B = view(FOCUS, FOCUS.fill);
+  const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+  window.setTime = (t) => {
+    const p = ease(Math.min(1, Math.max(0, t / 2)));
+    const s = Math.exp(Math.log(A.s) + (Math.log(B.s) - Math.log(A.s)) * p);
+    // the screen point under the window center moves linearly, so zoom and pan share one curve
+    const cx = (W / 2 - A.x) / A.s + ((W / 2 - B.x) / B.s - (W / 2 - A.x) / A.s) * p;
+    const cy = (H / 2 - A.y) / A.s + ((H / 2 - B.y) / B.s - (H / 2 - A.y) / A.s) * p;
+    document.getElementById('screen').style.transform = `translate(${W / 2 - cx * s}px, ${H / 2 - cy * s}px) scale(${s})`;
+    for (const el of document.querySelectorAll('.dim')) el.style.opacity = String(Math.max(0, 1 - t / 0.4));
+  };
+  window.setTime(0);
+</script>

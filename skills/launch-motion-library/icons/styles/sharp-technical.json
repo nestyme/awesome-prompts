@@ -1,0 +1,12 @@
+{
+  "name": "sharp-technical",
+  "displaySize": 32,
+  "style": {
+    "strokeWidth": 1.5,
+    "cornerRadius": 0,
+    "cap": "square",
+    "join": "miter",
+    "signature": {"type": "tilt", "corner": "top-right", "size": 3}
+  },
+  "icons": ["calendar", "people", "chat", "chart", "star", "link", "spark", "bell", "search", "check", "arrow", "lock"]
+}

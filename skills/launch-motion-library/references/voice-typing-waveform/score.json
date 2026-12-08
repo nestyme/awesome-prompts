@@ -1,0 +1,43 @@
+{
+  "bpm": 134,
+  "key": "D minor",
+  "cues": {
+    "drop": 3.755,
+    "deadStop": 10.3,
+    "restart": 10.917,
+    "secondStop": 13.7,
+    "chordSwells": [14.5, 16.0],
+    "quietUnderEndCard": 17.35
+  },
+  "styles": [
+    "playful modern electronic, UK garage and future bass feel",
+    "134 BPM",
+    "D minor",
+    "deep rubbery sub bass",
+    "pitched-up chopped vocal syllables as an instrument, no words",
+    "dry, close, crisp, great production quality"
+  ],
+  "negative": ["lyrics", "sung words", "spoken word", "rap", "long reverb", "risers", "cinematic"],
+  "sections": [
+    {
+      "name": "Intro",
+      "bars": 2,
+      "direction": "no drums. a deep sub bass note on D, short pitched-up vocal chop stutters, little bass glides falling in pitch, building tension"
+    },
+    {
+      "name": "Drop",
+      "bars": 4,
+      "direction": "full drop on the very first beat: punchy kick, crisp claps on 2 and 4, shuffled 16th hats, bouncy sub bass, vocal chop hook; in the last half bar everything stops dead"
+    },
+    {
+      "name": "Groove",
+      "bars": 2,
+      "direction": "the groove comes back lighter on G: sub bass, plucked arpeggio, 16th hats, no claps; in the last half bar it stops dead to silence"
+    },
+    {
+      "name": "Outro",
+      "bars": 4,
+      "direction": "no drums at all. warm muted electric piano chords, F major 7 then A minor, soft swells, gentle; then one last soft chord on C that rings and fades out"
+    }
+  ]
+}

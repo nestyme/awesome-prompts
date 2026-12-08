@@ -1,0 +1,24 @@
+# Hard-Banned Patterns (`banned.json`)
+
+> **Principle:** Never reveal content with a moving straight mask edge that crosses cards or text, and never dress a launch film in neon/cyberpunk aesthetics (colored glowing outlines, halos, gradient borders, radial spotlight blobs, dark glassmorphism, or cramped dense dark dashboards). Use flat, clean, calm editorial surfaces whose brightness and contrast match the real product site.
+
+## Banned Entries (Fail Automatically in `check-script.py`, `check-no-sliced-content.py`, `check-no-neon.py`, and `check-facts.py`)
+
+| ID | Category | Offending Pattern | Why Banned | Use Instead |
+| --- | --- | --- | --- | --- |
+| `clip-inset-reveal` | masks | clipPath: inset(0 calc(100% - progress%) 0 0) sweeping horizontally across cards or text, especially paired with a colored/gradient vertical bar on the moving edge | Slices cards, avatars, and words literally in half mid-frame ("Content w...", "minutes i...") for 10+ frames. Looks broken and cheap on both desktop and 390 px mobile feeds. Explicitly rejected by the reviewer. | `agent-team-panels--pop-card-with-soft-overshoot`, `router-lines-to-cards--blur-in-text`, `agent-team-panels--stage-color-task-beat` |
+| `clip-inset-panel-reveal` | masks | Horizontal or vertical straight-line clip-path inset sweeping across a multi-element UI panel or card grid | Produces sliced letterforms and cropped portraits while the mask edge travels across readable content. | `agent-team-panels--pop-card-with-soft-overshoot`, `agent-team-panels--status-to-result-in-one-gesture`, `agent-team-panels--stage-color-task-beat` |
+| `hard-vertical-slice-wipe` | masks | Hard vertical wipe dividing a live UI frame into old and new content mid-sentence | Cuts live typography and card frames across a sharp seam; disorienting on small mobile screens. | `router-lines-to-cards--blur-in-text`, a hard cut |
+| `clip-wipe-out` | masks | Erasing text or UI cards by retracting a straight clipPath inset across them | Leaves half-eaten words visible during exit. | `agent-team-panels--words-leave-and-the-line-closes-the-gap`, `agent-team-panels--pop-card-with-soft-overshoot` |
+| `stage-edge-partial-card-peek` | composition | Parking or slowly dragging a card so half of it stays cut off by the left or right stage border for more than 2 frames | Reads as a broken layout crop rather than intentional framing; caught automatically by check-no-sliced-content.py. | `agent-team-panels--status-to-result-in-one-gesture`, a hard cut |
+| `neon-glow-halos` | effects | Colored box-shadow or drop-shadow glows (e.g. 0 0 40px rgba(201,180,244,0.22)), glowing cyan/pink/lilac portrait rings, or luminous rims around dark cards | Immediately reads as generic dark AI-slop ('neon style') and was explicitly rejected by the reviewer. Distracts from real photography and typography. | `fx-flat-focus-emphasis`, `fx-hairline-border`, `fx-shadow-card-light` |
+| `gradient-border-emphasis` | effects | Gradient card borders, multi-color neon border trios (pink + cyan + lilac), or glowing radial-gradient spotlight blobs behind cards | Clutters clean editorial framing and turns calm product stories into dark neon dashboards. Explicitly rejected by the reviewer. | `fx-flat-matte-canvas`, `fx-hairline-border` |
+| `dark-glass-neon-dashboard` | composition | Translucent backdrop-filter: blur() dark glass cards packed wall-to-wall in multi-panel dashboards with glowing outlines | Overwhelms the viewer on both desktop and 390 px phone feeds and hides the real product story behind dark synthetic chrome. | `fx-flat-matte-canvas`, `fx-spacing-phone-grid` |
+| `fabricated-real-person-fact` | facts | Writing real speakers' employers, roles, names, or case authors from memory instead of importing verbatim from a captured live-site site-facts.json snapshot | Attributing a real person to a company they do not work for (or misspelling their name) is a fatal factual/reputational error that disqualifies any public film. Enforced automatically by checks/check-facts.py. | `site-facts.json verbatim import + checks/check-facts.py --raw-site` |
+| `invented-chart-data` | facts | Drawing an upward growth chart or monthly data curve whose points are not published on the live product website | Fabricated data points mislead viewers. Only animate real published numbers or real chronological milestones from site-facts.json. | `real site stat counters + verified chronological milestone rail` |
+
+## Allowed Mask Exceptions
+
+Removed in v5: `iris-aperture-lockup` and `own-box-line-mask`. No original film uses them, and both show the logo or a line only partly while they animate.
+
+- **`soft-scroll-bottom-mask`**: Static translucent gradient mask at the top/bottom of a scrolling list container (fade zone only, never a hard moving straight edge slicing focal headlines or cards).

@@ -1,0 +1,13 @@
+{
+ "edition": "v5",
+ "techniques_from_originals": 78,
+ "motion_rows_from_originals": 356,
+ "3d": 11,
+ "blur": 8,
+ "curves": 22,
+ "effects": 8,
+ "masks": 7,
+ "palettes": 10,
+ "shapes": 22,
+ "type": 7
+}

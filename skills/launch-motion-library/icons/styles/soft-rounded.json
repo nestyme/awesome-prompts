@@ -1,0 +1,13 @@
+{
+  "name": "soft-rounded",
+  "displaySize": 40,
+  "style": {
+    "strokeWidth": 1.8,
+    "cornerRadius": 3.5,
+    "cap": "round",
+    "join": "round",
+    "signature": {"type": "dot", "corner": "top-right"},
+    "accent": "#e8613c"
+  },
+  "icons": ["calendar", "people", "chat", "chart", "star", "link", "spark", "bell", "search", "check", "arrow", "lock"]
+}

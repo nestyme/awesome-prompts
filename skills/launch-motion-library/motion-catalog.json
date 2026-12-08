@@ -1,0 +1,1385 @@
+{
+ "edition": "v5 (rebuilt from hand-checked breakdowns of the original films)",
+ "total_motions": 89,
+ "how_to_use": "Pick techniques by id in shot-plan.md. Open the breakdown for exact numbers and the reference folder for runnable code. Entries with has_owner_rule_flag explain how to adapt them; read that part before use.",
+ "motions": [
+  {
+   "id": "agent-team-panels--pop-card-with-soft-overshoot",
+   "name": "Pop card with soft overshoot",
+   "film": "agent-team-panels",
+   "film_name": "the agent team film",
+   "technique": "T1",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": false,
+   "reference": "references/agent-team-panels/",
+   "breakdown": "originals/agent-team-panels.md",
+   "evidence": [
+    "references/agent-team-panels/src/ui.tsx:24-32"
+   ],
+   "text": "(`popStyle`, ui.tsx:24-32). Card rises 60 px and scales 0.94 to 1 over 0.45 s with `Easing.out(Easing.back(1.5))`; opacity reaches 1 in 0.18 s. Exit: up 50 px, scale to 0.95, fade, 0.32 s with `Easing.bezier(0.5,0,0.75,0)`. Why it works: the card is whole from the first frame and lands with a small bounce, so it reads as a real object. Not for: text that must be read during the motion."
+  },
+  {
+   "id": "agent-team-panels--stage-color-task-beat",
+   "name": "Stage-color task beat",
+   "film": "agent-team-panels",
+   "film_name": "the agent team film",
+   "technique": "T2",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/agent-team-panels/",
+   "breakdown": "originals/agent-team-panels.md",
+   "evidence": [
+    "references/agent-team-panels/src/scenes/Collage.tsx"
+   ],
+   "text": "(Collage.tsx). One stage color, one sentence bubble at 55 px, five to seven product cards that fill the stage within 0.6 s, exits 0.25 to 0.8 s before a hard cut to the next color. Three beats of 2.1 to 3.0 s. Why: each beat is one idea, the color tells the viewer a new task started. House-rule flag: card labels are 13 to 38 px, under the 40 px rule. Adapt: keep the small cards as shape texture, and give each card one big word or number at 64 px (as the original does with \"Merged\", \"$19,500\", \"41%\"); the sentence to read lives only in the bubble."
+  },
+  {
+   "id": "agent-team-panels--bubble-lands-first-product-follows",
+   "name": "Bubble lands first, product follows",
+   "film": "agent-team-panels",
+   "film_name": "the agent team film",
+   "technique": "T3",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": false,
+   "reference": "references/agent-team-panels/",
+   "breakdown": "originals/agent-team-panels.md",
+   "evidence": [],
+   "text": "(measured in the original peach beat). The task bubble is alone for about 0.2 s, then the cards come. Parameters: bubble rise 34 px in 0.35 s, first card at +0.2 s. Why: the viewer reads the task before the proof arrives."
+  },
+  {
+   "id": "agent-team-panels--count-only-after-the-card-stops",
+   "name": "Count only after the card stops",
+   "film": "agent-team-panels",
+   "film_name": "the agent team film",
+   "technique": "T4",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/agent-team-panels/",
+   "breakdown": "originals/agent-team-panels.md",
+   "evidence": [
+    "references/agent-team-panels/src/scenes/Collage.tsx:31-33,"
+   ],
+   "text": "(Collage.tsx:31-33, 98). The ring and its number start when the card's pop is almost over (pop 1.4 to 1.85 s, count 1.5 to 2.1 s). House-rule flag: the counter starts 0.35 s before the card fully stops. Adapt: start the count at card tin + 0.45 s so the plate is locked while the number counts."
+  },
+  {
+   "id": "agent-team-panels--status-shimmer",
+   "name": "Status shimmer",
+   "film": "agent-team-panels",
+   "film_name": "the agent team film",
+   "technique": "T5",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": false,
+   "reference": "references/agent-team-panels/",
+   "breakdown": "originals/agent-team-panels.md",
+   "evidence": [
+    "references/agent-team-panels/src/scenes/Working.tsx:8-16"
+   ],
+   "text": "(Working.tsx:8-16). A 2.5-letter gray window (154 to 42) sweeps over \"Agent is working\" every 1.556 s. Why: shows \"busy\" with no spinner and no moving layout. Not for: long sentences."
+  },
+  {
+   "id": "agent-team-panels--status-to-result-in-one-gesture",
+   "name": "Status to result in one gesture",
+   "film": "agent-team-panels",
+   "film_name": "the agent team film",
+   "technique": "T6",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/agent-team-panels/",
+   "breakdown": "originals/agent-team-panels.md",
+   "evidence": [
+    "references/agent-team-panels/src/scenes/Working.tsx:24-31",
+    "references/agent-team-panels/src/scenes/Working.tsx:26"
+   ],
+   "text": "(Working.tsx:24-31). At one moment the avatar grows 82 to 262 px, the card scales 0.92 to 1 from its left side, the bubble moves up 120 px, the status label fades: all in 0.4 to 0.5 s with backOut. House-rule flag: the 14 px drift after it (Working.tsx:26) is a slow creep. Adapt: drop the drift, hold the card still."
+  },
+  {
+   "id": "agent-team-panels--reply-slides-over-the-question",
+   "name": "Reply slides over the question",
+   "film": "agent-team-panels",
+   "film_name": "the agent team film",
+   "technique": "T7",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/agent-team-panels/",
+   "breakdown": "originals/agent-team-panels.md",
+   "evidence": [
+    "references/agent-team-panels/src/scenes/ChatThread.tsx:49-60"
+   ],
+   "text": "(ChatThread.tsx:49-60). Question rises 57 px with backOut in 0.5 s; 0.567 s later the reply rises 65 px over it while the question steps back to scale 0.92. House-rule flag: each reply is readable for only 0.4 s before the next pair, too fast for a phone. Adapt: two pairs, at least 1.5 s of reply hold each."
+  },
+  {
+   "id": "agent-team-panels--words-leave-and-the-line-closes-the-gap",
+   "name": "Words leave and the line closes the gap",
+   "film": "agent-team-panels",
+   "film_name": "the agent team film",
+   "technique": "T8",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/agent-team-panels/",
+   "breakdown": "originals/agent-team-panels.md",
+   "evidence": [
+    "references/agent-team-panels/src/scenes/Bring.tsx:7-36"
+   ],
+   "text": "(Bring.tsx:7-36). Fade a word out in 0.07 s with easeIn, then animate its width to 0 in 0.22 s with easeOut, so the remaining words slide together. House-rule flag: the original shows the line word by word (row 34). Adapt: show the whole line at once, then use only the removal part."
+  },
+  {
+   "id": "agent-team-panels--logo-pop-shrink-slide-wordmark",
+   "name": "Logo pop, shrink, slide, wordmark",
+   "film": "agent-team-panels",
+   "film_name": "the agent team film",
+   "technique": "T9",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": false,
+   "reference": "references/agent-team-panels/",
+   "breakdown": "originals/agent-team-panels.md",
+   "evidence": [
+    "references/agent-team-panels/src/scenes/End.tsx:15-34"
+   ],
+   "text": "(End.tsx:15-34). Pop 120 to 202 px in 0.3 s backOut, hold 0.48 s, shrink to 112 px in 0.2 s, slide left 425 px in 0.35 s, the two words fade in 0.06 s each at +0.02 and +0.18 s. Hold 1.05 s still. Compatible with the reviewer's approved ending (a logo part pops alone, docks, then the name appears)."
+  },
+  {
+   "id": "agent-team-panels--cursor-arrives-settles-presses",
+   "name": "Cursor arrives, settles, presses",
+   "film": "agent-team-panels",
+   "film_name": "the agent team film",
+   "technique": "T10",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/agent-team-panels/",
+   "breakdown": "originals/agent-team-panels.md",
+   "evidence": [
+    "references/agent-team-panels/src/scenes/Create.tsx:29-36"
+   ],
+   "text": "(Create.tsx:29-36). Two easeOut legs (0.5 s travel, 0.9 s settle), then a linear press: scale 0.9 in 0.06 s, back in 0.14 s, the button darkens 10 levels. House-rule flag: the panel rises 52 px while the cursor travels (two moves at once). Adapt: rise the panel first, then move the cursor."
+  },
+  {
+   "id": "canvas-night-liftoff--one-canvas-one-pure-paint-per-frame",
+   "name": "One canvas, one pure paint(ctx, t) per frame",
+   "film": "canvas-night-liftoff",
+   "film_name": "the night lift-off film",
+   "technique": "T1",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/canvas-night-liftoff/",
+   "breakdown": "originals/canvas-night-liftoff.md",
+   "evidence": [
+    "references/canvas-night-liftoff/src/Film.tsx",
+    "references/canvas-night-liftoff/src/paint.ts"
+   ],
+   "text": "- What: Film.tsx owns a single 1920x1080 canvas and calls paint(ctx, frame / fps, w, h) in useEffect, wrapped in delayRender/continueRender. Every pixel is a function of time.\n- Why it works: Deterministic, any frame renders alone, scrubbing and parallel rendering give the same image. No assets to load.\n- Parameters: 1920x1080, 60 fps, 927 frames; t = frame / fps.\n- Implemented in: src/Film.tsx Film; src/paint.ts paint\n- When not to use: You need crisp text, many independently animated UI layers, or React-driven transitions; heavy per-frame gradients (90 floor bands, 2200 grit dots, 32 fog blobs) cost render time.\n- House rules: No conflict."
+  },
+  {
+   "id": "canvas-night-liftoff--shots-as-time-ranges-on-exact-source-frame-times",
+   "name": "Shots as time ranges on exact source frame times",
+   "film": "canvas-night-liftoff",
+   "film_name": "the night lift-off film",
+   "technique": "T2",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/canvas-night-liftoff/",
+   "breakdown": "originals/canvas-night-liftoff.md",
+   "evidence": [
+    "references/canvas-night-liftoff/src/paint.ts"
+   ],
+   "text": "- What: paint picks a shot function by comparing t with three cut constants. Every shot is a locked camera.\n- Why it works: Cuts become data you can copy from a measured source. Locked shots let the hero carry all the motion.\n- Parameters: CUTS = {roof: 0.85, rearPass: 2.2022, wideReturn: 5.15515}. These are the original's 59.94 fps frame times of frames 51, 132, 309.\n- Implemented in: src/paint.ts CUTS and paint (lines 674-680)\n- When not to use: When the source fps differs from the comp fps, do not paste source timestamps: at 60 fps 2.2022 and 5.15515 land the cuts on frames 133 and 310, one frame late. Store cuts as frame numbers (round(t_source x fps)) instead.\n- House rules: No conflict (no camera move at all)."
+  },
+  {
+   "id": "canvas-night-liftoff--keyframed-flight-with-a-mid-segment-view-swap",
+   "name": "Keyframed flight with a mid-segment view swap",
+   "film": "canvas-night-liftoff",
+   "film_name": "the night lift-off film",
+   "technique": "T3",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/canvas-night-liftoff/",
+   "breakdown": "originals/canvas-night-liftoff.md",
+   "evidence": [
+    "references/canvas-night-liftoff/src/paint.ts"
+   ],
+   "text": "- What: Each key is {t, x, y, s, rot, view}. at() finds the segment, eases u with smoothstep u*u*(3-2u), lerps x, y, s, rot, and shows view a while u < 0.5 and view b after.\n- Why it works: A 2D silhouette set fakes a 3D tumble: the silhouette changes while the object is moving fastest (mid-segment), so the pop reads as rotation.\n- Parameters: Roof keys 0.85/1.08/1.45/1.85/2.16; rear pass 2.28/3.0/3.6/4.35; wide 6.2/6.7/7.3/8.25/9.25/10.25/10.95 (see motion rows). Non-side views tilt only 20% of rot.\n- Implemented in: src/paint.ts at, smooth; keys arrays in paintRoof, paintRearPass, paintWide\n- When not to use: For a continuous flight: per-segment smoothstep makes speed zero at every key, so the car pauses on each key; the original never pauses. Use one easing over the whole path or a Catmull-Rom spline through the keys.\n- House rules: No zoom involved. The scale change is the object's distance, not a camera zoom."
+  },
+  {
+   "id": "canvas-night-liftoff--five-silhouettes-of-one-object",
+   "name": "Five silhouettes of one object",
+   "film": "canvas-night-liftoff",
+   "film_name": "the night lift-off film",
+   "technique": "T4",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/canvas-night-liftoff/",
+   "breakdown": "originals/canvas-night-liftoff.md",
+   "evidence": [
+    "references/canvas-night-liftoff/src/paint.ts"
+   ],
+   "text": "- What: drawFlyerShape draws side, front, top, belly and rear as plain paths, round rects and gradients, all centered on the origin so one translate/rotate/scale places any view.\n- Why it works: Cheap, logo-free, consistent hero that can turn in any shot.\n- Parameters: At scale 1: side about 318 px wide, top 300, belly 256, rear about 180, front about 160. Body gradients #fbfbf8 -> #d9dbd6 -> #8f948e (side).\n- Implemented in: src/paint.ts drawFlyerShape\n- When not to use: When the hero must look photographic or must turn smoothly through angles between the five views.\n- House rules: Tail lights use shadowBlur 14 (side) and 22 (rear) in saturated red: close to the 'no neon glow' rule. Keep blur at or below 14 and the lights small, or drop shadowBlur."
+  },
+  {
+   "id": "canvas-night-liftoff--velocity-driven-vapor-trail-and-motion-ghost",
+   "name": "Velocity-driven vapor trail and motion ghost",
+   "film": "canvas-night-liftoff",
+   "film_name": "the night lift-off film",
+   "technique": "T5",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/canvas-night-liftoff/",
+   "breakdown": "originals/canvas-night-liftoff.md",
+   "evidence": [
+    "references/canvas-night-liftoff/src/paint.ts"
+   ],
+   "text": "- What: Velocity is the path sampled 0.05 s earlier (0.045 s x 1.6 in the close roof shot). Six blobs trail against the motion and drop downward; a 18% copy of the car sits behind it when speed > 12 px per sample.\n- Why it works: Gives speed and weight without motion blur, and the trail always points the right way because it comes from the same path.\n- Parameters: blob i = 1..6 at (x - vx/(speed+12) x i x 42, y + 16 i), radii (36 s + 26 i, 20 s + 16 i), alpha life x (0.38 - 0.04 i), color #e2e6e8; ghost alpha 0.18, offset -0.7 v.\n- Implemented in: src/paint.ts drawFlyer\n- When not to use: With per-segment smoothstep keys the velocity hits zero at every key, so the trail collapses under the car and the ghost blinks off there.\n- House rules: No conflict."
+  },
+  {
+   "id": "canvas-night-liftoff--light-jets-under-the-hero",
+   "name": "Light jets under the hero",
+   "film": "canvas-night-liftoff",
+   "film_name": "the night lift-off film",
+   "technique": "T6",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/canvas-night-liftoff/",
+   "breakdown": "originals/canvas-night-liftoff.md",
+   "evidence": [
+    "references/canvas-night-liftoff/src/paint.ts"
+   ],
+   "text": "- What: Two or three vertical gradient strokes under the car, with a mist blob on each and a pool blob below.\n- Why it works: Explains the flight and lights the vapor with one cool accent in an otherwise gray film.\n- Parameters: n = 3 for rear and belly, else 2; spacing 36 s; length 180 s; width max(4, 14 s); gradient #ecf8ff -> #96cdff (0.2) -> #8cbeff at 0; alpha 0.75 x life; pool blob 70 s x 22 s #bee1ff at alpha x 0.7.\n- Implemented in: src/paint.ts jets\n- When not to use: On a light stage, where the blue gradient reads as a neon line.\n- House rules: Near the 'no neon glow' rule. It is a soft gradient with no shadowBlur, tied to a physical light source; keep it that way and keep alpha at or below 0.75."
+  },
+  {
+   "id": "canvas-night-liftoff--one-soft-blob-primitive-for-all-light-vapor-haze",
+   "name": "One soft-blob primitive for all light, vapor, haze and fog",
+   "film": "canvas-night-liftoff",
+   "film_name": "the night lift-off film",
+   "technique": "T7",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/canvas-night-liftoff/",
+   "breakdown": "originals/canvas-night-liftoff.md",
+   "evidence": [
+    "references/canvas-night-liftoff/src/paint.ts"
+   ],
+   "text": "- What: blob(x, y, rx, ry, rgb, alpha) scales a circle to an ellipse and fills a radial gradient with stops alpha at 0, alpha x 0.45 at 0.45, 0 at 1. Skips when alpha <= 0.004.\n- Why it works: One softness curve everywhere makes headlights, puffs, haze and fog belong together.\n- Parameters: Stops 0 / 0.45 / 1 with alpha 1 / 0.45 / 0 multipliers.\n- Implemented in: src/paint.ts blob\n- When not to use: For hard light sources or shapes that need a crisp edge.\n- House rules: No conflict."
+  },
+  {
+   "id": "canvas-night-liftoff--fog-takeover-on-a-piecewise-linear-ramp-with",
+   "name": "Fog takeover on a piecewise-linear ramp with lights that strengthen",
+   "film": "canvas-night-liftoff",
+   "film_name": "the night lift-off film",
+   "technique": "T8",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/canvas-night-liftoff/",
+   "breakdown": "originals/canvas-night-liftoff.md",
+   "evidence": [
+    "references/canvas-night-liftoff/src/paint.ts"
+   ],
+   "text": "- What: A single fog value drives 16 drifting blob pairs, a vertical veil, the headlight alpha and a bottom-right patch.\n- Why it works: One number controls the whole ending, so timing it to the sound bed is easy; brighter headlights in thicker fog sell the scattering.\n- Parameters: fog = interpolate(t, [7.4, 9.6, 11.1, 13.0, 15.45], [0.08, 0.28, 0.72, 0.94, 1]) linear, clamped; headlights 0.08 + 0.85 fog; drift amplitude 18 px, period 20.9 s.\n- Implemented in: src/paint.ts paintWide, lotFog, headlights\n- When not to use: When the fog must have volume: the original has billowing clouds and a dark floor, the veil flattens the shot and hides the cars.\n- House rules: Breaks 'no mask edge': the patch rectangle at 1500,860 (420x220) shows a hard edge. Replace it with a blob or remove it."
+  },
+  {
+   "id": "canvas-night-liftoff--deterministic-procedural-texture-with-a-sine",
+   "name": "Deterministic procedural texture with a sine hash",
+   "film": "canvas-night-liftoff",
+   "film_name": "the night lift-off film",
+   "technique": "T9",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/canvas-night-liftoff/",
+   "breakdown": "originals/canvas-night-liftoff.md",
+   "evidence": [
+    "references/canvas-night-liftoff/src/paint.ts"
+   ],
+   "text": "- What: hash(a, b) = fract(sin(127.1 a + 311.7 b) x 43758.5453) places 2200 grit dots on the floor and 40 sparkles on the glass at the same spots every frame.\n- Why it works: Texture without image files and without flicker between frames or render workers.\n- Parameters: 2200 dots, y = 568 + z^1.2 x (1080 - 568); dark 3x2 at 22% black, light 2x2 at 4.5% white.\n- Implemented in: src/paint.ts hash, ground, paintRoof sparkles\n- When not to use: When grain must move (film grain); then feed the frame index into the hash.\n- House rules: No conflict."
+  },
+  {
+   "id": "dashboard-motion-city--cut-list-as-data",
+   "name": "Cut list as data",
+   "film": "dashboard-motion-city",
+   "film_name": "the dashboard city film",
+   "technique": "T1",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/dashboard-motion-city/",
+   "breakdown": "originals/dashboard-motion-city.md",
+   "evidence": [
+    "references/dashboard-motion-city/src/film.tsx:174-193",
+    "references/dashboard-motion-city/src/film.tsx:9-12",
+    "references/dashboard-motion-city/src/timing.ts:4-29"
+   ],
+   "text": "- What it does: Every shot start lives in one table of seconds. A helper turns two seconds into a Sequence range.\n- Why it works: Cuts measured from the original stay exact and can be moved in one place. Sound hits use the same numbers.\n- Parameters: cuts in seconds; sec(s) = Math.round(s x 60); span(a, b) = {from: sec(a), durationInFrames: max(1, sec(b) - sec(a))}\n- Implemented in: src/timing.ts:4-29 (cuts, accents), src/film.tsx:9-12 (span), src/film.tsx:174-193\n- When not to use: A shot needs to overlap the next one (a push or morph across the cut). Then give that pair one Sequence and animate inside it.\n- House rules: No rule is broken."
+  },
+  {
+   "id": "dashboard-motion-city--one-data-scene-many-cameras-and-palettes",
+   "name": "One data scene, many cameras and palettes",
+   "film": "dashboard-motion-city",
+   "film_name": "the dashboard city film",
+   "technique": "T2",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/dashboard-motion-city/",
+   "breakdown": "originals/dashboard-motion-city.md",
+   "evidence": [
+    "references/dashboard-motion-city/src/city.tsx:54-130",
+    "references/dashboard-motion-city/src/film.tsx:25-28,30-46,149-165"
+   ],
+   "text": "- What it does: One CityMap component takes a story second and a night flag. Every shot that shows the city passes second = offset + local time, so the camera, route and clock continue where the story is.\n- Why it works: The viewer sees the same stations and numbers in the map, the player and the film. The story \"the chart becomes a film\" is literally one component at a new camera.\n- Parameters: cam.scale keys [0, 3.2, 4.2, 51, 55.6] s -> [2.2, 2.45, 2.6, 2.25, 2.8]; panX keys [0, 4, 51, 55.8] -> [700, 520, 740, 460] px; panY -> [90, 20, 110, -30] px; offsets 4.2 (player), 47.5 (night), 50.7 (morning), 54 (zoom shot)\n- Implemented in: src/city.tsx:54-130 (CityMap), src/film.tsx:25-28,30-46,149-165\n- When not to use: Shots that need a different camera language from the same second (the keys are global, so two shots at the same second always get the same camera).\n- House rules: Breaks \"no camera move while a number animates\": the clock badge steps while the camera moves (M05, M29). Breaks the spirit of \"no constant-speed zoom\": scale eases but pan is linear (M02, M27). Adapt: give pan the same easing as scale, and step the clock only while the camera rests."
+  },
+  {
+   "id": "dashboard-motion-city--isometric-city-in-plain-svg",
+   "name": "Isometric city in plain SVG",
+   "film": "dashboard-motion-city",
+   "film_name": "the dashboard city film",
+   "technique": "T3",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/dashboard-motion-city/",
+   "breakdown": "originals/dashboard-motion-city.md",
+   "evidence": [
+    "references/dashboard-motion-city/src/city.tsx:10-42",
+    "references/dashboard-motion-city/src/city.tsx:84-114"
+   ],
+   "text": "- What it does: A 22 x 14 grid of cells, with streets every 5th column and 4th row, becomes buildings with three SVG faces each. Heights come from a seeded hash, so every render is the same.\n- Why it works: A believable city with no 3D engine and no assets. Swapping 6 colors makes night.\n- Parameters: project(x, y, z) = (panX + (x - y) x 36 x scale, panY + ((x + y) x 17 - z) x scale); towers when x > 15 and hash > 0.4, height 78 + 120 n, else 14 + 46 n; building footprint 0.78 cell\n- Implemented in: src/city.tsx:10-42 (hash, cells, project, poly, face), src/city.tsx:84-114\n- When not to use: Close camera moves: buildings draw in row order, not depth order, and trees draw on top of all buildings, so overlaps look wrong at large scale.\n- House rules: No rule is broken. Labels on top of the city are HTML and do not scale with the camera, so a zoom does not scale text."
+  },
+  {
+   "id": "dashboard-motion-city--front-loaded-settle-easing",
+   "name": "Front-loaded settle easing",
+   "film": "dashboard-motion-city",
+   "film_name": "the dashboard city film",
+   "technique": "T4",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/dashboard-motion-city/",
+   "breakdown": "originals/dashboard-motion-city.md",
+   "evidence": [
+    "references/dashboard-motion-city/src/city.tsx:6,",
+    "references/dashboard-motion-city/src/product.tsx:6"
+   ],
+   "text": "- What it does: One curve, Easing.bezier(0.16, 1, 0.3, 1), for every entrance and for the camera zoom.\n- Why it works: Things arrive fast and then settle softly, which reads as confident. 50% of the change happens in the first 10% of the time.\n- Parameters: curve values: 10% time -> 0.494, 20% -> 0.752, 33% -> 0.90, 62% -> 0.99. Used at 0.35 s (tile pop), 0.6 s (comment card), 0.7 s (export burst), 3.2 s and 4.6 s (camera zoom).\n- Implemented in: src/city.tsx:6, src/product.tsx:6\n- When not to use: Long camera moves: over 3.2 s or 4.6 s the move looks done after about a third of the time, then stalls. Use a symmetric ease-in-out for camera moves of 1 s or more.\n- House rules: No rule is broken. It is a good default against constant-speed motion."
+  },
+  {
+   "id": "dashboard-motion-city--self-drawing-route-with-a-dash-offset",
+   "name": "Self-drawing route with a dash offset",
+   "film": "dashboard-motion-city",
+   "film_name": "the dashboard city film",
+   "technique": "T5",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/dashboard-motion-city/",
+   "breakdown": "originals/dashboard-motion-city.md",
+   "evidence": [
+    "references/dashboard-motion-city/src/city.tsx:60-70,115"
+   ],
+   "text": "- What it does: One SVG path whose strokeDashoffset goes from the dash length to 0, so the line grows from its first station.\n- Why it works: It turns a static map into a story of movement with one number.\n- Parameters: strokeDasharray 900, strokeDashoffset 900 x (1 - draw); draw windows 1.3 to 3.6 s and 52.2 to 55.2 s, linear; width 7 x camera scale, round caps\n- Implemented in: src/city.tsx:60-70,115\n- When not to use: When the camera scale changes the path length. Here the path is 979 px at scale 2.8, longer than the 900 px dash, so the end never draws. Use pathLength=\"1\" with dasharray 1 and offset 1 - draw.\n- House rules: Linear drawing is constant speed. Prefer an ease-in-out on draw."
+  },
+  {
+   "id": "dashboard-motion-city--staggered-tile-pop",
+   "name": "Staggered tile pop",
+   "film": "dashboard-motion-city",
+   "film_name": "the dashboard city film",
+   "technique": "T6",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/dashboard-motion-city/",
+   "breakdown": "originals/dashboard-motion-city.md",
+   "evidence": [
+    "references/dashboard-motion-city/src/product.tsx:241-253"
+   ],
+   "text": "- What it does: A row of outlined tiles scales in one after another, then floats on a sine.\n- Why it works: A short stagger reads as a list being dealt, not a block appearing.\n- Parameters: scale 0 -> 1 over 0.35 s, start i x 0.08 s, Easing.bezier(0.16, 1, 0.3, 1); float translateY = sin(1.4 t + i) x 10 px\n- Implemented in: src/product.tsx:241-253 (IconRow)\n- When not to use: More than about 8 tiles (the last one arrives late), or tiles that carry text.\n- House rules: Breaks \"every element appears whole\": scale from 0 starts each tile as a dot. Adapt: scale 0.9 -> 1 with opacity 0 -> 1. The original tiles do not float."
+  },
+  {
+   "id": "dashboard-motion-city--player-frame-as-story-container-with-a-shrink-in",
+   "name": "Player frame as story container, with a shrink-in",
+   "film": "dashboard-motion-city",
+   "film_name": "the dashboard city film",
+   "technique": "T7",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/dashboard-motion-city/",
+   "breakdown": "originals/dashboard-motion-city.md",
+   "evidence": [
+    "references/dashboard-motion-city/src/kit.tsx:70-113"
+   ],
+   "text": "- What it does: Any scene can sit inside a file name, a rounded 1186 px frame and a transport bar whose knob follows a progress value. The original adds a move: the full-frame city shrinks into the player window.\n- Why it works: The viewer reads \"this is a video someone is editing\", which sets up the comment and export beats.\n- Parameters: frame left 370 (150 with side column), top 124, 1180 x 690, 3 px outline, radius 28; transport top 838, height 78; knob = 210 + progress x 720 px. Original shrink measured 2.6 to 3.0 s, scale about 1 -> 0.62.\n- Implemented in: src/kit.tsx:70-113 (PlayerChrome, Transport). The shrink move is not in the reference.\n- When not to use: Films with no edit or review story.\n- House rules: The original shrink scales live labels (clock badge, station label). That breaks \"no zoom on live text\". Adapt: fade the labels out before the shrink and fade them back inside the frame after it."
+  },
+  {
+   "id": "dashboard-motion-city--push-into-the-preview-while-the-chart-becomes",
+   "name": "Push into the preview while the chart becomes the city (original only)",
+   "film": "dashboard-motion-city",
+   "film_name": "the dashboard city film",
+   "technique": "T8",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/dashboard-motion-city/",
+   "breakdown": "originals/dashboard-motion-city.md",
+   "evidence": [
+    "references/dashboard-motion-city/src/film.tsx:184-185"
+   ],
+   "text": "- What it does: The camera pushes into the small film pane until it fills the frame. During the push the dot chart keeps its dots, the paper turns night blue and buildings fade in behind them.\n- Why it works: It is the thesis of the film in 0.6 s: the dashboard chart and the film are the same data.\n- Parameters: measured on the original: 47.0 to 47.62 s; the pane grows from about 65% to 100% of the frame width; no cut.\n- Implemented in: Not implemented. The reference hard cuts at 47.5 s (src/film.tsx:184-185). Build it as one Sequence that scales the pane and crossfades StationMap into CityMap night, with the dots placed at the same screen points.\n- When not to use: When the two scenes do not share elements; then the push is only a zoom.\n- House rules: The chart has labels, so the push is a zoom on live text. Adapt: hide chart labels before the push and keep only the dots."
+  },
+  {
+   "id": "dashboard-motion-city--player-collapses-into-the-button-then-a-burst",
+   "name": "Player collapses into the button, then a burst (original), and the burst bug (reference)",
+   "film": "dashboard-motion-city",
+   "film_name": "the dashboard city film",
+   "technique": "T9",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/dashboard-motion-city/",
+   "breakdown": "originals/dashboard-motion-city.md",
+   "evidence": [
+    "references/dashboard-motion-city/src/product.tsx:304-331"
+   ],
+   "text": "- What it does: In the original, clay fills the player from top and bottom, the frame squeezes to a wide bar, and the bar becomes the Export button. After a press, tiles burst from behind the button, drift around it, and leave upward as one group.\n- Why it works: The call to action grows out of the thing the viewer just watched, and the burst shows where the film goes.\n- Parameters: original: morph 67.3 to 67.78 s, button settled by 68.5 s, burst 69.5 to 70.15 s, group exit 72.0 to 72.45 s. Reference: tiles at orbit x burst, burst 0 -> 1 over 0.7 s, Easing.bezier(0.16, 1, 0.3, 1), tiles drawn before the button so they come out from behind it.\n- Implemented in: src/product.tsx:304-331 (orbit, ExportBurst). The morph and the exit are not implemented.\n- When not to use: When the button has no meaning in the story.\n- House rules: Reference bug: tiles mount at t > 1.6 s but the burst runs 0 to 0.7 s, so no travel is seen. Fix: interpolate(t, [1.6, 2.3], [0, 1])."
+  },
+  {
+   "id": "dashboard-motion-city--typed-end-line-that-collapses-into-the-mark",
+   "name": "Typed end line that collapses into the mark (original)",
+   "film": "dashboard-motion-city",
+   "film_name": "the dashboard city film",
+   "technique": "T10",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/dashboard-motion-city/",
+   "breakdown": "originals/dashboard-motion-city.md",
+   "evidence": [
+    "references/dashboard-motion-city/src/product.tsx:333-363"
+   ],
+   "text": "- What it does: The end line is typed, selected with a toolbar, extended, deselected, then deleted from the left until the last character becomes the brand mark, which grows at the centre. The word is then typed after the mark.\n- Why it works: The edit gesture is the product promise, so the last beat shows the promise instead of saying it.\n- Parameters: original: typing 73.0 to 75.3 s, select 73.9 s, deselect 76.1 s, delete 76.7 to 77.15 s, mark grows 77.15 to 77.45 s, word typed 77.9 to 78.2 s. Reference: two hard swaps at 75.917 s and 79.15 s.\n- Implemented in: src/product.tsx:333-363 (EndCard, Mark, Wordmark), only as step swaps.\n- When not to use: Long lines; the typing time grows with the length.\n- House rules: Letter-by-letter typing breaks \"no word-by-word text\". Adapt: show the whole line at once, keep the selection beat (fill and toolbar), and replace the delete with one fade of the line while the mark scales up from a dot."
+  },
+  {
+   "id": "foldable-phone-unfold--a-real-folding-device-in-css-3d",
+   "name": "A real folding device in CSS 3D",
+   "film": "foldable-phone-unfold",
+   "film_name": "the foldable phone film",
+   "technique": "T1",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/foldable-phone-unfold/",
+   "breakdown": "originals/foldable-phone-unfold.md",
+   "evidence": [
+    "references/foldable-phone-unfold/src/scenes/fold.tsx"
+   ],
+   "text": "- What: Two 383x537 panels with faces pushed out by translateZ(+-7), 14 px edge strips turned 90 deg on each long side, and the cover as a child of the right panel hinged with translateZ(7) rotateY(h) translateZ(-7) at transform-origin right center.\n- Why it works: Edge-on, the strips give the device a body (a dark pen), so the turn and the flip read as a solid object. Putting the hinge axis on the front-face plane lets the shut cover lie on the face instead of cutting through it. A perspective-origin that follows the device centre keeps the vanishing point on the object, so moving it across the frame never skews it.\n- Parameters: PANEL 383x537, DEPTH 14, OUTER_RADIUS 46, perspective 1600 stage px, perspective-origin = (centreX, centreY), transform order translate3d scale rotateZ rotateY, blur only on the perspective wrapper\n- Implemented in: ref src/scenes/fold.tsx: Face, Edges, BackFace, InnerHalf, FoldScene (lines 51-165, 241-305)\n- When not to use: Text-heavy close-ups: a rotating face re-rasterises its text every frame. Keep text faces still or blurred while they turn.\n- House rules: Fits. Keep text on the faces at least 40 px when it is meant to be read."
+  },
+  {
+   "id": "foldable-phone-unfold--a-hinge-curve-read-off-the-reference",
+   "name": "A hinge curve read off the reference",
+   "film": "foldable-phone-unfold",
+   "film_name": "the foldable phone film",
+   "technique": "T2",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/foldable-phone-unfold/",
+   "breakdown": "originals/foldable-phone-unfold.md",
+   "evidence": [
+    "references/foldable-phone-unfold/src/scenes/fold.tsx"
+   ],
+   "text": "- What: The cover angle is a table of keys every 0.05 s, read linearly between keys, instead of one eased curve.\n- Why it works: A real hinge has a stiction flip (44 deg in 0.05 s right after release) and then a steady lie-down. No single bezier draws that; dense linear keys do, and at 60 fps the joins are invisible.\n- Parameters: 2.60 s 180, 2.65 168, 2.70 124, 2.75 108, 2.80 97, 2.85 82, 2.90 70, 2.95 58, 3.00 36, 3.05 14, 3.10 0 deg\n- Implemented in: ref src/scenes/fold.tsx: HINGE (lines 28-49)\n- When not to use: When you have no reference to read keys from: use a stop spring (springEasing(0)) instead. Note that the original starts lifting the cover about 0.2 s earlier (from ~2.4 s) and lands it softly until ~3.45 s, so add keys on both ends when you copy it; the table stops dead at 3.1 s.\n- House rules: Fits."
+  },
+  {
+   "id": "foldable-phone-unfold--one-screen-across-the-fold",
+   "name": "One screen across the fold",
+   "film": "foldable-phone-unfold",
+   "film_name": "the foldable phone film",
+   "technique": "T3",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/foldable-phone-unfold/",
+   "breakdown": "originals/foldable-phone-unfold.md",
+   "evidence": [
+    "references/foldable-phone-unfold/src/scenes/fold.tsx",
+    "references/foldable-phone-unfold/src/screens/wide.tsx",
+    "references/foldable-phone-unfold/src/ui.tsx:291"
+   ],
+   "text": "- What: One wide two-pane app screen is rendered once per half; each half offsets it by -PANEL.width on the right side and clips it, at the same scale (1.29).\n- Why it works: The open device shows one continuous surface. Every state (pan, press, blur) is passed to both copies, so the pane push crosses the crease without a seam.\n- Parameters: WIDE_SIZE 578x408, WIDE_SCALE 1.29, WIDE_LEFT = (766 - 578 * 1.29) / 2, PANE 290, 1 px crease line rgba(0,0,0,0.05)\n- Implemented in: ref src/scenes/fold.tsx: InnerHalf (lines 126-151); src/screens/wide.tsx: WideScreen (lines 319-350)\n- When not to use: Dual-screen products that show two different apps. Costly screens (it renders twice).\n- House rules: The list fades under the ask pill through a mask (LIST_FADE, ref src/ui.tsx:291) that cuts the last rows of text: breaks 'no mask edge that cuts cards or text'. End the list on a whole row instead."
+  },
+  {
+   "id": "foldable-phone-unfold--momentum-through-hard-cuts",
+   "name": "Momentum through hard cuts (original only)",
+   "film": "foldable-phone-unfold",
+   "film_name": "the foldable phone film",
+   "technique": "T4",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/foldable-phone-unfold/",
+   "breakdown": "originals/foldable-phone-unfold.md",
+   "evidence": [],
+   "text": "- What: The original never cuts on a still frame. Before each cut the hero accelerates away; after each cut the new hero is already moving and settles fast. The recreation and the reference do not do this.\n- Why it works: A cut between two still frames reads as a slideshow; a cut between moving frames reads as one continuous camera.\n- Parameters: Measured on the original: phone lifts 49 stage px (74 film px) up over 7.7-8.0 s, from about 1 px/frame to about 15 px/frame on the last frame; text block lifts 49 stage px over 10.0-10.5 s, ending at about 5.5 px/frame; tent shrinks about 13% (height 296 -> 257) in the last 3 frames before 13.5 s. Entries: single phone straightens about 80% in the first 0.25 s after 10.517 s (motion energy 15.4, 6.6, 2.6, 0.7 at +1, +5, +9, +17 frames); tent settles 8 px over 0.4 s; the typed line rises 57 px while it types (8.05-9.0 s), decelerating. Curve shapes are measured, not code: an ease-in such as Easing.bezier(0.7, 0, 0.84, 0) for exits and a strong ease-out for entries are suggestions.\n- Implemented in: Not implemented in the reference. Add an exit offset in the last 0.3 s of a scene and start the next scene's tween at the cut with an ease-out.\n- When not to use: Calm, reading-first beats. Never on a beat where text or a number is still being read.\n- House rules: The tent exit is a fast scale on a screen with text: that is a zoom on text. Use a translate exit instead."
+  },
+  {
+   "id": "foldable-phone-unfold--one-zoom-per-event-blended-in-log-scale",
+   "name": "One zoom per event, blended in log scale",
+   "film": "foldable-phone-unfold",
+   "film_name": "the foldable phone film",
+   "technique": "T5",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/foldable-phone-unfold/",
+   "breakdown": "originals/foldable-phone-unfold.md",
+   "evidence": [
+    "references/foldable-phone-unfold/src/scenes/fold.tsx"
+   ],
+   "text": "- What: A 2D camera: translate(360, 450) scale(s) translate(-fx, -fy) on the device scene only. Between camera keys the scale blends geometrically a * (b/a)^p and the focus linearly; the real moves run on GLIDE.\n- Why it works: Equal ratios per frame make a zoom feel even from start to end. Pinning a focus point to the stage centre makes each key a framing, not a transform. Leaving the collage outside the camera makes the device feel close while the paper stays put.\n- Parameters: keys rest 1.00 (360, 450); drift 1.04 (352, 447); list 1.59 (479, 451); held 1.62 (481, 451); settled 1.00 (352, 446); late 0.93 (352, 466). Zoom 4.28-4.56 s GLIDE, pull back 5.45-6.25 s GLIDE.\n- Implemented in: ref src/scenes/fold.tsx: cameraAt (lines 170-203), FoldScene camera transform (line 244)\n- When not to use: Do not keep the in-between linear creeps (drift 1.00 -> 1.04 over 1.28 s, hold 1.59 -> 1.62 over 0.89 s, late 1.00 -> 0.93 over 1.77 s).\n- House rules: The three linear creeps are constant-speed zooms over interface text: they break 'no constant-speed zoom' and 'no zoom on live text'. Replace them with holds. The pull back runs while the panes push, which is a camera move during a content move: separate them by at least 0.2 s. The original's zoom is longer and front-loaded (5-95% of the motion over 4.18-4.70 s, peak speed at 4.383 s), so use a 0.5 s move with an ease-out-leaning curve."
+  },
+  {
+   "id": "foldable-phone-unfold--press-flash-on-the-downbeat-then-the-pane-push",
+   "name": "Press flash on the downbeat, then the pane push",
+   "film": "foldable-phone-unfold",
+   "film_name": "the foldable phone film",
+   "technique": "T6",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/foldable-phone-unfold/",
+   "breakdown": "originals/foldable-phone-unfold.md",
+   "evidence": [
+    "references/foldable-phone-unfold/src/scenes/fold.tsx",
+    "references/foldable-phone-unfold/src/screens/wide.tsx"
+   ],
+   "text": "- What: The pressed row is covered by a lime bar; then the three-pane strip slides one pane (290 screen px) left, the leaving pane dims to 40%, and the selection dot appears halfway.\n- Why it works: The flash is the cause and the push is the effect, so the viewer reads one tap. In the original the flash cuts on in a single frame on the music downbeat (5.083 s against beat 8 at 5.079 s), so picture and sound hit together.\n- Parameters: Recreation: flash 0 -> 1 over 4.98-5.06 s and 1 -> 0 over 5.45-5.60 s on GLIDE; push 5.45-5.82 s GLIDE. Original: flash on at 5.083 s in one frame, holds to 5.25 s, fades out by 5.37 s; push and pull back start at about 5.42 s, 50% of the motion by 5.58 s, 95% by 5.97 s (fast onset, long tail).\n- Implemented in: ref src/screens/wide.tsx: NotesPane (lines 139-180), WideScreen (lines 319-350); src/scenes/fold.tsx lines 231-233\n- When not to use: When there is no beat to hit, keep the flash short anyway; a long-held flash reads as a bug.\n- House rules: Fits, if the push and the camera pull back are separated (see T5). Note: the reference draws the lime under the row text; the original covers the row."
+  },
+  {
+   "id": "foldable-phone-unfold--typing-without-reflow-with-ink-that-dries",
+   "name": "Typing without reflow, with ink that dries",
+   "film": "foldable-phone-unfold",
+   "film_name": "the foldable phone film",
+   "technique": "T7",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/foldable-phone-unfold/",
+   "breakdown": "originals/foldable-phone-unfold.md",
+   "evidence": [
+    "references/foldable-phone-unfold/src/scenes/line.tsx",
+    "references/foldable-phone-unfold/src/typing.tsx"
+   ],
+   "text": "- What: Every character is laid out from the first frame and stays transparent until its birth time; a new character starts in a pastel and blends linearly to ink.\n- Why it works: Nothing reflows, so the eye never re-finds a line. The pastel trail shows where the cursor is without a cursor.\n- Parameters: 28 characters (31 in the reference), 8.05-8.95 s, about 2 frames each; fresh inks #e3a3e8, #a9b2f0, #8fc7d8, #b4d46e cycled every 3 characters; dry starts 0.064 s after birth and lasts 0.16 s; serif 67 stage px (100.5 film px), line-height 72, scaleX 1.13.\n- Implemented in: ref src/typing.tsx: typedTimes, inkAt, Typed (lines 9-61); src/scenes/line.tsx: LineScene\n- When not to use: Long copy. Anything the viewer must read before it completes.\n- House rules: Character-by-character text breaks 'no word-by-word text' and 'every element appears whole'. Adapt: show the whole line at once and run only the ink-drying colour sweep across it from left to right (0.9 s). If you copy the original more closely: the original sweeps the hue once along the whole sentence (pink, lilac, blue, teal, green), keeps only about 2 fresh characters, and lifts the block 57 px while it types."
+  },
+  {
+   "id": "foldable-phone-unfold--stop-motion-collage-frame",
+   "name": "Stop-motion collage frame",
+   "film": "foldable-phone-unfold",
+   "film_name": "the foldable phone film",
+   "technique": "T8",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/foldable-phone-unfold/",
+   "breakdown": "originals/foldable-phone-unfold.md",
+   "evidence": [
+    "references/foldable-phone-unfold/src/scenes/collage.tsx"
+   ],
+   "text": "- What: Paper scraps, pencil marks and dashed arrows never tween; each layer swaps whole on a cue time (20 swaps in 7.5 s) and the dotted grid jumps by -1, 0 or +1 px on each swap.\n- Why it works: Hand-made, re-shot texture around a precise digital object; the swaps add rhythm without stealing motion from the device.\n- Parameters: cue tables LEFT, RIGHT, PENCIL, DASHED; grid shift (swaps % 3) - 1 px; pencil filter feTurbulence 0.9/0.25 + feDisplacementMap scale 2.4\n- Implemented in: ref src/scenes/collage.tsx: at(), Collage, DottedGrid, PaperFilters (lines 18-154, 304-376)\n- When not to use: Clean product films in the house style; it competes with the product.\n- House rules: Fits (scraps appear whole). Keep it off the end card and the type card, as here."
+  },
+  {
+   "id": "foldable-phone-unfold--mark-draw-shrink-and-lockup",
+   "name": "Mark draw, shrink and lockup",
+   "film": "foldable-phone-unfold",
+   "film_name": "the foldable phone film",
+   "technique": "T9",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/foldable-phone-unfold/",
+   "breakdown": "originals/foldable-phone-unfold.md",
+   "evidence": [
+    "references/foldable-phone-unfold/src/mark.tsx",
+    "references/foldable-phone-unfold/src/scenes/end.tsx"
+   ],
+   "text": "- What: The mark draws with pathLength = 1 and strokeDashoffset 1 -> 0, roughened by feTurbulence (0.14) and feDisplacementMap (1.7); it breathes to 1.02, shrinks to lockup size on GLIDE, then the wordmark letters appear one by one while a per-letter spring recentres the pair.\n- Why it works: The draw gives the end card an event; the recentring keeps the lockup centred at every frame without a separate move.\n- Parameters: draw 13.52-13.80 s linear; grow 13.8-14.0 s; shrink 200 -> 92 box 14.0-14.45 s GLIDE; letters 14.45 + i * 0.0667 s; SPRING springEasing(0.08) over 0.22 s; WORD size 82, gap 14\n- Implemented in: ref src/mark.tsx: Mark; src/scenes/end.tsx: EndScene\n- When not to use: Marks that are not single strokes.\n- House rules: Letter pops break 'every element appears whole'. Adapt: slide the whole wordmark out from the mark (no mask edge across the letters) while the mark moves left. The original also back-loads the draw and lets the lockup glide on until about 15.4 s."
+  },
+  {
+   "id": "metaphor-blobs-merge--inhale-squeeze-release-one-shape-changes-form",
+   "name": "Inhale, squeeze, release: one shape changes form per answer",
+   "film": "metaphor-blobs-merge",
+   "film_name": "the merging blobs film",
+   "technique": "T1",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/metaphor-blobs-merge/",
+   "breakdown": "originals/metaphor-blobs-merge.md",
+   "evidence": [
+    "references/metaphor-blobs-merge/src/shapes.ts"
+   ],
+   "text": "- What it does: Before each new form the blob swells a little, squeezes to under half its area, then expands into the new form and settles.\n- Why it works: The squeeze reads as the shape taking in the instruction; the release reads as the new voice. Each change is one clear gesture, so three morphs in 9 s never blur into each other.\n- Parameters: swell +9 to 12% area over 0.20 to 0.27 s; squeeze to 36 to 41% of that area over 0.35 to 0.45 s, minimum on the sound cue; expand over 0.40 s; S-curve both ways (close to ease-in-out cubic); settle -2 to -4% area over 0.15 s. Measured O08 to O10.\n- Implemented in: recreation: traced frames (recreation:src/blobs.tsx RotoInk). Runnable reference: NOT implemented; reference:src/shapes.ts POSES crossfades poses inside the goo filter with no squeeze. Add a small circle pose at the centre between two poses to get it.\n- When not to use: When the forms carry text or UI; when the change has no cause on screen (no prompt, no cue).\n- House rules: Passes. No camera, no text on the shape."
+  },
+  {
+   "id": "metaphor-blobs-merge--gather-the-crowd-into-one",
+   "name": "Gather the crowd into one",
+   "film": "metaphor-blobs-merge",
+   "film_name": "the merging blobs film",
+   "technique": "T2",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/metaphor-blobs-merge/",
+   "breakdown": "originals/metaphor-blobs-merge.md",
+   "evidence": [
+    "references/metaphor-blobs-merge/src/blobs.tsx:49-61",
+    "references/metaphor-blobs-merge/src/ink.tsx:34-42",
+    "references/metaphor-blobs-merge/src/timeline.ts:67"
+   ],
+   "text": "- What it does: All field blobs drift toward the centre, swell, touch and fuse into one blob over about 2.8 s.\n- Why it works: Many voices becoming one is the story's turn; it is shown, not told, while the system prompt types under it.\n- Parameters: original: width 91.5% -> 35% from 9.3 to 12.1 s, slow start then near constant speed; blobs swell, total ink +15%; last fuse is a snap at 12.05 to 12.10 s (O02, O03). Reference: gather = Easing.inOut(Easing.cubic) over [10.2 + delay(0 to 0.45), 11.6]; fuse = same easing over [11.75, 12.2]; travel p = 0.55*gather + 0.42*fuse toward centre; scale 1 -> 2.1; goo blur 1.2 -> 16.\n- Implemented in: reference:src/blobs.tsx:49-61 mergedField; reference:src/timeline.ts:67 MERGE, 81-84 GOO_BLUR; reference:src/ink.tsx:34-42 GooInk\n- When not to use: When the items are cards with text (they would melt); when the merge must be read item by item.\n- House rules: Passes. The prompt line is outside the merge area."
+  },
+  {
+   "id": "metaphor-blobs-merge--square-snap-with-a-settle",
+   "name": "Square snap with a settle",
+   "film": "metaphor-blobs-merge",
+   "film_name": "the merging blobs film",
+   "technique": "T3",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/metaphor-blobs-merge/",
+   "breakdown": "originals/metaphor-blobs-merge.md",
+   "evidence": [
+    "references/metaphor-blobs-merge/src/shapes.ts:20",
+    "references/metaphor-blobs-merge/src/timeline.ts:81-84"
+   ],
+   "text": "- What it does: The soft blob inflates into a rounded square, its edges go hard, it shrinks about 14% and comes back 5%.\n- Why it works: The hard edge says 'now it has rules'. The small press and settle makes the change feel physical, not a cut.\n- Parameters: rounded square 21.9% at 12.95 s; hard edges 13.0 to 13.1 s; 18.9% at 13.25 s; 19.9% at 13.45 s (O06, O07). Reference: square pose fades in 12.90 to 13.15 s, goo blur 16 -> 1.5 from 12.95 to 13.2 s so the corners turn sharp.\n- Implemented in: reference:src/shapes.ts:20 (square pose), reference:src/timeline.ts:81-84 GOO_BLUR\n- When not to use: On a shape that holds text; when a number animates at the same time.\n- House rules: Passes."
+  },
+  {
+   "id": "metaphor-blobs-merge--tonal-soak-in-field",
+   "name": "Tonal soak-in field",
+   "film": "metaphor-blobs-merge",
+   "film_name": "the merging blobs film",
+   "technique": "T4",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/metaphor-blobs-merge/",
+   "breakdown": "originals/metaphor-blobs-merge.md",
+   "evidence": [
+    "references/metaphor-blobs-merge/src/blobs.tsx:33-46,",
+    "references/metaphor-blobs-merge/src/field.ts:50-77"
+   ],
+   "text": "- What it does: 56 blobs appear one by one at fixed places; each starts as a pale tone and darkens to ink.\n- Why it works: Arrivals accelerate (13 blobs in the first 2.7 s, 43 in the next 5.4 s), so the field reads as noise growing; the eye can follow the first few bubbles.\n- Parameters: original: pale flat tone darkening over about 1 to 2 s (largest blob 212 -> 29 grey from 5.1 to 6.7 s). Recreation and reference: e = smoothstep over [tGhost - 0.3, tDark]; fill mix(PAPER, INK, e^1.1); scale 1.3 -> 1; blur 16 -> 0 px. Reference arrival times: tDark = 0.53 + 7.57*sqrt(order/55).\n- Implemented in: recreation:src/blobs.tsx:35-58; reference:src/blobs.tsx:33-46, reference:src/field.ts:50-77 generate\n- When not to use: With a dark ink texture on the ghost (it shows dark stains, see T7). For an original-faithful look drop the blur and scale and fade tone only.\n- House rules: Passes; each blob appears whole."
+  },
+  {
+   "id": "metaphor-blobs-merge--thought-bubble-three-dots-then-typing",
+   "name": "Thought bubble: three dots, then typing",
+   "film": "metaphor-blobs-merge",
+   "film_name": "the merging blobs film",
+   "technique": "T5",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/metaphor-blobs-merge/",
+   "breakdown": "originals/metaphor-blobs-merge.md",
+   "evidence": [
+    "references/metaphor-blobs-merge/src/text.tsx:26-117"
+   ],
+   "text": "- What it does: Three ink dots pop small to large from the speaker toward the bubble corner, the box fades in, the text types, a block cursor blinks after.\n- Why it works: Ties each line of text to one shape without lines or arrows; the blink after typing gives a beat before the next event.\n- Parameters: dots r 7, 11, 16 source px at offsets (58,48), (35,28), (11,8) from the box corner; each pops in 0.09 s linear, 0.10 s apart, starting typeStart - 0.36; box opacity linear 0.16 s; text 75 to 104 chars/s linear; untyped rest as a hidden span; cursor 18x32, after typing off 0.5 s, on 0.5 s; fade out linear 0.18 to 0.30 s.\n- Implemented in: reference:src/text.tsx:26-117 (Dots, BubbleView), identical to the recreation\n- When not to use: For long copy (over 3 lines); when two bubbles would overlap a shape that moves.\n- House rules: Breaks 'text at least 40 px': bubble text is 36.5 px at 1920. Scale FONT to 41 and LINE to 54 source px, and grow each rect by 1.11. Typing is letter by letter, not word by word, so it passes that rule; the box appears whole."
+  },
+  {
+   "id": "metaphor-blobs-merge--prompt-line-and-phase-caption-as-the-narrator",
+   "name": "Prompt line and phase caption as the narrator",
+   "film": "metaphor-blobs-merge",
+   "film_name": "the merging blobs film",
+   "technique": "T6",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/metaphor-blobs-merge/",
+   "breakdown": "originals/metaphor-blobs-merge.md",
+   "evidence": [
+    "references/metaphor-blobs-merge/src/text.tsx:132-183"
+   ],
+   "text": "- What it does: A centred '> prompt' line types the instruction; a caption under it names the phase.\n- Why it works: Two lines of type carry the whole argument; the picture stays a pure metaphor.\n- Parameters: prompt 92 to 122 chars/s, chevron #8a8270, no fade-in, fade-out 0.08 to 0.12 s; caption fades 0.10 s in and 0.08 s out (original about 0.25 s each).\n- Implemented in: reference:src/text.tsx:132-183 (PromptLine, CaptionLine)\n- When not to use: When the film has a voice-over saying the same words.\n- House rules: Breaks 'text at least 40 px': prompt 39.5 px, caption 37.5 px. Set prompt to 44 and caption to 41 source px. Use weight 400 for the prompt to match the original."
+  },
+  {
+   "id": "metaphor-blobs-merge--mottled-ink-inside-the-shape",
+   "name": "Mottled ink inside the shape",
+   "film": "metaphor-blobs-merge",
+   "film_name": "the merging blobs film",
+   "technique": "T7",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/metaphor-blobs-merge/",
+   "breakdown": "originals/metaphor-blobs-merge.md",
+   "evidence": [
+    "references/metaphor-blobs-merge/src/ink.tsx:4-30"
+   ],
+   "text": "- What it does: Low-frequency noise patches inside every blob make it read as wet ink, not a vector fill.\n- Why it works: Flat black shapes look like UI; the patches give paper and ink without any glow.\n- Parameters: feGaussianBlur 0.6; feTurbulence fractalNoise baseFrequency 0.0065, numOctaves 2; colour #302e29, alpha = 2.2*a - 0.95; composite 'in' the shape; merged over the shape.\n- Implemented in: reference:src/ink.tsx:4-30 (Patches, InkTexture)\n- When not to use: On a fill lighter than #302e29: the patches turn into dark stains (the frame-0 smudge). Multiply patch alpha by the fill's darkness there.\n- House rules: Passes."
+  },
+  {
+   "id": "metaphor-blobs-merge--swell-then-burst-back-into-the-crowd",
+   "name": "Swell, then burst back into the crowd",
+   "film": "metaphor-blobs-merge",
+   "film_name": "the merging blobs film",
+   "technique": "T8",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/metaphor-blobs-merge/",
+   "breakdown": "originals/metaphor-blobs-merge.md",
+   "evidence": [
+    "references/metaphor-blobs-merge/src/blobs.tsx:112-126",
+    "references/metaphor-blobs-merge/src/timeline.ts:70-77"
+   ],
+   "text": "- What it does: The last form breathes in, turns grey, and breaks into many swollen, touching blobs that fade evenly into the paper.\n- Why it works: It closes the loop (one becomes many again) and empties the frame for the end card.\n- Parameters: original: area x2.26 and width 27.6% -> 42% over 25.55 to 25.85 s while greying; split at 25.85 to 25.9 s, 47.5% wide; even fade to paper over about 0.4 s. Recreation and reference: spread s 0.32 -> 0.84 and ink 0.70 -> 0 by piecewise linear keyframes over 25.80 to 26.42 s, blob scale 0.45 + 0.6*s, blur 1.5 + 5*(1-ink).\n- Implemented in: reference:src/blobs.tsx:112-126 FieldBurst; reference:src/timeline.ts:70-77\n- When not to use: When an end card must appear on top at the same time.\n- House rules: Passes. To match the original, scale the burst blobs to about 2x, draw them through the goo filter at one grey, and fade all of them together by 26.3 s."
+  },
+  {
+   "id": "metaphor-blobs-merge--goo-filter-with-a-blur-track",
+   "name": "Goo filter with a blur track",
+   "film": "metaphor-blobs-merge",
+   "film_name": "the merging blobs film",
+   "technique": "T9",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/metaphor-blobs-merge/",
+   "breakdown": "originals/metaphor-blobs-merge.md",
+   "evidence": [
+    "references/metaphor-blobs-merge/src/blobs.tsx:84-109",
+    "references/metaphor-blobs-merge/src/ink.tsx:34-42",
+    "references/metaphor-blobs-merge/src/shapes.ts:60-63",
+    "references/metaphor-blobs-merge/src/timeline.ts:81-84"
+   ],
+   "text": "- What it does: Shapes are blurred and then hard-thresholded, so touching shapes fuse; the blur amount is animated on its own timeline.\n- Why it works: High blur while forms flow gives one liquid mass; low blur while a form holds keeps corners and dots sharp.\n- Parameters: feColorMatrix alpha row 0 0 0 22 -9 (ink where blurred alpha > 0.41, fully opaque at 0.455); GOO_BLUR keyframes (s: px) 9.0:1.2, 10.2:1.2, 11.2:5, 11.9:11, 12.6:14, 12.95:16, 13.2:1.5, 16.5:1.5, 16.75:16, 17.3:9, then 9 to 16 to 9 around each morph; holes cut by a mask after the threshold.\n- Implemented in: reference:src/ink.tsx:34-42 GooInk; reference:src/timeline.ts:81-84; reference:src/blobs.tsx:84-109; reference:src/shapes.ts:60-63 HOLES\n- When not to use: On text or thin lines (they vanish under the threshold).\n- House rules: Passes; the mask cuts only ink, never cards or text."
+  },
+  {
+   "id": "metaphor-blobs-merge--measure-first-then-replay",
+   "name": "Measure first, then replay",
+   "film": "metaphor-blobs-merge",
+   "film_name": "the merging blobs film",
+   "technique": "T10",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/metaphor-blobs-merge/",
+   "breakdown": "originals/metaphor-blobs-merge.md",
+   "evidence": [],
+   "text": "- What it does: The recreation traced the original frame by frame: field layout and per-blob timing at 8.6 s, and every shape contour from 9.0 to 25.8 s at 30 fps.\n- Why it works: It gives exact timing to copy and a ground truth to tune a procedural version against.\n- Parameters: grey < 100 threshold; text band y >= 952 and active bubble rects masked out; approxPolyDP epsilon 1.3 (contours) and 1.0 (field); minimum area 12 and 15 px; fill-rule evenodd so the ring hole stays open; 504 frames = 710 KB.\n- Implemented in: recreation:work/extract.py:35-98 and recreation:src/blobs.tsx:86-100. Not in the reference (the data cannot ship).\n- When not to use: For any shipped or reusable film: the data ties the film to one source and cannot be re-timed.\n- House rules: Masking bubble rects out of the trace can cut a straight edge into ink that passes under a bubble; check those windows."
+  },
+  {
+   "id": "node-graph-agent-cursor--two-labelled-cursor-chips-tell-who-is-working",
+   "name": "Two labelled cursor chips tell who is working",
+   "film": "node-graph-agent-cursor",
+   "film_name": "the node graph film",
+   "technique": "T1",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/node-graph-agent-cursor/",
+   "breakdown": "originals/node-graph-agent-cursor.md",
+   "evidence": [
+    "references/node-graph-agent-cursor/src/pieces.tsx"
+   ],
+   "text": "- **What it does**: A lilac YOU chip and a yellow AGENT chip, each with a small triangle tail, stand in for the person and the agent. Handing control from one to the other is the whole plot.\n- **Why it works**: The viewer reads who acts without a voice-over or captions. Color alone separates them.\n- **Parameters**: Chip: skewX(-16deg) with the content counter-skewed 16deg so text stays upright; radius 16; padding 10 16 (agent) or 10 18 (you); 26 px weight 800, letter-spacing 0.08em; shadow 0 12px 28px rgba(0,0,0,0.28). Tail: CSS triangle 14 + 14 px wide, 22 px tall, rotated per shot. Handoff: opacity crossfade over 16 frames (M34) or 18 frames (M27).\n- **Implemented in**: `src/pieces.tsx Chip (line 69), Tail (line 113); handoffs in FixScene and StripScene`\n- **When not to use**: Do not use when one actor does all the work; the chips then read as decoration.\n- **House rules**: Breaks the 40 px text rule: chip text is 26 px. Scale the chip to at least 40 px text (scale 1.55) or frame closer, as the original does (its chips are about 3x larger in close shots). The original chips also act (drag wires, pick cards); crossfading in place, as the recreation does, loses that."
+  },
+  {
+   "id": "node-graph-agent-cursor--cut-list-as-data-every-cut-on-a-sound-hit",
+   "name": "Cut list as data, every cut on a sound hit",
+   "film": "node-graph-agent-cursor",
+   "film_name": "the node graph film",
+   "technique": "T2",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/node-graph-agent-cursor/",
+   "breakdown": "originals/node-graph-agent-cursor.md",
+   "evidence": [
+    "references/node-graph-agent-cursor/src/Film.tsx",
+    "references/node-graph-agent-cursor/src/timeline.ts"
+   ],
+   "text": "- **What it does**: All cut times live in one array in seconds; each scene is a Sequence placed on its cut.\n- **Why it works**: Picture and music stay locked; retiming the edit is one edit in one file.\n- **Parameters**: SHOTS at 0, 3.5, 5.02, 7.77, 9.63, 13.97, 15.1, 18.5, 19.9, 21.15, 23.07, 25, 27.9, 35.12, 36, 37.1, 38.48, 39.35, 40.4, 41.08 s; frameAt(s) = Math.round(s x 60); last shot ends at 2708.\n- **Implemented in**: `src/timeline.ts (lines 6-31), Film.tsx (lines 47-60)`\n- **When not to use**: Not needed for a single continuous shot.\n- **House rules**: No conflict."
+  },
+  {
+   "id": "node-graph-agent-cursor--push-into-the-prompt-box-then-type",
+   "name": "Push into the prompt box, then type",
+   "film": "node-graph-agent-cursor",
+   "film_name": "the node graph film",
+   "technique": "T3",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/node-graph-agent-cursor/",
+   "breakdown": "originals/node-graph-agent-cursor.md",
+   "evidence": [
+    "references/node-graph-agent-cursor/src/pieces.tsx",
+    "references/node-graph-agent-cursor/src/scenes.tsx"
+   ],
+   "text": "- **What it does**: The camera goes into the input field and the request types itself in a big rounded card.\n- **Why it works**: It turns a product action (asking) into a readable title card; the request becomes the scene heading for what follows.\n- **Parameters**: Card 1500 x 640 px, radius 54, fill #3A3A3A on #2A2A2A, text 64 px weight 500. Settle scale 1.08 to 1 over 16 frames with Easing.bezier(0.16, 1, 0.3, 1). Typing 66 to 87 characters per second via typed(text, frame, start, charsPerFrame). Optional ghost: the next 12 characters at opacity 0.28.\n- **Implemented in**: `src/scenes.tsx PromptScene (line 224); pieces.tsx typed (line 334)`\n- **When not to use**: Long requests over about 60 characters: the line wraps while it types and the card looks busy.\n- **House rules**: Breaks 'no zoom on live text': the settle runs while typing starts (local frames 0 to 16 against typing from frame 0, 2 or 6). Start typing at frame 16 or later. The original's push from the canvas into the box (3.00 to 3.45 s) is a camera move with no live text, so copy that instead of a hard cut plus scale. The original reveals by word with a faint next word, which breaks 'no word-by-word text'; keep the per-character typing."
+  },
+  {
+   "id": "node-graph-agent-cursor--placeholder-nodes-that-fill-in",
+   "name": "Placeholder nodes that fill in",
+   "film": "node-graph-agent-cursor",
+   "film_name": "the node graph film",
+   "technique": "T4",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/node-graph-agent-cursor/",
+   "breakdown": "originals/node-graph-agent-cursor.md",
+   "evidence": [
+    "references/node-graph-agent-cursor/src/pieces.tsx",
+    "references/node-graph-agent-cursor/src/scenes.tsx"
+   ],
+   "text": "- **What it does**: Nodes the agent plans appear dashed with an olive border and a translucent fill, then switch to solid with content.\n- **Why it works**: It shows planning and doing as two states, so a static graph still tells a story of progress.\n- **Parameters**: Dashed: border 1.5 px dashed #8C9A3E, fill rgba(28,32,16,0.45), no shadow. Solid: 1 px #3A3A3A, fill #1C1C1C, shadow 0 16px 36px rgba(0,0,0,0.35). Reveal opacity 0.25 to 1 over 12 frames, stagger 10 frames; fill as a hard switch, stagger 12 frames.\n- **Implemented in**: `src/pieces.tsx NodeCard (line 212); scenes.tsx GraphScene (line 448), WorkScene (line 735)`\n- **When not to use**: When the viewer cannot see the agent: fills then look random.\n- **House rules**: Node text is 9 to 12 px: treat it as texture only. Original detail worth copying: fills follow the agent's path (a node fills when the cursor reaches it), not a fixed stagger."
+  },
+  {
+   "id": "node-graph-agent-cursor--the-agent-drags-the-wire",
+   "name": "The agent drags the wire",
+   "film": "node-graph-agent-cursor",
+   "film_name": "the node graph film",
+   "technique": "T5",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/node-graph-agent-cursor/",
+   "breakdown": "originals/node-graph-agent-cursor.md",
+   "evidence": [
+    "references/node-graph-agent-cursor/src/scenes.tsx"
+   ],
+   "text": "- **What it does**: A connection appears between two ports. In the recreation the SVG path draws itself; in the original the AGENT chip pulls the wire end to the socket.\n- **Why it works**: A drawn wire is the clearest sign of 'this got connected'. When the chip pulls it, cause and effect are visible.\n- **Parameters**: Recreation: path M1188 430 C 1280 430, 1280 250, 1288 230, stroke #E070C0 5 px, strokeDasharray 420, strokeDashoffset 420 to 0 over 33 frames, linear. Original: wire end tracks the chip over about 0.6 s (6.65 to 7.25 s, and 26.55 to 27.05 s in the fix).\n- **Implemented in**: `src/scenes.tsx BuildScene (lines 384-394)`\n- **When not to use**: Many wires at once: draw-on reads as noise.\n- **House rules**: A self-drawing line does not appear whole. Tie the wire end to the chip position so the partial line is a physical pull, or fade the whole wire in."
+  },
+  {
+   "id": "node-graph-agent-cursor--claim-title-with-a-late-second-line-and-a-long",
+   "name": "Claim title with a late second line and a long rise",
+   "film": "node-graph-agent-cursor",
+   "film_name": "the node graph film",
+   "technique": "T6",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/node-graph-agent-cursor/",
+   "breakdown": "originals/node-graph-agent-cursor.md",
+   "evidence": [
+    "references/node-graph-agent-cursor/src/Film.tsx",
+    "references/node-graph-agent-cursor/src/scenes.tsx"
+   ],
+   "text": "- **What it does**: Two short lines on light paper. Line two lands late. In the original the whole block rises the entire time it is on screen.\n- **Why it works**: The late line makes the claim read as a setup and a payoff. The slow rise keeps a still card alive without drawing attention.\n- **Parameters**: Recreation: 64 px weight 500, letter-spacing 0.08em, ink #171615 on #F0EEEA; line one fade frames 8 to 18; line two fade secondAt to +12 and rise 18 px to 0 over 14 frames with the bezier ease; secondAt 40 or 42. Original (measured): line one fades over 0.30 s from about 0.03 s after the cut; line two at 0.48 s (29 frames at 60 fps); block rises about 220 px over the whole 1.9 s, strong ease-out, still moving at the cut.\n- **Implemented in**: `src/scenes.tsx TitleScene (line 401); Film.tsx secondAt (lines 28, 35)`\n- **When not to use**: Claims longer than two short lines.\n- **House rules**: Fits the rules (64 px, no zoom). The original's rise is a move, not a zoom, so it is allowed. Do not reveal word by word."
+  },
+  {
+   "id": "node-graph-agent-cursor--error-then-the-agent-fixes-it",
+   "name": "Error, then the agent fixes it",
+   "film": "node-graph-agent-cursor",
+   "film_name": "the node graph film",
+   "technique": "T7",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/node-graph-agent-cursor/",
+   "breakdown": "originals/node-graph-agent-cursor.md",
+   "evidence": [
+    "references/node-graph-agent-cursor/src/pieces.tsx:284",
+    "references/node-graph-agent-cursor/src/scenes.tsx",
+    "references/node-graph-agent-cursor/src/scenes.tsx:701"
+   ],
+   "text": "- **What it does**: The person connects the wrong socket, the node turns red, the agent takes over and reconnects, and the red clears.\n- **Why it works**: A small failure and recovery proves the agent understands the graph better than any feature list.\n- **Parameters**: Red: fill #4A1824, border 3 px #E23B4A, switched on in one frame. Recreation flips at 25.60 s and never clears. Original: red at 25.85 s, cleared at 27.15 s (1.3 s of error), AGENT enters from below 0.6 s after the error.\n- **Implemented in**: `src/scenes.tsx FixScene (line 672)`\n- **When not to use**: If the error is not legible in under 1 s (label too small), skip it.\n- **House rules**: Port labels in this scene are 13 px: Port hard-sets fontSize 13 (pieces.tsx:284), so the 32 px set on the parent (scenes.tsx:701) has no effect. Pass a size to Port to reach 40 px. Add the clear step: switch the node back when the agent's wire lands."
+  },
+  {
+   "id": "node-graph-agent-cursor--agent-path-on-keyframed-x-and-y",
+   "name": "Agent path on keyframed x and y",
+   "film": "node-graph-agent-cursor",
+   "film_name": "the node graph film",
+   "technique": "T8",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/node-graph-agent-cursor/",
+   "breakdown": "originals/node-graph-agent-cursor.md",
+   "evidence": [
+    "references/node-graph-agent-cursor/src/scenes.tsx"
+   ],
+   "text": "- **What it does**: The AGENT chip walks a path of 4 keys over 3.4 to 4.4 s while nodes react around it.\n- **Why it works**: A moving cursor gives the eye one thing to follow in a dense graph.\n- **Parameters**: Graph: keys at t 0.2, 1.3, 2.4, 3.6 s, x 980, 1240, 860, 1040, y 280, 180, 620, 760 (stage scale 0.72). Work: keys at t 0.2, 1.6, 3.1, 4.6 s, x 1180, 1240, 620, 520, y 80, 280, 520, 700 (chip scale 0.8). Both LINEAR.\n- **Implemented in**: `src/scenes.tsx GraphScene (line 451), WorkScene (line 753)`\n- **When not to use**: Paths that cross text the viewer must read.\n- **House rules**: Linear keys give constant speed with sharp corners, which reads robotic. Ease each leg (for example the same bezier) or add a short hold at each key. In the work scene, clamp extrapolateLeft so the chip does not start off its path."
+  },
+  {
+   "id": "node-graph-agent-cursor--hero-stills-with-giant-claim-words",
+   "name": "Hero stills with giant claim words",
+   "film": "node-graph-agent-cursor",
+   "film_name": "the node graph film",
+   "technique": "T9",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/node-graph-agent-cursor/",
+   "breakdown": "originals/node-graph-agent-cursor.md",
+   "evidence": [
+    "references/node-graph-agent-cursor/src/scenes.tsx"
+   ],
+   "text": "- **What it does**: Three big stacked words beside a framed picture, picture settling in each shot while the words stay still across cuts.\n- **Why it works**: Words held still over changing pictures make three shots read as one sentence.\n- **Parameters**: Words 150 px weight 700, line-height 0.88, letter-spacing -0.045em, left 36 px or right 48 px, centered vertically. Picture box inset 70 px with overflow hidden, scale 1.08 to 1 over 50 frames with the bezier ease. Original: words about 2x larger (764 px for three lines), slide in from the left 35.13 to 35.8 s with about 0.05 s between lines; light-flare transition at 35.88 s; words change 0.3 s before the picture (37.10 and 37.40 s).\n- **Implemented in**: `src/scenes.tsx HeroFrame (line 886), StairsScene (line 951), WireScene (line 980), EndToEndScene (line 1001)`\n- **When not to use**: When the pictures are weak: the words then carry everything and the frame feels empty.\n- **House rules**: The picture box is a mask: with scale 1.08 its content is cut at the box edge, which is fine for a photo but must never cut a card or text. The settle is a short eased zoom, not constant speed, so it passes."
+  },
+  {
+   "id": "node-graph-agent-cursor--wordmark-that-opens-and-settles",
+   "name": "Wordmark that opens and settles",
+   "film": "node-graph-agent-cursor",
+   "film_name": "the node graph film",
+   "technique": "T10",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/node-graph-agent-cursor/",
+   "breakdown": "originals/node-graph-agent-cursor.md",
+   "evidence": [
+    "references/node-graph-agent-cursor/src/pieces.tsx",
+    "references/node-graph-agent-cursor/src/scenes.tsx"
+   ],
+   "text": "- **What it does**: The end card shows a small chip and the product wordmark opening up.\n- **Why it works**: A quick open and settle gives the last frame weight without a flourish.\n- **Parameters**: Recreation: chip fade frames 4 to 14; wordmark scaleX 0.2 to 1 and opacity 0 to 1 over frames 6 to 28 with the bezier ease, origin center, height 150 (123 px type). Original: letters unfold to the right from the mark (41.3 to 41.5 s), overshoot to 47.4% width and settle to 38.6% by 42.5 s, about 1 s of decay.\n- **Implemented in**: `src/scenes.tsx EndScene (line 1107); pieces.tsx Wordmark (line 44)`\n- **When not to use**: Wordmarks with thin strokes: scaleX 0.2 smears them.\n- **House rules**: scaleX squashes the letters, so the wordmark does not appear whole during the first frames. Prefer a whole-mark scale with a small overshoot, for example spring({damping: 12}), or unfold letters as whole glyphs."
+  },
+  {
+   "id": "orb-prompt-mascot-mark--stop-motion-word-assembly",
+   "name": "Stop-motion word assembly",
+   "film": "orb-prompt-mascot-mark",
+   "film_name": "the design model film",
+   "technique": "T1",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/orb-prompt-mascot-mark/",
+   "breakdown": "originals/orb-prompt-mascot-mark.md",
+   "evidence": [
+    "references/orb-prompt-mascot-mark/src/scenes/Opening.tsx:11-17,33-37"
+   ],
+   "text": "(`L1`, `held`, Opening.tsx:11-17,33-37). Each word is born at a loose spot in a birth colour (#e5bf41) for 1 to 3 frames, turns ink, and reaches its slot in 3 to 5 held poses with no tween; a new word every 1 to 3 frames; a 27-character line is complete in 17 frames (0.567 s), then holds 1.0 s. Why it works: the jumps read as hand-placed paper, and the colour flash marks each arrival. House-rule flag: word-by-word text, and the line is readable for only 1.0 s. Adapt: assemble the whole line in one go (all words take their held jumps together, 0.4 s), keep the birth colour only on the key word, hold 1.5 s or more."
+  },
+  {
+   "id": "orb-prompt-mascot-mark--wander-then-click-into-the-line",
+   "name": "Wander, then click into the line",
+   "film": "orb-prompt-mascot-mark",
+   "film_name": "the design model film",
+   "technique": "T2",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/orb-prompt-mascot-mark/",
+   "breakdown": "originals/orb-prompt-mascot-mark.md",
+   "evidence": [
+    "references/orb-prompt-mascot-mark/src/scenes/Friend.tsx:10-17"
+   ],
+   "text": "(`WORDS`, Friend.tsx:10-17). A word appears lilac at spot A drifting right 4 to 17 px per frame, jumps to spot B in ink drifting 2 to 8 px per frame, then snaps into its slot; one word every 2 frames; afterwards the block settles 25 px in 0.37 s with quad-out. House-rule flag: word-by-word. Adapt: use it for a 1 to 2 word title only, or let all words wander together and snap on one beat."
+  },
+  {
+   "id": "orb-prompt-mascot-mark--mark-built-from-a-dot",
+   "name": "Mark built from a dot",
+   "film": "orb-prompt-mascot-mark",
+   "film_name": "the design model film",
+   "technique": "T3",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": false,
+   "reference": "references/orb-prompt-mascot-mark/",
+   "breakdown": "originals/orb-prompt-mascot-mark.md",
+   "evidence": [
+    "references/orb-prompt-mascot-mark/src/scenes/MarkBuild.tsx:8-34",
+    "references/orb-prompt-mascot-mark/src/ui.tsx:58-107"
+   ],
+   "text": "(`BUILD`, `markState`, MarkBuild.tsx:8-34; `Mark`, `Lockup`, ui.tsx:58-107). Dot 22 to 213 px on expo-out in 1.81 s (bottom edge fixed), black core on quad-out in 0.9 s, three wedges slide in from the rim in 0.4 s each, 0.033 s apart, then the lockup slides 273 px left on cubic in-out in 2.155 s while the letters drop in warm (#f29a3e) and dry to ink in 0.2 s, 0 to 0.6 s apart. Hold 2.93 s. Relation to the reviewer's favourite ending: it shares the core idea (one mark part arrives alone, then the name follows) but the name arrives letter by letter during the slide, not whole after a dock. Adapt: keep the dot, core and wedges; let the slide finish (dock); then show the whole word at once with a 0.06 s fade."
+  },
+  {
+   "id": "orb-prompt-mascot-mark--leave-at-speed-land-in-the-next-shot",
+   "name": "Leave at speed, land in the next shot",
+   "film": "orb-prompt-mascot-mark",
+   "film_name": "the design model film",
+   "technique": "T4",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": false,
+   "reference": "references/orb-prompt-mascot-mark/",
+   "breakdown": "originals/orb-prompt-mascot-mark.md",
+   "evidence": [
+    "references/orb-prompt-mascot-mark/src/scenes/MarkBuild.tsx:23-24",
+    "references/orb-prompt-mascot-mark/src/scenes/MascotTurn.tsx:37",
+    "references/orb-prompt-mascot-mark/src/scenes/Orb.tsx:21",
+    "references/orb-prompt-mascot-mark/src/scenes/Row.tsx:13"
+   ],
+   "text": "(MarkBuild.tsx:23-24 with Orb.tsx:21; MascotTurn.tsx:37 with Row.tsx:13). The outgoing object accelerates (cubic-in or quint in-out) and is cut before it stops; the next shot opens with the object already moving the same way and brakes on expo-out (1.03 to 1.35 s). Why: the cut hides inside the motion, so the film never stops. Not for: text that must be read in the moment of the cut."
+  },
+  {
+   "id": "orb-prompt-mascot-mark--push-with-a-hidden-jump-cut",
+   "name": "Push with a hidden jump cut",
+   "film": "orb-prompt-mascot-mark",
+   "film_name": "the design model film",
+   "technique": "T5",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/orb-prompt-mascot-mark/",
+   "breakdown": "originals/orb-prompt-mascot-mark.md",
+   "evidence": [
+    "references/orb-prompt-mascot-mark/src/scenes/Prompt.tsx:16-25"
+   ],
+   "text": "(`zoomA`, `zoomB`, Prompt.tsx:16-25). Scale rises on cubic-in for 0.6 to 0.8 s, a hard cut at the fastest frame jumps 1.33x to 1.38x, then an expo-out or quart-out brake of 0.8 to 1.5 s. Why: it feels faster than any continuous zoom with no long blurry middle. House-rule flag: the film has three zoom moves plus a pan (max 2 zooms), the brake of zoom A runs while the prompt starts typing (13.83 s), and the pan (-985 px) runs while it types. Adapt: one push with its jump, landed before the first character; wrap or shorten the text so no pan is needed; let the second push be a cut to a closer framing instead."
+  },
+  {
+   "id": "orb-prompt-mascot-mark--button-floods-the-screen-the-flood-becomes-the",
+   "name": "Button floods the screen, the flood becomes the next object",
+   "film": "orb-prompt-mascot-mark",
+   "film_name": "the design model film",
+   "technique": "T6",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/orb-prompt-mascot-mark/",
+   "breakdown": "originals/orb-prompt-mascot-mark.md",
+   "evidence": [
+    "references/orb-prompt-mascot-mark/src/scenes/Prompt.tsx:58-61,",
+    "references/orb-prompt-mascot-mark/src/scenes/Status.tsx:10-19"
+   ],
+   "text": "(Prompt.tsx:58-61, Status.tsx:10-19). Click: cursor scale 0.72 in 0.1 s, the button jumps to 1.9x for 2 frames; a grey circle grows from the button 25 to 1500 px linearly in 0.11 s; the grey drains to cream in 0.23 s while it shrinks to a 70x200 capsule, which stretches into the dark status pill (quint-out 1.34 s). House-rule flag: the original puts a coloured glow under the dark pill (neon glow). Adapt: soft neutral shadow only, as in the reference (0 30px 60px rgba(60,30,20,0.22)); the pill is opaque, not glass, and its 76 px text passes the size rule."
+  },
+  {
+   "id": "orb-prompt-mascot-mark--strobe-burst-on-the-music-entrance",
+   "name": "Strobe burst on the music entrance",
+   "film": "orb-prompt-mascot-mark",
+   "film_name": "the design model film",
+   "technique": "T7",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/orb-prompt-mascot-mark/",
+   "breakdown": "originals/orb-prompt-mascot-mark.md",
+   "evidence": [
+    "references/orb-prompt-mascot-mark/src/cues.json:25-60",
+    "references/orb-prompt-mascot-mark/src/scenes/Opening.tsx:50-66"
+   ],
+   "text": "(`strobe`, `patterns`, cues.json:25-60; `Strobe`, Opening.tsx:50-66). 23 hard cuts in 1.47 s: soft washes, a red flash, painted frames on 1 to 2 frame holds, the text on top until 5.467 s, the mark dot appearing under the last flashes. Why: it marks the moment the music starts. House-rule flag: too fast for a phone and risky for flashing; the text under it is not readable. Adapt: at most 3 flashes of 3 or more frames each, keep the text whole on top, and never flash pure red over the full frame."
+  },
+  {
+   "id": "orb-prompt-mascot-mark--squash-and-a-real-spring-on-landing",
+   "name": "Squash and a real spring on landing",
+   "film": "orb-prompt-mascot-mark",
+   "film_name": "the design model film",
+   "technique": "T8",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": false,
+   "reference": "references/orb-prompt-mascot-mark/",
+   "breakdown": "originals/orb-prompt-mascot-mark.md",
+   "evidence": [
+    "references/orb-prompt-mascot-mark/src/scenes/MascotTurn.tsx:6-35"
+   ],
+   "text": "(`SQUASH_SPRING`, MascotTurn.tsx:6-35). Hop 37 px up in 0.13 s, fall on cubic-in, land at scale y 0.85 / x 1.16 for 4 frames, then `spring({mass 1, stiffness 196, damping 10.9})` (damping ratio 0.39, 14 rad/s), measured overshoot about 6%. Why: no easing curve fits this landing (best easing RMS 9.2 px against 1.5 px for the spring). Use for characters and soft objects, not for UI cards."
+  },
+  {
+   "id": "orb-prompt-mascot-mark--orb-drop-and-zoom-through",
+   "name": "Orb drop and zoom-through",
+   "film": "orb-prompt-mascot-mark",
+   "film_name": "the design model film",
+   "technique": "T9",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/orb-prompt-mascot-mark/",
+   "breakdown": "originals/orb-prompt-mascot-mark.md",
+   "evidence": [
+    "references/orb-prompt-mascot-mark/src/scenes/Orb.tsx:11-24,",
+    "references/orb-prompt-mascot-mark/src/scenes/Prompt.tsx:65-68"
+   ],
+   "text": "(Orb.tsx:11-24, Prompt.tsx:65-68). The orb drops on quint-out (271 to 536 px, 2.9 s) while it shrinks on cubic in-out (671 to 390 px, 1.5 s), holds 0.15 s, then grows on cubic-in into the cut; the next shot is a field of the orb's own colours. House-rule flag: the logo and text drift at constant speed (about 20 and 13 px/s) for 2 s, a slow constant zoom-out. Adapt: hold the logo and text still after they land."
+  },
+  {
+   "id": "orb-prompt-mascot-mark--montage-of-4-frame-shots-on-the-music-return",
+   "name": "Montage of 4-frame shots on the music return",
+   "film": "orb-prompt-mascot-mark",
+   "film_name": "the design model film",
+   "technique": "T10",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/orb-prompt-mascot-mark/",
+   "breakdown": "originals/orb-prompt-mascot-mark.md",
+   "evidence": [
+    "references/orb-prompt-mascot-mark/src/cues.json:61-81",
+    "references/orb-prompt-mascot-mark/src/scenes/Montage.tsx"
+   ],
+   "text": "(`montage`, cues.json:61-81; Montage.tsx). 19 shots of 0.133 s, starting on the bass return after a 5.4 s near-silent stretch, the hero always near the centre so the eye does not travel. House-rule flag: too fast to read on a phone. Adapt: 6 to 8 shots of 6 to 8 frames, hero fixed at the centre."
+  },
+  {
+   "id": "orb-prompt-mascot-mark--sticker-slap-on-twos",
+   "name": "Sticker slap on twos",
+   "film": "orb-prompt-mascot-mark",
+   "film_name": "the design model film",
+   "technique": "T11",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/orb-prompt-mascot-mark/",
+   "breakdown": "originals/orb-prompt-mascot-mark.md",
+   "evidence": [
+    "references/orb-prompt-mascot-mark/src/scenes/Stickers.tsx:8-38"
+   ],
+   "text": "(`Key` tables, Stickers.tsx:8-38). Five stickers land 0.07 to 0.23 s apart, each with 1 to 3 held poses (paper back, then printed front), on a 15 fps clock; the group then lifts 59 px on cubic-in before the cut. House-rule flag: the small printed line on the card is under 40 px. Adapt: stickers carry one big word each or no text."
+  },
+  {
+   "id": "router-lines-to-cards--one-dot-carries-the-eye-through-the-whole-film",
+   "name": "One dot carries the eye through the whole film",
+   "film": "router-lines-to-cards",
+   "film_name": "the model router film",
+   "technique": "T1",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/router-lines-to-cards/",
+   "breakdown": "originals/router-lines-to-cards.md",
+   "evidence": [
+    "references/router-lines-to-cards/src/scenes/Router.tsx:27-38",
+    "references/router-lines-to-cards/src/scenes/Router.tsx:270,276"
+   ],
+   "text": "- What it does: A single glowing dot is born from the prompt box, flies into the chart panel, points at each chart, becomes the origin of the fan, and is the root of every branch line to the cards.\n- Why it works: The viewer never has to search for the subject. Five acts read as one route with no cut.\n- Parameters: dot r 17 px; flight 6.12 to 6.75 s on a quadratic curve (1405, 705) -> (1150, 300) -> (955, 536), inOut; x keys [8.8, 9.6, 10.35, 11.1, 11.3, 11.8, 12.1, 12.9] s -> [955, 807, 807, 1082, 1040, 1103, 1103, 776] px\n- Implemented in: src/scenes/Router.tsx:27-38 (dotPos), src/scenes/Router.tsx:270,276 (Node)\n- When not to use: Stories with several equal subjects; one dot then hides the others.\n- House rules: The dot glow (two box shadows, 18 px and 46 px) breaks \"no neon glow\". Adapt: keep the radial fill and drop the 46 px outer shadow, or use a 2 px ring."
+  },
+  {
+   "id": "router-lines-to-cards--collapse-a-ui-element-into-a-point",
+   "name": "Collapse a UI element into a point",
+   "film": "router-lines-to-cards",
+   "film_name": "the model router film",
+   "technique": "T2",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/router-lines-to-cards/",
+   "breakdown": "originals/router-lines-to-cards.md",
+   "evidence": [
+    "references/router-lines-to-cards/src/scenes/Intro.tsx:46-55,71-95,",
+    "references/router-lines-to-cards/src/scenes/Router.tsx:243"
+   ],
+   "text": "- What it does: The prompt box text fades in 0.1 s, then the four box edges interpolate to a 26 px square at the send button, and the dot mounts on that spot while the box fades in 4 frames.\n- Why it works: The click visibly turns the request into a thing that travels. It answers \"what happened to my prompt\".\n- Parameters: text fade 5.85 to 5.95 s inOut; edges (469, 1450, 629, 744) -> (1392, 1418, 692, 718) over 5.85 to 6.17 s, inOut = Easing.bezier(0.65, 0, 0.35, 1); radius 8 -> 14 px; box fade 6.10 to 6.16 s linear; dot mounts at 6.10 s\n- Implemented in: src/scenes/Intro.tsx:46-55,71-95, src/scenes/Router.tsx:243\n- When not to use: When the element must stay readable during the move.\n- House rules: Text fades before the shrink, so no live text is squeezed. The send button is clipped by the shrinking box while it fades; anchor the button to the right edge so it is not cut."
+  },
+  {
+   "id": "router-lines-to-cards--cue-table-and-one-ramp-helper-no-sequences",
+   "name": "Cue table and one ramp helper, no Sequences",
+   "film": "router-lines-to-cards",
+   "film_name": "the model router film",
+   "technique": "T3",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/router-lines-to-cards/",
+   "breakdown": "originals/router-lines-to-cards.md",
+   "evidence": [
+    "references/router-lines-to-cards/src/timeline.ts:10-40",
+    "references/router-lines-to-cards/src/timeline.ts:60-70"
+   ],
+   "text": "- What it does: Every beat is a named second in one table. Every motion is ramp(t, a, b, from, to, easing) with clamping and an ease-out default, so each element is a pure function of time.\n- Why it works: Overlaps and crossfades between acts are free, and timing changes in one place. The easing stays consistent.\n- Parameters: ramp default easing out = Easing.bezier(0.16, 1, 0.3, 1); keys default inOut = Easing.bezier(0.65, 0, 0.35, 1); expoOut for counters\n- Implemented in: src/timeline.ts:10-40 (CUE), src/timeline.ts:60-70 (easings, ramp, keys)\n- When not to use: Long films with many independent shots; there Sequences keep each shot isolated and cheaper to render.\n- House rules: No rule is broken."
+  },
+  {
+   "id": "router-lines-to-cards--focus-by-alpha-with-the-label",
+   "name": "Focus by alpha, with the label",
+   "film": "router-lines-to-cards",
+   "film_name": "the model router film",
+   "technique": "T4",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/router-lines-to-cards/",
+   "breakdown": "originals/router-lines-to-cards.md",
+   "evidence": [
+    "references/router-lines-to-cards/src/scenes/Router.tsx:252-253,262-263",
+    "references/router-lines-to-cards/src/scenes/Router.tsx:51-52"
+   ],
+   "text": "- What it does: Two charts share one panel. When a label lifts in under one chart, that chart brightens and the other dims. Before the next act both return to the same level.\n- Why it works: It directs attention without moving or zooming anything, so the charts stay readable.\n- Parameters: left alpha 0.6 -> 0.74 at 8.7 s, -> 0.3 at 10.33 s, -> 0.42 at 12.05 s; right 0.58 -> 0.34 -> 0.62 -> 0.42; each change 0.2 to 0.25 s, inOut; labels 60 px, 0.18 s lift of 10 px\n- Implemented in: src/scenes/Router.tsx:51-52 (Charts), src/scenes/Router.tsx:252-253,262-263\n- When not to use: Charts that need full contrast for reading exact values.\n- House rules: No rule is broken."
+  },
+  {
+   "id": "router-lines-to-cards--bar-build-with-a-birth-color-and-a-sweep",
+   "name": "Bar build with a birth color and a sweep",
+   "film": "router-lines-to-cards",
+   "film_name": "the model router film",
+   "technique": "T5",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/router-lines-to-cards/",
+   "breakdown": "originals/router-lines-to-cards.md",
+   "evidence": [
+    "references/router-lines-to-cards/src/scenes/Router.tsx:54,61-75"
+   ],
+   "text": "- What it does: Bars grow left to right in a short stagger. Each bar is born lavender and cools to white. Later a soft lavender band sweeps across the bars when that chart is named.\n- Why it works: The color change shows \"new data\" without labels, and the sweep re-activates the chart at the moment of focus.\n- Parameters: 22 bars, height 0 -> 207 to 231 px in 0.28 s (out), stagger 0.05 s from 6.8 s; lavender 0.9 -> 0 over bi + 0.12 to bi + 0.55 s, linear; sweep index 9 -> 25, 10.35 to 11.0 s, linear, band width 3 bars\n- Implemented in: src/scenes/Router.tsx:54,61-75\n- When not to use: More than about 40 bars; the stagger gets too long.\n- House rules: Bars grow from height 0, which is a normal chart build. Do not move the camera while bars grow (here the camera is still)."
+  },
+  {
+   "id": "router-lines-to-cards--fan-of-rays-drawn-middle-out",
+   "name": "Fan of rays drawn middle-out",
+   "film": "router-lines-to-cards",
+   "film_name": "the model router film",
+   "technique": "T6",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/router-lines-to-cards/",
+   "breakdown": "originals/router-lines-to-cards.md",
+   "evidence": [
+    "references/router-lines-to-cards/src/scenes/Router.tsx:124-155",
+    "references/router-lines-to-cards/src/scenes/Router.tsx:40-47"
+   ],
+   "text": "- What it does: Thirteen cubic curves leave one point and land on a circle at even angles. Each draws with pathLength 1 and a dash offset, the middle ray first and the outer rays last. Pulse dots then ride some rays.\n- Why it works: One input visibly becomes many options. The middle-out order keeps the shape symmetric while it grows.\n- Parameters: angles -78 + 13k degrees, k = 0..12; start (776, 536), end on circle (960, 536) r 210; control points (start x + 110, 8% of the height) and (end x - 140, end y); draw 0.9 s inOut, stagger |k - 6| x 0.05 s from 12.85 s; pulses on odd rays, 0.55 trips per second\n- Implemented in: src/scenes/Router.tsx:40-47 (rayGeom), src/scenes/Router.tsx:124-155 (Fan)\n- When not to use: Fewer than 4 targets; then draw explicit lines instead.\n- House rules: No rule is broken. The original draws the bundle faster (about 0.45 s), which reads better; use 0.45 s per ray."
+  },
+  {
+   "id": "router-lines-to-cards--camera-layer-with-no-text-inside",
+   "name": "Camera layer with no text inside",
+   "film": "router-lines-to-cards",
+   "film_name": "the model router film",
+   "technique": "T7",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/router-lines-to-cards/",
+   "breakdown": "originals/router-lines-to-cards.md",
+   "evidence": [
+    "references/router-lines-to-cards/src/scenes/Router.tsx:8,245-250,267-276"
+   ],
+   "text": "- What it does: Only the fan, the rings and the dot live in the scaled camera layer. All text and the cards live outside it. The dot position is converted to screen space for the branch lines, and a second dot is drawn on top at the scaled size.\n- Why it works: The camera can push without scaling any text, and the cards land at exact pixel positions.\n- Parameters: scale 1 -> 1.18, transformOrigin 0 0, translate (338 - 1.18 x 960, 536 - 1.18 x 536) = (-794.8, -96.48) px, 14.8 to 15.6 s, inOut; dotScreen = dot x scale + translate\n- Implemented in: src/scenes/Router.tsx:8,245-250,267-276\n- When not to use: When the text must travel with the scene; then animate text positions separately.\n- House rules: Follows \"no zoom on live text\". The question line and the charts fade out before or during the push (14.6 to 15.0 s); keep that order."
+  },
+  {
+   "id": "router-lines-to-cards--branch-line-leads-card-follows",
+   "name": "Branch line leads, card follows",
+   "film": "router-lines-to-cards",
+   "film_name": "the model router film",
+   "technique": "T8",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/router-lines-to-cards/",
+   "breakdown": "originals/router-lines-to-cards.md",
+   "evidence": [
+    "references/router-lines-to-cards/src/scenes/Router.tsx:180-240"
+   ],
+   "text": "- What it does: For each card a cubic line draws from the dot to the card left edge with a small head dot. The line starts 0.15 s before its card slides in, so the card looks delivered by the line.\n- Why it works: Cause and effect: the router sends, the card arrives.\n- Parameters: line 0.45 s inOut from T - 0.15; card x +18 -> 0 px and opacity 0 -> 0.6 in 0.12 s, then 0.6 -> 1 in 0.17 s from T + 0.15; T = 15.5, 16.2, 16.9, 17.6 s (0.7 s rhythm)\n- Implemented in: src/scenes/Router.tsx:180-240 (Row, FeatureRays)\n- When not to use: Cards that are not caused by the source point.\n- House rules: Line 1 starts at 15.35 s while the camera still moves (until 15.6 s). It is a line, not a number, but to follow the rule fully start the first line at 15.6 s."
+  },
+  {
+   "id": "router-lines-to-cards--two-step-card-light-up-with-an-expo-out-counter",
+   "name": "Two-step card light-up with an expo-out counter and icon strokes",
+   "film": "router-lines-to-cards",
+   "film_name": "the model router film",
+   "technique": "T9",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/router-lines-to-cards/",
+   "breakdown": "originals/router-lines-to-cards.md",
+   "evidence": [
+    "references/router-lines-to-cards/src/scenes/Router.tsx:157-217",
+    "references/router-lines-to-cards/src/timeline.ts:62"
+   ],
+   "text": "- What it does: Cards arrive half lit, then light fully. Card 1 counts to 99.9% with an exponential ease-out; the other cards draw their icon strokes.\n- Why it works: The two-step light-up gives a \"loaded\" beat. The braking counter lands on the number instead of ticking evenly.\n- Parameters: counter 0 -> 99.9 over T + 0.22 to T + 1.25 s, expoOut (1 - 2^(-10x)) / (1 - 2^-10), toFixed(1); icons pathLength 1, T + 0.28 to T + 0.65 s, inOut\n- Implemented in: src/scenes/Router.tsx:157-217 (Icon, Row), src/timeline.ts:62\n- When not to use: Counters that must show exact intermediate values.\n- House rules: The counter runs after the camera stops (15.72 s vs 15.6 s), which follows \"no camera move while a number animates\". The 24 px percent sign is below 40 px; raise it."
+  },
+  {
+   "id": "router-lines-to-cards--blur-in-text",
+   "name": "Blur-in text",
+   "film": "router-lines-to-cards",
+   "film_name": "the model router film",
+   "technique": "T10",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/router-lines-to-cards/",
+   "breakdown": "originals/router-lines-to-cards.md",
+   "evidence": [
+    "references/router-lines-to-cards/src/scenes/Intro.tsx:9-32"
+   ],
+   "text": "- What it does: Headline lines come in with opacity, a 16 px rise and blur 8 -> 0 px, one line at a time. They leave with blur 0 -> 6 px.\n- Why it works: It reads as a camera focus pull, softer than a slide.\n- Parameters: 0.3 s, out = Easing.bezier(0.16, 1, 0.3, 1) (default easing of ramp); lines 1.0 s apart; out 0.25 s inOut, 0.12 s apart\n- Implemented in: src/scenes/Intro.tsx:9-32 (Line)\n- When not to use: Small text; blur on text under 40 px looks dirty.\n- House rules: No rule is broken. The original also blurs in the end name (22.5 to 22.6 s); the reference does not."
+  },
+  {
+   "id": "voice-typing-waveform--one-stage-one-clock-one-cue-table",
+   "name": "One stage, one clock, one cue table",
+   "film": "voice-typing-waveform",
+   "film_name": "the voice notes film",
+   "technique": "T1",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/voice-typing-waveform/",
+   "breakdown": "originals/voice-typing-waveform.md",
+   "evidence": [
+    "references/voice-typing-waveform/src/Film.tsx",
+    "references/voice-typing-waveform/src/Root.tsx",
+    "references/voice-typing-waveform/src/timeline.ts"
+   ],
+   "text": "- What it does: Every layer is a pure function of one second t. All cue times sit in one file. Each 'Anim' composition is the same stage started at an offset.\n- Why it works: A persistent object (the pill) can cross every scene without a cut, a cue moves in one place, and sound can be laid on the same numbers.\n- Exact parameters: t = from + frame / fps; cues in seconds in src/timeline.ts; Anim compositions use defaultProps {from} and durationInFrames = frames(to - from).\n- Implemented in: src/Film.tsx Film (19-35); src/timeline.ts; src/Root.tsx (8-37)\n- When not to use it: A film built from unrelated shots joined by hard cuts gains little; per-scene Sequences are simpler there.\n- House rules: No conflict."
+  },
+  {
+   "id": "voice-typing-waveform--a-spring-as-an-interpolate-easing-that-lands",
+   "name": "A spring as an interpolate easing that lands exactly",
+   "film": "voice-typing-waveform",
+   "film_name": "the voice notes film",
+   "technique": "T2",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/voice-typing-waveform/",
+   "breakdown": "originals/voice-typing-waveform.md",
+   "evidence": [
+    "references/voice-typing-waveform/src/easing.ts"
+   ],
+   "text": "- What it does: springEasing(bounce) returns an underdamped spring sampled over the move's own seconds, with the last 0.1% eased out so it ends exactly on 1.\n- Why it works: Covers 90% of the move in the first 22% and passes the target by 8%, which reads as quick and physical, while keeping a fixed duration in a cue table.\n- Exact parameters: bounce 0.08; REST 0.001; peak 1.08 at 36.6% of the move; used for the fn rise (0.48 s), row re-centre (0.5 s), pill rise (0.42 s), lockup letters (0.22 s).\n- Implemented in: src/easing.ts springEasing (40-50), SPRING (52)\n- When not to use it: Anything that meets a hard stop (use bounce 0); camera scale; large text. The original's fn rise is a soft 0.65 s deceleration, not this spring.\n- House rules: No conflict. Do not use it for a zoom."
+  },
+  {
+   "id": "voice-typing-waveform--reserve-the-final-layout-move-the-group-once",
+   "name": "Reserve the final layout, move the group once (measured on the original)",
+   "film": "voice-typing-waveform",
+   "film_name": "the voice notes film",
+   "technique": "T3",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/voice-typing-waveform/",
+   "breakdown": "originals/voice-typing-waveform.md",
+   "evidence": [
+    "references/voice-typing-waveform/src/scenes/keys.tsx"
+   ],
+   "text": "- What it does: When items join a row one by one, the original slides the row to its FINAL centred position in one move at the first arrival; later items drop into reserved slots.\n- Why it works: One move instead of three: no overlap between arriving and landed items, and the eye is free for the landings.\n- Exact parameters: Measured: 532 px left in 0.27 s (1.00-1.27 s), progress 3% / 27% / 61% / 97% at 0.00 / 0.10 / 0.17 / 0.23 s, close to an ease-in-out sine, Easing.bezier(0.37, 0, 0.63, 1); no overshoot. To build it with the reference: use slotX(index, 4) as each key's slot and one tween for the fn key.\n- Implemented in: Reference implements the per-landing variant: src/scenes/keys.tsx slotX (17-24), rowX (26-34). The measured one-move variant is not in code.\n- When not to use it: When the final count is unknown or items arrive seconds apart.\n- House rules: No conflict."
+  },
+  {
+   "id": "voice-typing-waveform--blur-that-follows-speed",
+   "name": "Blur that follows speed",
+   "film": "voice-typing-waveform",
+   "film_name": "the voice notes film",
+   "technique": "T4",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/voice-typing-waveform/",
+   "breakdown": "originals/voice-typing-waveform.md",
+   "evidence": [
+    "references/voice-typing-waveform/src/scenes/apps.tsx",
+    "references/voice-typing-waveform/src/scenes/keys.tsx"
+   ],
+   "text": "- What it does: A moving object carries CSS blur proportional to its speed, so it is sharp at rest and smeared in flight.\n- Why it works: A fast move at 60 fps without blur arrives as separate pictures; blur that drops to 0 on landing makes the landing read crisp.\n- Exact parameters: Keys: blur = min(14, 16 x speed) px, speed = (1 - flight) + scatter, off under 0.02. Reel: (1 - enter + leave) x 9 px; from tile 7, fixed 12 px plus scaleY(1.5). The original uses directional (vertical) blur, which CSS blur cannot do; a stretched copy or the recreation's motion-blur pass (Shutter) gets closer.\n- Implemented in: src/scenes/keys.tsx (55, 64); src/scenes/apps.tsx Slot (48, 64-65)\n- When not to use it: On text the viewer must read during the move.\n- House rules: No conflict."
+  },
+  {
+   "id": "voice-typing-waveform--listening-pill-with-an-enveloped-noise-waveform",
+   "name": "Listening pill with an enveloped noise waveform",
+   "film": "voice-typing-waveform",
+   "film_name": "the voice notes film",
+   "technique": "T5",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/voice-typing-waveform/",
+   "breakdown": "originals/voice-typing-waveform.md",
+   "evidence": [
+    "references/voice-typing-waveform/src/motion.ts",
+    "references/voice-typing-waveform/src/pill.tsx",
+    "references/voice-typing-waveform/src/scenes/hud.tsx"
+   ],
+   "text": "- What it does: 11 rounded marks whose heights are a fixed envelope times smooth value noise, so the waveform lives but keeps its shape.\n- Why it works: Reads as 'listening' without real audio; deterministic, so every render is identical.\n- Exact parameters: ENVELOPE [0.08, 0.1, 0.16, 0.42, 0.7, 1, 0.78, 0.5, 0.22, 0.1, 0.08]; height = max(0.075, env x (0.55 + 0.45 x noise(9t + 1.7i, i)) x 0.62) x pill height; span 0.56 x width; mark width 0.05 x height; pill 600 x 244 listening, 360 x 145 docked.\n- Implemented in: src/pill.tsx Pill, markHeight (7-63); src/motion.ts noise (30-40); path in src/scenes/hud.tsx pillAt (12-24)\n- When not to use it: When real audio levels exist (drive the marks from them).\n- House rules: BREAKS 'no neon glow': the green halo (box-shadow 0.55h blur at 0.62 alpha) is a neon glow. Adapt: set glow to 0 and show 'listening' with the waveform and a 2 px ring or a soft dark shadow only."
+  },
+  {
+   "id": "voice-typing-waveform--paper-fan-reveal-from-a-moving-apex",
+   "name": "Paper fan reveal from a moving apex",
+   "film": "voice-typing-waveform",
+   "film_name": "the voice notes film",
+   "technique": "T6",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/voice-typing-waveform/",
+   "breakdown": "originals/voice-typing-waveform.md",
+   "evidence": [
+    "references/voice-typing-waveform/src/scenes/collage.tsx"
+   ],
+   "text": "- What it does: Several strips are drawn as triangles from one apex to the far right between two angles; the angle opens and the apex runs left, so a thin wedge blooms into a full sheet.\n- Why it works: Shaping linear progress with p^2.6 keeps it a narrow wedge for the first 40% (10.6 deg at 5.40 s), then it blooms, which reads as paper unrolling, not as a mask growing.\n- Exact parameters: open = mix(0.4, 88, p^2.6) deg; apexX = mix(pillRight, -900, p^2.4); late = p^3 adds 8-26 deg to outer strips; p linear over 0.80 s; strips torn by feTurbulence baseFrequency 0.035 x 3 octaves + feDisplacementMap scale 22, grain by fractalNoise 0.9 at alpha 0.16 multiply.\n- Implemented in: src/scenes/collage.tsx strip (48-53), Ribbon (56-102), PaperFilters (16-46)\n- When not to use it: Behind live UI text that must stay readable while the strips cross it.\n- House rules: Mask edges: the strips sit BELOW the card layer, so no edge cuts the card or its text; keep it that way. The recreation keeps the fan flat; the original's strips are photographed paper."
+  },
+  {
+   "id": "voice-typing-waveform--typing-that-never-reflows-with-drying-ink",
+   "name": "Typing that never reflows, with drying ink",
+   "film": "voice-typing-waveform",
+   "film_name": "the voice notes film",
+   "technique": "T7",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/voice-typing-waveform/",
+   "breakdown": "originals/voice-typing-waveform.md",
+   "evidence": [
+    "references/voice-typing-waveform/src/typing.tsx"
+   ],
+   "text": "- What it does: Every character is laid out from the start and transparent until its birth time; a fresh character is a pastel that dries to ink.\n- Why it works: No reflow means the line never jumps; the drying colour shows where the 'voice' is writing without a cursor.\n- Exact parameters: typedTimes(text, start, end, byWord): byWord = true puts characters in fixed groups of 3 (floor(i / 3) x 3), not words; byWord = false is linear per character. inkAt: 4 pastels #e3a3e8 #a9b2f0 #8fc7d8 #b4d46e, cycled every 3 characters; fresh for 0.064 s, then linear to ink over 0.16 s.\n- Implemented in: src/typing.tsx typedTimes (9-16), inkAt (24-31), Typed (49-70)\n- When not to use it: For film titles that should land whole.\n- House rules: RISK for 'no word-by-word text': the 3-character bursts read close to word-by-word. Use it only for text typed into a product UI at product speed, never for the film's own titles; for titles show the line whole."
+  },
+  {
+   "id": "voice-typing-waveform--erase-then-collapse-the-card-around-the-next",
+   "name": "Erase, then collapse the card around the next line",
+   "film": "voice-typing-waveform",
+   "film_name": "the voice notes film",
+   "technique": "T8",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/voice-typing-waveform/",
+   "breakdown": "originals/voice-typing-waveform.md",
+   "evidence": [
+    "references/voice-typing-waveform/src/scenes/apps.tsx",
+    "references/voice-typing-waveform/src/scenes/chat.tsx"
+   ],
+   "text": "- What it does: The sentence is erased from its end; the next short line types inside the same card; the card is then re-drawn as a plain box at the exact on-screen rectangle of the pushed-in card and collapses to wrap the line before it fades.\n- Why it works: The hand-off between two layers is invisible because the new box starts at the old box's computed screen rectangle; the line keeps the viewer's eye through the change.\n- Exact parameters: Erase 0.00845 s per character, last first, 9.12-9.72 s. Card on screen = CAMERA + (CARD - CAMERA) x 1.3 = 182.3..1739.7 x 370.2..726.4 px. Wrap 0.35 s GLIDE to left -120, right = text right + 70, top +30, bottom +10; fade 0.15 s. Line x 282 -> 562, size 76 -> 67 over 0.65 s GLIDE.\n- Implemented in: src/scenes/chat.tsx ERASED (53-56); src/scenes/apps.tsx CARD_ON_SCREEN (21-26), AppsScene (76-131)\n- When not to use it: When the card must stay as product UI after the line arrives.\n- House rules: BREAKS 'no zoom on live text': the line's font size animates 76 -> 67 px while it is still typing. Adapt: keep the size fixed and move only x, y, or finish typing before the settle."
+  },
+  {
+   "id": "voice-typing-waveform--accelerating-slot-reel",
+   "name": "Accelerating slot reel",
+   "film": "voice-typing-waveform",
+   "film_name": "the voice notes film",
+   "technique": "T9",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/voice-typing-waveform/",
+   "breakdown": "originals/voice-typing-waveform.md",
+   "evidence": [
+    "references/voice-typing-waveform/src/scenes/apps.tsx",
+    "references/voice-typing-waveform/src/timeline.ts"
+   ],
+   "text": "- What it does: Tiles slide up through one slot; the gaps between arrivals shrink, so the reel speeds up until it is a vertical blur.\n- Why it works: Shows 'many apps' in under 4 s without a grid; the acceleration builds energy into the next beat.\n- Exact parameters: Arrivals 10.45, 11.14, 11.64, 12.28, 12.74, 13.12, 13.24, 13.34, 13.43, 13.51, 13.58, 13.65, 13.72, 13.79 s; move window min(0.2, 0.6 x gap); travel 96 px (original about 150 in, 190 out); EXPO_OUT; tile 160 px white, radius 30; from tile 7 blur 12 px and scaleY 1.5.\n- Implemented in: src/scenes/apps.tsx Slot (34-74); src/timeline.ts APPS.icons (52)\n- When not to use it: When each item must be read; past about 6 per second nothing is legible.\n- House rules: No conflict (tiles carry no text)."
+  },
+  {
+   "id": "voice-typing-waveform--mark-drawn-from-its-centre-lockup-centred-while",
+   "name": "Mark drawn from its centre, lockup centred while letters arrive",
+   "film": "voice-typing-waveform",
+   "film_name": "the voice notes film",
+   "technique": "T10",
+   "origin": "measured from the original film and its frame-checked recreation",
+   "has_owner_rule_flag": true,
+   "reference": "references/voice-typing-waveform/",
+   "breakdown": "originals/voice-typing-waveform.md",
+   "evidence": [
+    "references/voice-typing-waveform/src/mark.tsx",
+    "references/voice-typing-waveform/src/scenes/end.tsx"
+   ],
+   "text": "- What it does: The mark is a stroked path with pathLength 1 drawn by strokeDashoffset 1 -> 0, holds, shrinks; letters appear one by one and the pair is re-centred from estimated per-letter advances.\n- Why it works: The draw gives the end card its own beat after the hard cut; centring from advances avoids measuring text in the browser.\n- Exact parameters: Draw 0.29 s linear; grow x1.035 over 0.28 s; shrink 560 -> 252 px over 0.26 s GLIDE; letters every 0.0867 s; per-letter SPRING over 0.22 s; reference ADVANCE [1.06, 0.72, 1.04, 1.06, 1.04, 0.92, 0.66], WORD_WIDTH 890, gap 56, MARK_INK 0.78. The original lets the re-centre trail the letters and land 0.5 s later on a long ease-out.\n- Implemented in: src/mark.tsx Mark (41-68); src/scenes/end.tsx EndScene (25-68)\n- When not to use it: With a mark that is not a single stroke; re-estimate advances for any new word or font.\n- House rules: BREAKS 'every element appears whole' (the draw-on) and is close to 'no word-by-word text' (letters arrive one by one). Adapt: bring the whole mark in with a short scale and fade, show the wordmark whole and slide the pair to centre in one 0.5 s ease-out, as the original's lagging re-centre does."
+  }
+ ]
+}

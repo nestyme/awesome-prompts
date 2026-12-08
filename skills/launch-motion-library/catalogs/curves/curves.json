@@ -1,0 +1,962 @@
+{
+ "version": "5.0-audited",
+ "audited": "2026-12-04",
+ "count_method": "usage_count = number of easing call sites (interpolate, ramp, tween, progress, keys) in the original films that use the curve, including calls that rely on a helper's default easing. Found with a script that reads each call's easing argument, then checked by hand. Definitions are not counted.",
+ "origin_values": "original = used in the code of an original film; agent-made (not seen in any original) = no original uses it",
+ "removed_in_audit": {
+  "ids": [
+   "quart-out",
+   "snappy-out",
+   "decel-heavy",
+   "quart-in-out",
+   "expo-in-out",
+   "material-standard",
+   "cubic-in"
+  ],
+  "reason": "Their only source was a bezier fitted to a video (clip-measured); the same numbers do not exist in any original's code."
+ },
+ "owner_rules": [
+  "No constant-speed (linear) zoom.",
+  "At most 2 zooms per film. Each zoom is a symmetric S-curve.",
+  "Never zoom live text.",
+  "No camera move while a number or chart animates: the plate stays locked.",
+  "Soft, calm motion. No trembling frame.",
+  "Back-out (Easing.out(Easing.back(1.5))) is used by the best original (agent-team-panels) for card pops and the end mark pop. Do not use it on camera moves, text lines, or moves longer than about 0.6 s."
+ ],
+ "total": 22,
+ "curves": [
+  {
+   "id": "expo-out",
+   "name": "Expo Out",
+   "type": "cubic-bezier",
+   "params": {
+    "bezier": [
+     0.16,
+     1,
+     0.3,
+     1
+    ]
+   },
+   "origin": "original",
+   "used_in": [
+    "agent-team",
+    "router",
+    "node-graph",
+    "voice-typing",
+    "dashboards"
+   ],
+   "usage_count": 82,
+   "uses": [
+    {
+     "film": "agent-team",
+     "count": 30,
+     "definition": "references/agent-team-panels/src/ui.tsx:8",
+     "calls": [
+      "references/agent-team-panels/src/ui.tsx:26",
+      "references/agent-team-panels/src/scenes/Bring.tsx:19",
+      "references/agent-team-panels/src/scenes/Bring.tsx:25",
+      "references/agent-team-panels/src/scenes/Bring.tsx:27",
+      "references/agent-team-panels/src/scenes/Working.tsx:23",
+      "references/agent-team-panels/src/scenes/Working.tsx:24",
+      "references/agent-team-panels/src/scenes/Working.tsx:26",
+      "references/agent-team-panels/src/scenes/Working.tsx:36",
+      "references/agent-team-panels/src/scenes/Working.tsx:54",
+      "references/agent-team-panels/src/scenes/ChatThread.tsx:54",
+      "references/agent-team-panels/src/scenes/ChatThread.tsx:60",
+      "references/agent-team-panels/src/scenes/End.tsx:18",
+      "references/agent-team-panels/src/scenes/End.tsx:19",
+      "references/agent-team-panels/src/scenes/End.tsx:22",
+      "references/agent-team-panels/src/scenes/End.tsx:23",
+      "references/agent-team-panels/src/scenes/Hello.tsx:7",
+      "references/agent-team-panels/src/scenes/Hello.tsx:15",
+      "references/agent-team-panels/src/scenes/Collage.tsx:10",
+      "references/agent-team-panels/src/scenes/Collage.tsx:12",
+      "references/agent-team-panels/src/scenes/Collage.tsx:31",
+      "references/agent-team-panels/src/scenes/Collage.tsx:33",
+      "references/agent-team-panels/src/scenes/Collage.tsx:78",
+      "references/agent-team-panels/src/scenes/Collage.tsx:78",
+      "references/agent-team-panels/src/scenes/Collage.tsx:98",
+      "references/agent-team-panels/src/scenes/Collage.tsx:144",
+      "references/agent-team-panels/src/scenes/Collage.tsx:144",
+      "references/agent-team-panels/src/scenes/Collage.tsx:157",
+      "references/agent-team-panels/src/scenes/Create.tsx:30",
+      "references/agent-team-panels/src/scenes/Create.tsx:32",
+      "references/agent-team-panels/src/scenes/Create.tsx:33"
+     ],
+     "note": "ramp() uses it as its default easing (ui.tsx:19); the line is listed twice when one line has two calls"
+    },
+    {
+     "film": "router",
+     "count": 30,
+     "definition": "references/router-lines-to-cards/src/timeline.ts:60",
+     "calls": [
+      "references/router-lines-to-cards/src/Root.tsx:16",
+      "references/router-lines-to-cards/src/Root.tsx:17",
+      "references/router-lines-to-cards/src/scenes/EndCard.tsx:8",
+      "references/router-lines-to-cards/src/scenes/EndCard.tsx:9",
+      "references/router-lines-to-cards/src/scenes/Intro.tsx:10",
+      "references/router-lines-to-cards/src/scenes/Intro.tsx:44",
+      "references/router-lines-to-cards/src/scenes/Intro.tsx:58",
+      "references/router-lines-to-cards/src/scenes/Intro.tsx:59",
+      "references/router-lines-to-cards/src/scenes/Intro.tsx:61",
+      "references/router-lines-to-cards/src/scenes/Intro.tsx:61",
+      "references/router-lines-to-cards/src/scenes/Intro.tsx:62",
+      "references/router-lines-to-cards/src/scenes/Intro.tsx:63",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:53",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:60",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:63",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:80",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:90",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:90",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:125",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:127",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:143",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:148",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:182",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:183",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:251",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:252",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:253",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:254",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:264",
+      "references/router-lines-to-cards/src/scenes/Chrome.tsx:36"
+     ],
+     "note": "ramp() default (timeline.ts:64)"
+    },
+    {
+     "film": "node-graph",
+     "count": 13,
+     "definition": "references/node-graph-agent-cursor/src/pieces.tsx:5",
+     "calls": [
+      "references/node-graph-agent-cursor/src/scenes.tsx:50",
+      "references/node-graph-agent-cursor/src/scenes.tsx:56",
+      "references/node-graph-agent-cursor/src/scenes.tsx:67",
+      "references/node-graph-agent-cursor/src/scenes.tsx:72",
+      "references/node-graph-agent-cursor/src/scenes.tsx:226",
+      "references/node-graph-agent-cursor/src/scenes.tsx:318",
+      "references/node-graph-agent-cursor/src/scenes.tsx:413",
+      "references/node-graph-agent-cursor/src/scenes.tsx:569",
+      "references/node-graph-agent-cursor/src/scenes.tsx:738",
+      "references/node-graph-agent-cursor/src/scenes.tsx:743",
+      "references/node-graph-agent-cursor/src/scenes.tsx:748",
+      "references/node-graph-agent-cursor/src/scenes.tsx:896",
+      "references/node-graph-agent-cursor/src/scenes.tsx:1110"
+     ]
+    },
+    {
+     "film": "voice-typing",
+     "count": 5,
+     "definition": "references/voice-typing-waveform/src/easing.ts:4",
+     "calls": [
+      "references/voice-typing-waveform/src/scenes/apps.tsx:44",
+      "references/voice-typing-waveform/src/scenes/apps.tsx:45",
+      "references/voice-typing-waveform/src/scenes/collage.tsx:60",
+      "references/voice-typing-waveform/src/scenes/chat.tsx:60",
+      "references/voice-typing-waveform/src/scenes/chat.tsx:62"
+     ]
+    },
+    {
+     "film": "dashboards",
+     "count": 4,
+     "definition": "references/dashboard-motion-city/src/city.tsx:6",
+     "calls": [
+      "references/dashboard-motion-city/src/city.tsx:56",
+      "references/dashboard-motion-city/src/city.tsx:133",
+      "references/dashboard-motion-city/src/product.tsx:245",
+      "references/dashboard-motion-city/src/product.tsx:316"
+     ],
+     "note": "also defined at product.tsx:6; city.tsx:56 drives the city camera scale keys"
+    }
+   ],
+   "feel": "Fast start, very long soft landing",
+   "when_to_use": "The default for almost every entrance in the originals: card rises, fades, cursor arrival, counters, wordmark fades",
+   "when_never": "Not for camera zooms: the house rule asks for a symmetric S-curve (dashboards does use it on its city camera, city.tsx:56). Not for exits",
+   "code": "const easeOut = Easing.bezier(0.16, 1, 0.3, 1);",
+   "plot": "plots/expo-out.png"
+  },
+  {
+   "id": "soft-out",
+   "name": "Soft Out",
+   "type": "cubic-bezier",
+   "params": {
+    "bezier": [
+     0.22,
+     1,
+     0.36,
+     1
+    ]
+   },
+   "origin": "original",
+   "used_in": [
+    "voice-typing"
+   ],
+   "usage_count": 2,
+   "uses": [
+    {
+     "film": "voice-typing",
+     "count": 2,
+     "definition": "references/voice-typing-waveform/src/easing.ts:6",
+     "calls": [
+      "references/voice-typing-waveform/src/scenes/keys.tsx:41",
+      "references/voice-typing-waveform/src/scenes/keys.tsx:49"
+     ],
+     "note": "key press dip 0.12 s and key flight 0.3 s"
+    }
+   ],
+   "feel": "Softer deceleration than expo-out",
+   "when_to_use": "Short key flights and presses",
+   "when_never": "Not for camera moves",
+   "code": "const SOFT_OUT = Easing.bezier(0.22, 1, 0.36, 1);",
+   "plot": "plots/soft-out.png"
+  },
+  {
+   "id": "cubic-out",
+   "name": "Cubic Out",
+   "type": "function",
+   "params": {
+    "function": "1 - (1 - p) ** 3"
+   },
+   "origin": "original",
+   "used_in": [
+    "foldable-duo"
+   ],
+   "usage_count": 1,
+   "uses": [
+    {
+     "film": "foldable-duo",
+     "count": 1,
+     "definition": "references/foldable-phone-unfold/src/scenes/fold.tsx:22",
+     "calls": [
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:209"
+     ],
+     "note": "easeOut(3): the folded phone rises into frame over 0.6 s"
+    }
+   ],
+   "feel": "Balanced deceleration, no overshoot",
+   "when_to_use": "A device rising into frame",
+   "when_never": "Not for camera zooms",
+   "code": "const easeOut = (power: number) => (p: number) => 1 - Math.pow(1 - p, power); // power 3",
+   "plot": "plots/cubic-out.png"
+  },
+  {
+   "id": "power-out",
+   "name": "Power Out (1.6, 2.4, 2.6)",
+   "type": "function",
+   "params": {
+    "function": "1 - (1 - p) ** power",
+    "powers": [
+     1.6,
+     2.4,
+     2.6
+    ]
+   },
+   "origin": "original",
+   "used_in": [
+    "foldable-duo"
+   ],
+   "usage_count": 3,
+   "uses": [
+    {
+     "film": "foldable-duo",
+     "count": 3,
+     "definition": "references/foldable-phone-unfold/src/scenes/fold.tsx:22",
+     "calls": [
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:210",
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:213",
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:226"
+     ],
+     "note": "2.6: spin-in rotateY 125 to 0 over 1.05 s; 1.6: cover open shadow 0.5 s; 2.4: rotateZ 24 to 0 over 0.62 s"
+    }
+   ],
+   "feel": "Tunable deceleration; low powers land almost linearly",
+   "when_to_use": "Device turns and opens where a softer or harder landing than cubic is needed",
+   "when_never": "Not for camera zooms",
+   "code": "const easeOut = (power: number) => (p: number) => 1 - Math.pow(1 - p, power);",
+   "plot": "plots/power-out.png"
+  },
+  {
+   "id": "expo-out-exact",
+   "name": "Exponential Out (true)",
+   "type": "function",
+   "params": {
+    "function": "(1 - 2 ** (-10 p)) / (1 - 2 ** -10)"
+   },
+   "origin": "original",
+   "used_in": [
+    "router"
+   ],
+   "usage_count": 1,
+   "uses": [
+    {
+     "film": "router",
+     "count": 1,
+     "definition": "references/router-lines-to-cards/src/timeline.ts:62",
+     "calls": [
+      "references/router-lines-to-cards/src/scenes/Router.tsx:185"
+     ]
+    }
+   ],
+   "feel": "Like expo-out but a true exponential",
+   "when_to_use": "One router line move",
+   "when_never": "Not for camera zooms",
+   "code": "export const expoOut = (x: number) => (1 - Math.pow(2, -10 * x)) / (1 - Math.pow(2, -10));",
+   "plot": "plots/expo-out-exact.png"
+  },
+  {
+   "id": "cubic-in-out",
+   "name": "Symmetric Cubic S-Curve",
+   "type": "cubic-bezier",
+   "params": {
+    "bezier": [
+     0.65,
+     0,
+     0.35,
+     1
+    ],
+    "also": "Easing.inOut(Easing.cubic)"
+   },
+   "origin": "original",
+   "used_in": [
+    "router",
+    "blobs-merge"
+   ],
+   "usage_count": 25,
+   "uses": [
+    {
+     "film": "router",
+     "count": 22,
+     "definition": "references/router-lines-to-cards/src/timeline.ts:61",
+     "calls": [
+      "references/router-lines-to-cards/src/Root.tsx:15",
+      "references/router-lines-to-cards/src/Root.tsx:16",
+      "references/router-lines-to-cards/src/Root.tsx:16",
+      "references/router-lines-to-cards/src/Root.tsx:17",
+      "references/router-lines-to-cards/src/scenes/Intro.tsx:11",
+      "references/router-lines-to-cards/src/scenes/Intro.tsx:46",
+      "references/router-lines-to-cards/src/scenes/Intro.tsx:47",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:29",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:50",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:128",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:137",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:186",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:223",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:244",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:245",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:251",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:252",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:253",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:254",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:36",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:51",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:52"
+     ],
+     "note": "bezier(0.65, 0, 0.35, 1); also the default of keys() (timeline.ts:68). Router.tsx:245 is the camera push"
+    },
+    {
+     "film": "blobs-merge",
+     "count": 3,
+     "definition": "references/metaphor-blobs-merge/src/blobs.tsx:11",
+     "calls": [
+      "references/metaphor-blobs-merge/src/blobs.tsx:54",
+      "references/metaphor-blobs-merge/src/blobs.tsx:55",
+      "references/metaphor-blobs-merge/src/blobs.tsx:69"
+     ],
+     "note": "Easing.inOut(Easing.cubic): blobs gather, fuse and grow"
+    }
+   ],
+   "feel": "Slow start, quick middle, slow stop, the same at both ends",
+   "when_to_use": "Camera push or zoom (house rule: symmetric S-curve), fades out of a shot, blobs gathering",
+   "when_never": "Not for small fast staggers",
+   "code": "const inOut = Easing.bezier(0.65, 0, 0.35, 1);",
+   "plot": "plots/cubic-in-out.png"
+  },
+  {
+   "id": "smoothstep",
+   "name": "Smoothstep S-Curve",
+   "type": "function",
+   "params": {
+    "function": "x * x * (3 - 2 * x)"
+   },
+   "origin": "original",
+   "used_in": [
+    "night-liftoff",
+    "blobs-merge"
+   ],
+   "usage_count": 2,
+   "uses": [
+    {
+     "film": "night-liftoff",
+     "count": 1,
+     "definition": "references/canvas-night-liftoff/src/paint.ts:13-16",
+     "calls": [
+      "references/canvas-night-liftoff/src/paint.ts:55"
+     ],
+     "note": "keyframe sampler at() used for 3 keyed object paths: paint.ts:459, 489, 661"
+    },
+    {
+     "film": "blobs-merge",
+     "count": 1,
+     "definition": "references/metaphor-blobs-merge/src/blobs.tsx:10",
+     "calls": [
+      "references/metaphor-blobs-merge/src/blobs.tsx:40"
+     ],
+     "note": "each field blob focuses in from a pale blurred ghost"
+    }
+   ],
+   "feel": "Gentle symmetric S between keyframes",
+   "when_to_use": "Moving objects through a list of keyframes without a visible jolt at each key",
+   "when_never": "Not where a crisp landing is needed",
+   "code": "const smooth = (p: number) => p * p * (3 - 2 * p);",
+   "plot": "plots/smoothstep.png"
+  },
+  {
+   "id": "glide-in-out",
+   "name": "Asymmetric Glide",
+   "type": "cubic-bezier",
+   "params": {
+    "bezier": [
+     0.65,
+     0,
+     0.25,
+     1
+    ]
+   },
+   "origin": "original",
+   "used_in": [
+    "voice-typing",
+    "foldable-duo"
+   ],
+   "usage_count": 34,
+   "uses": [
+    {
+     "film": "voice-typing",
+     "count": 19,
+     "definition": "references/voice-typing-waveform/src/easing.ts:10",
+     "calls": [
+      "references/voice-typing-waveform/src/scenes/apps.tsx:35",
+      "references/voice-typing-waveform/src/scenes/apps.tsx:78",
+      "references/voice-typing-waveform/src/scenes/apps.tsx:86",
+      "references/voice-typing-waveform/src/scenes/apps.tsx:87",
+      "references/voice-typing-waveform/src/scenes/apps.tsx:94",
+      "references/voice-typing-waveform/src/scenes/hud.tsx:14",
+      "references/voice-typing-waveform/src/scenes/hud.tsx:15",
+      "references/voice-typing-waveform/src/scenes/hud.tsx:33",
+      "references/voice-typing-waveform/src/scenes/hud.tsx:34",
+      "references/voice-typing-waveform/src/scenes/hud.tsx:66",
+      "references/voice-typing-waveform/src/scenes/hud.tsx:66",
+      "references/voice-typing-waveform/src/scenes/end.tsx:28",
+      "references/voice-typing-waveform/src/scenes/end.tsx:29",
+      "references/voice-typing-waveform/src/scenes/titles.tsx:41",
+      "references/voice-typing-waveform/src/scenes/collage.tsx:160",
+      "references/voice-typing-waveform/src/scenes/collage.tsx:160",
+      "references/voice-typing-waveform/src/scenes/collage.tsx:161",
+      "references/voice-typing-waveform/src/scenes/chat.tsx:19",
+      "references/voice-typing-waveform/src/scenes/chat.tsx:61"
+     ],
+     "note": "default of tween() and progress() (motion.ts:15, 24); chat.tsx:19 is the camera push 1.0 to 1.3 over 0.8 s"
+    },
+    {
+     "film": "foldable-duo",
+     "count": 15,
+     "definition": "references/foldable-phone-unfold/src/motion.ts:7",
+     "calls": [
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:190",
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:197",
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:212",
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:214",
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:215",
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:231",
+      "references/foldable-phone-unfold/src/scenes/phone.tsx:13",
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:228",
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:228",
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:233",
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:233",
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:234",
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:234",
+      "references/foldable-phone-unfold/src/scenes/end.tsx:22",
+      "references/foldable-phone-unfold/src/scenes/end.tsx:23"
+     ],
+     "note": "default of tween() (motion.ts:12); fold.tsx:190 and 197 are the camera zoom and pull-back"
+    }
+   ],
+   "feel": "Gentle start, long soft landing; not symmetric",
+   "when_to_use": "Device moves, panel pushes, exits of lines and tiles",
+   "when_never": "House rule: camera zooms use a symmetric S-curve, so prefer cubic-in-out for zooms even though voice-typing and foldable-duo zoom with glide",
+   "code": "const GLIDE = Easing.bezier(0.65, 0, 0.25, 1);",
+   "plot": "plots/glide-in-out.png"
+  },
+  {
+   "id": "quart-in",
+   "name": "Exit Curve (agent-team easeIn)",
+   "type": "cubic-bezier",
+   "params": {
+    "bezier": [
+     0.5,
+     0,
+     0.75,
+     0
+    ]
+   },
+   "origin": "original",
+   "used_in": [
+    "agent-team"
+   ],
+   "usage_count": 2,
+   "uses": [
+    {
+     "film": "agent-team",
+     "count": 2,
+     "definition": "references/agent-team-panels/src/ui.tsx:9",
+     "calls": [
+      "references/agent-team-panels/src/ui.tsx:27",
+      "references/agent-team-panels/src/scenes/Bring.tsx:26"
+     ],
+     "note": "card exit 0.32 s (every collage card through popStyle) and word fade-out 0.07 s"
+    }
+   ],
+   "feel": "Holds, then accelerates away",
+   "when_to_use": "Exits only: cards lift away and fade",
+   "when_never": "Never for entrances",
+   "code": "export const easeIn = Easing.bezier(0.5, 0, 0.75, 0);",
+   "plot": "plots/quart-in.png"
+  },
+  {
+   "id": "expo-in",
+   "name": "Expo In",
+   "type": "cubic-bezier",
+   "params": {
+    "bezier": [
+     0.7,
+     0,
+     0.84,
+     0
+    ]
+   },
+   "origin": "original",
+   "used_in": [
+    "voice-typing"
+   ],
+   "usage_count": 2,
+   "uses": [
+    {
+     "film": "voice-typing",
+     "count": 2,
+     "definition": "references/voice-typing-waveform/src/easing.ts:8",
+     "calls": [
+      "references/voice-typing-waveform/src/scenes/keys.tsx:50",
+      "references/voice-typing-waveform/src/scenes/hud.tsx:16"
+     ],
+     "note": "keys scatter away 0.36 s; HUD exit"
+    }
+   ],
+   "feel": "Holds, then zips out",
+   "when_to_use": "Fast clear-outs right before a cut",
+   "when_never": "Never for entrances",
+   "code": "const EXPO_IN = Easing.bezier(0.7, 0, 0.84, 0);",
+   "plot": "plots/expo-in.png"
+  },
+  {
+   "id": "quad-in",
+   "name": "Quad In",
+   "type": "function",
+   "params": {
+    "function": "p * p"
+   },
+   "origin": "original",
+   "used_in": [
+    "voice-typing"
+   ],
+   "usage_count": 1,
+   "uses": [
+    {
+     "film": "voice-typing",
+     "count": 1,
+     "calls": [
+      "references/voice-typing-waveform/src/scenes/keys.tsx:40"
+     ],
+     "note": "Fn key drop 0.45 s"
+    }
+   ],
+   "feel": "Accelerating fall",
+   "when_to_use": "A key that drops under gravity",
+   "when_never": "Never for entrances that must land softly",
+   "code": "progress(t, start, 0.45, (p) => p * p)",
+   "plot": "plots/quad-in.png"
+  },
+  {
+   "id": "back-out",
+   "name": "Back Out (overshoot 1.5)",
+   "type": "function",
+   "params": {
+    "function": "Easing.out(Easing.back(1.5))",
+    "overshoot_share": "about 10 percent"
+   },
+   "origin": "original",
+   "used_in": [
+    "agent-team"
+   ],
+   "usage_count": 6,
+   "uses": [
+    {
+     "film": "agent-team",
+     "count": 6,
+     "definition": "references/agent-team-panels/src/ui.tsx:10",
+     "calls": [
+      "references/agent-team-panels/src/ui.tsx:25",
+      "references/agent-team-panels/src/scenes/Hello.tsx:8",
+      "references/agent-team-panels/src/scenes/Working.tsx:25",
+      "references/agent-team-panels/src/scenes/ChatThread.tsx:49",
+      "references/agent-team-panels/src/scenes/ChatThread.tsx:50",
+      "references/agent-team-panels/src/scenes/End.tsx:17"
+     ],
+     "note": "ui.tsx:25 is popStyle, so every collage card and grain square pops with it (0.45 s, 60 px rise, scale 0.94 to 1). Hello face 0.35 s; live card 0.5 s; chat question 0.5 s; chat reply 0.4 s; end mark 120 to 202 px in 0.3 s"
+    }
+   ],
+   "feel": "Lands with a small overshoot, then settles",
+   "when_to_use": "The best original (agent-team) uses it for card pops and the end mark pop, on moves of 0.3 to 0.5 s",
+   "when_never": "Do not use it on camera moves, text lines, or moves longer than about 0.6 s",
+   "code": "export const backOut = Easing.out(Easing.back(1.5));",
+   "plot": "plots/back-out.png",
+   "note": "The agent-made ref-* folders use Easing.bezier(0.34, 1.56, 0.64, 1) instead; no original uses that bezier. plots/back-out.png is drawn from Easing.out(Easing.back(1.5)) itself."
+  },
+  {
+   "id": "spring-8pct",
+   "name": "Spring Easing (8 % overshoot)",
+   "type": "spring-easing",
+   "params": {
+    "function": "springEasing(0.08)",
+    "bounce": 0.08,
+    "rest": 0.001
+   },
+   "origin": "original",
+   "used_in": [
+    "voice-typing",
+    "foldable-duo"
+   ],
+   "usage_count": 5,
+   "uses": [
+    {
+     "film": "voice-typing",
+     "count": 4,
+     "definition": "references/voice-typing-waveform/src/easing.ts:40-52",
+     "calls": [
+      "references/voice-typing-waveform/src/scenes/keys.tsx:31",
+      "references/voice-typing-waveform/src/scenes/keys.tsx:39",
+      "references/voice-typing-waveform/src/scenes/hud.tsx:13",
+      "references/voice-typing-waveform/src/scenes/end.tsx:33"
+     ],
+     "note": "keys slide over 0.5 s; Fn key rises 0.48 s"
+    },
+    {
+     "film": "foldable-duo",
+     "count": 1,
+     "definition": "references/foldable-phone-unfold/src/motion.ts:42-56",
+     "calls": [
+      "references/foldable-phone-unfold/src/scenes/end.tsx:27"
+     ]
+    }
+   ],
+   "feel": "Goes 8 % past the target, 90 % of the way after about a fifth of the move, lands exactly on 1",
+   "when_to_use": "Keys and marks that should feel physical",
+   "when_never": "Not for camera moves or text lines",
+   "code": "export const SPRING = springEasing(0.08); // interpolate(t, [a, b], [from, to], { easing: SPRING })",
+   "plot": "plots/spring-8pct.png"
+  },
+  {
+   "id": "linear",
+   "name": "Linear (no easing)",
+   "type": "function",
+   "params": {
+    "function": "p"
+   },
+   "origin": "original",
+   "used_in": [
+    "agent-team",
+    "foldable-duo",
+    "dashboards",
+    "node-graph",
+    "router",
+    "blobs-merge",
+    "night-liftoff",
+    "voice-typing"
+   ],
+   "usage_count": 53,
+   "uses": [
+    {
+     "film": "agent-team",
+     "count": 1,
+     "calls": [
+      "references/agent-team-panels/src/scenes/Create.tsx:36"
+     ],
+     "note": "cursor press dip"
+    },
+    {
+     "film": "foldable-duo",
+     "count": 7,
+     "calls": [
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:188",
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:195",
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:201",
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:211",
+      "references/foldable-phone-unfold/src/scenes/fold.tsx:216",
+      "references/foldable-phone-unfold/src/scenes/end.tsx:21",
+      "references/foldable-phone-unfold/src/scenes/tent.tsx:17"
+     ],
+     "note": "fold.tsx:188, 195, 201 are slow camera drifts; tent.tsx:17 is the tent turn"
+    },
+    {
+     "film": "dashboards",
+     "count": 7,
+     "calls": [
+      "references/dashboard-motion-city/src/product.tsx:178",
+      "references/dashboard-motion-city/src/product.tsx:179",
+      "references/dashboard-motion-city/src/product.tsx:256",
+      "references/dashboard-motion-city/src/city.tsx:57",
+      "references/dashboard-motion-city/src/city.tsx:58",
+      "references/dashboard-motion-city/src/city.tsx:70",
+      "references/dashboard-motion-city/src/kit.tsx:98"
+     ]
+    },
+    {
+     "film": "node-graph",
+     "count": 10,
+     "calls": [
+      "references/node-graph-agent-cursor/src/pieces.tsx:8",
+      "references/node-graph-agent-cursor/src/scenes.tsx:63",
+      "references/node-graph-agent-cursor/src/scenes.tsx:451",
+      "references/node-graph-agent-cursor/src/scenes.tsx:455",
+      "references/node-graph-agent-cursor/src/scenes.tsx:603",
+      "references/node-graph-agent-cursor/src/scenes.tsx:607",
+      "references/node-graph-agent-cursor/src/scenes.tsx:658",
+      "references/node-graph-agent-cursor/src/scenes.tsx:753",
+      "references/node-graph-agent-cursor/src/scenes.tsx:756",
+      "references/node-graph-agent-cursor/src/scenes.tsx:759"
+     ]
+    },
+    {
+     "film": "router",
+     "count": 4,
+     "calls": [
+      "references/router-lines-to-cards/src/scenes/Intro.tsx:45",
+      "references/router-lines-to-cards/src/scenes/Intro.tsx:55",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:54",
+      "references/router-lines-to-cards/src/scenes/Router.tsx:66"
+     ]
+    },
+    {
+     "film": "blobs-merge",
+     "count": 15,
+     "calls": [
+      "references/metaphor-blobs-merge/src/blobs.tsx:51",
+      "references/metaphor-blobs-merge/src/blobs.tsx:65",
+      "references/metaphor-blobs-merge/src/blobs.tsx:86",
+      "references/metaphor-blobs-merge/src/blobs.tsx:87",
+      "references/metaphor-blobs-merge/src/blobs.tsx:88",
+      "references/metaphor-blobs-merge/src/blobs.tsx:96",
+      "references/metaphor-blobs-merge/src/blobs.tsx:115",
+      "references/metaphor-blobs-merge/src/blobs.tsx:116",
+      "references/metaphor-blobs-merge/src/blobs.tsx:117",
+      "references/metaphor-blobs-merge/src/text.tsx:40",
+      "references/metaphor-blobs-merge/src/text.tsx:45",
+      "references/metaphor-blobs-merge/src/text.tsx:69",
+      "references/metaphor-blobs-merge/src/text.tsx:70",
+      "references/metaphor-blobs-merge/src/text.tsx:136",
+      "references/metaphor-blobs-merge/src/text.tsx:163"
+     ],
+     "note": "blobs.tsx:65 feeds easeInOut at blobs.tsx:69 while a pose grows"
+    },
+    {
+     "film": "night-liftoff",
+     "count": 7,
+     "calls": [
+      "references/canvas-night-liftoff/src/paint.ts:435",
+      "references/canvas-night-liftoff/src/paint.ts:441",
+      "references/canvas-night-liftoff/src/paint.ts:455",
+      "references/canvas-night-liftoff/src/paint.ts:491",
+      "references/canvas-night-liftoff/src/paint.ts:496",
+      "references/canvas-night-liftoff/src/paint.ts:563",
+      "references/canvas-night-liftoff/src/paint.ts:657"
+     ]
+    },
+    {
+     "film": "voice-typing",
+     "count": 2,
+     "calls": [
+      "references/voice-typing-waveform/src/scenes/end.tsx:27",
+      "references/voice-typing-waveform/src/scenes/collage.tsx:61"
+     ]
+    }
+   ],
+   "feel": "Constant speed",
+   "when_to_use": "Opacity ramps, keyed values, filter radii, slow drifts, continuous loops",
+   "when_never": "House rule: no constant-speed (linear) zoom. foldable-duo drifts its camera linearly; do not copy that onto a zoom",
+   "code": "interpolate(t, [a, b], [from, to], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) // no easing option = linear",
+   "plot": "plots/linear.png",
+   "count_note": "interpolate() calls with no easing option plus helper calls with an identity easing ((p) => p). Calls wrapped by another easing (blobs.tsx:40, 54, 55) are counted under that easing"
+  },
+  {
+   "id": "sine-in-out",
+   "name": "Symmetric Sine S-Curve",
+   "type": "function",
+   "params": {
+    "function": "0.5 - Math.cos(Math.PI * p) / 2",
+    "bezier_approx": [
+     0.37,
+     0,
+     0.63,
+     1
+    ]
+   },
+   "origin": "agent-made (not seen in any original)",
+   "used_in": [],
+   "usage_count": 0,
+   "uses": [],
+   "feel": "Gentle symmetric S",
+   "when_to_use": "A symmetric S-curve for a camera zoom (house rule); cubic-in-out is the one an original uses",
+   "when_never": "Not for quick UI presses",
+   "code": "const inOutSine = (p: number) => 0.5 - Math.cos(Math.PI * p) / 2;",
+   "plot": "plots/sine-in-out.png"
+  },
+  {
+   "id": "pointer-arc",
+   "name": "Pointer Curve",
+   "type": "cubic-bezier",
+   "params": {
+    "bezier": [
+     0.3,
+     0.05,
+     0.3,
+     1
+    ]
+   },
+   "origin": "agent-made (not seen in any original)",
+   "used_in": [],
+   "usage_count": 0,
+   "uses": [],
+   "feel": "Smooth start, careful landing",
+   "when_to_use": "Cursor travel. It appears only in agent-made folders (references/cursor-smooth/src/cursorPhysics.ts:4 and references/ref-*/src/clock.ts:13); the agent-team cursor uses expo-out (Create.tsx:32-33)",
+   "when_never": "Not for camera moves",
+   "code": "const pointerArc = Easing.bezier(0.3, 0.05, 0.3, 1);",
+   "plot": "plots/pointer-arc.png"
+  },
+  {
+   "id": "settle-in-out",
+   "name": "Settle S-Curve",
+   "type": "cubic-bezier",
+   "params": {
+    "bezier": [
+     0.45,
+     0,
+     0.55,
+     1
+    ]
+   },
+   "origin": "agent-made (not seen in any original)",
+   "used_in": [],
+   "usage_count": 0,
+   "uses": [],
+   "feel": "Very soft symmetric transition",
+   "when_to_use": "Crossfades and dimming",
+   "when_never": "Not where punch is needed",
+   "code": "const settle = Easing.bezier(0.45, 0, 0.55, 1);",
+   "plot": "plots/settle-in-out.png"
+  },
+  {
+   "id": "spring-critically-damped",
+   "name": "Spring Critically Damped",
+   "type": "spring",
+   "params": {
+    "stiffness": 240,
+    "damping": 31,
+    "mass": 1,
+    "overshootClamping": true
+   },
+   "origin": "agent-made (not seen in any original)",
+   "used_in": [],
+   "usage_count": 0,
+   "uses": [],
+   "feel": "Physical settle with no bounce",
+   "when_to_use": "Button release, card settle",
+   "when_never": "Not when the arrival must hit an exact frame",
+   "code": "spring({frame, fps, config: {stiffness: 240, damping: 31, mass: 1, overshootClamping: true}})",
+   "plot": "plots/spring-critically-damped.png"
+  },
+  {
+   "id": "spring-snappy",
+   "name": "Spring Snappy",
+   "type": "spring",
+   "params": {
+    "stiffness": 280,
+    "damping": 22,
+    "mass": 0.9,
+    "overshootClamping": false
+   },
+   "origin": "agent-made (not seen in any original)",
+   "used_in": [],
+   "usage_count": 0,
+   "uses": [],
+   "feel": "Lively pop with a small bounce",
+   "when_to_use": "Playful pops on long moves",
+   "when_never": "Not on text lines or camera moves",
+   "code": "spring({frame, fps, config: {stiffness: 280, damping: 22, mass: 0.9}})",
+   "plot": "plots/spring-snappy.png"
+  },
+  {
+   "id": "spring-gentle",
+   "name": "Spring Gentle Settle",
+   "type": "spring",
+   "params": {
+    "stiffness": 140,
+    "damping": 22,
+    "mass": 1,
+    "overshootClamping": true
+   },
+   "origin": "agent-made (not seen in any original)",
+   "used_in": [],
+   "usage_count": 0,
+   "uses": [],
+   "feel": "Heavy, slow settle",
+   "when_to_use": "Large panels",
+   "when_never": "Not on fast staggers",
+   "code": "spring({frame, fps, config: {stiffness: 140, damping: 22, mass: 1, overshootClamping: true}})",
+   "plot": "plots/spring-gentle.png"
+  },
+  {
+   "id": "spring-press-release",
+   "name": "Cursor Press-Release Spring",
+   "type": "spring",
+   "params": {
+    "stiffness": 360,
+    "damping": 26,
+    "mass": 0.75,
+    "overshootClamping": false
+   },
+   "origin": "agent-made (not seen in any original)",
+   "used_in": [],
+   "usage_count": 0,
+   "uses": [],
+   "feel": "Quick rebound after a press",
+   "when_to_use": "Cursor click release. The agent-team cursor press is linear instead (scale 1 to 0.9 to 1, Create.tsx:36)",
+   "when_never": "Not on card entrances or camera scale",
+   "code": "spring({frame: frame - clickUpFrame, fps, config: {stiffness: 360, damping: 26, mass: 0.75}})",
+   "plot": "plots/spring-press-release.png"
+  },
+  {
+   "id": "step-discrete",
+   "name": "Discrete Steps",
+   "type": "step",
+   "params": {
+    "steps": 2
+   },
+   "origin": "agent-made (not seen in any original)",
+   "used_in": [],
+   "usage_count": 0,
+   "uses": [],
+   "feel": "Instant on and off",
+   "when_to_use": "Caret blink",
+   "when_never": "Not for movement or fades",
+   "code": "const blink = Math.floor(t * 2) % 2 === 0 ? 1 : 0;",
+   "plot": "plots/step-discrete.png"
+  }
+ ]
+}

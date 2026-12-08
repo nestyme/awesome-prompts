@@ -1,0 +1,234 @@
+{
+  "version": "5.0-audited",
+  "audited": "2026-12-04",
+  "origin_values": "original = seen in the code of an original film; agent-made (not seen in any original) = written by an agent, no original uses it",
+  "total": 10,
+  "rule": "Match the brightness of the real product site. Flat fills only: no neon accents on glowing rims, halos, gradient borders or dark glass dashboards. The first two palettes come from original films; the other eight are agent-made, no original uses their colors.",
+  "palettes": [
+    {
+      "id": "palette-agent-team-stages",
+      "name": "Agent-team Stages (from the best original)",
+      "mode": "light",
+      "origin": "original",
+      "used_in": [
+        "agent-team"
+      ],
+      "evidence": [
+        "references/agent-team-panels/src/Root.tsx:32",
+        "references/agent-team-panels/src/ui.tsx:65",
+        "references/agent-team-panels/src/scenes/Create.tsx:38-39",
+        "references/agent-team-panels/src/scenes/Bring.tsx:29",
+        "references/agent-team-panels/src/scenes/Working.tsx:34",
+        "references/agent-team-panels/src/scenes/Working.tsx:39",
+        "references/agent-team-panels/src/scenes/Working.tsx:47",
+        "references/agent-team-panels/src/scenes/Collage.tsx:22",
+        "references/agent-team-panels/src/scenes/Collage.tsx:90",
+        "references/agent-team-panels/src/scenes/Collage.tsx:159"
+      ],
+      "roles": {
+        "canvas": "#fdfdfd",
+        "panel": "#ffffff",
+        "panel2": "#ededed",
+        "hairline": "#e3e3e3",
+        "text": "#111111",
+        "muted": "#8d8d8d",
+        "accent": "#080808",
+        "stage_peach": "#fcede5",
+        "stage_lilac": "#f3ecfd",
+        "stage_mint": "#e6fbef",
+        "bubble_green": "#054524",
+        "agent_green": "#0fe274"
+      },
+      "use": "Light product film: near-white stage, white cards, one pastel stage color per shot, one dark task bubble per shot"
+    },
+    {
+      "id": "palette-dashboards-paper",
+      "name": "Dashboards Paper and Ink",
+      "mode": "light",
+      "origin": "original",
+      "used_in": [
+        "dashboards"
+      ],
+      "evidence": [
+        "references/dashboard-motion-city/src/kit.tsx:5-10"
+      ],
+      "roles": {
+        "canvas": "#f1f2ed",
+        "text": "#1c1c1c",
+        "accent": "#128f86",
+        "accent2": "#e0a322",
+        "pink": "#dfc4d7",
+        "clay": "#c86b52"
+      },
+      "use": "Warm paper stage with ink text and one teal accent"
+    },
+    {
+      "id": "palette-editorial-paper",
+      "name": "Warm Editorial Paper",
+      "mode": "light",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "evidence": [],
+      "roles": {
+        "canvas": "#F7F6F2",
+        "panel": "#FFFFFF",
+        "panel2": "#EFECE6",
+        "hairline": "rgba(17,17,17,0.12)",
+        "text": "#111111",
+        "muted": "#5C5B57",
+        "accent": "#111111",
+        "accent2": "#D97757",
+        "semantic": "#2E7D5B"
+      },
+      "use": "Default calm editorial launches, writing tools, AI assistants, and clear human stories",
+      "preview": "previews/palette-editorial-paper.png"
+    },
+    {
+      "id": "palette-studio-crisp-white",
+      "name": "Studio Crisp White & Ink",
+      "mode": "light",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "evidence": [],
+      "roles": {
+        "canvas": "#FFFFFF",
+        "panel": "#F5F5F7",
+        "panel2": "#EBEBEF",
+        "hairline": "rgba(17,17,17,0.10)",
+        "text": "#111111",
+        "muted": "#55555E",
+        "accent": "#111111",
+        "accent2": "#2563EB",
+        "semantic": "#16A34A"
+      },
+      "use": "Collaboration tools, multi-agent workflows, clean SaaS product tours",
+      "preview": "previews/palette-studio-crisp-white.png"
+    },
+    {
+      "id": "palette-monochrome-ink",
+      "name": "Swiss Monochrome High-Contrast",
+      "mode": "light",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "evidence": [],
+      "roles": {
+        "canvas": "#FFFFFF",
+        "panel": "#F5F5F5",
+        "panel2": "#EAEAEA",
+        "hairline": "rgba(0,0,0,0.14)",
+        "text": "#09090B",
+        "muted": "#52525B",
+        "accent": "#09090B",
+        "accent2": "#3F3F46",
+        "semantic": "#16A34A"
+      },
+      "use": "Bold typographic statements, case studies, manifesto launches, design tools",
+      "preview": "previews/palette-monochrome-ink.png"
+    },
+    {
+      "id": "palette-forest-cream",
+      "name": "Deep Sage & Warm Cream",
+      "mode": "light",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "evidence": [],
+      "roles": {
+        "canvas": "#F6F5F0",
+        "panel": "#FFFFFF",
+        "panel2": "#E9ECE6",
+        "hairline": "rgba(24,42,32,0.14)",
+        "text": "#16261E",
+        "muted": "#4E6257",
+        "accent": "#1F6F50",
+        "accent2": "#8C6D3F",
+        "semantic": "#2E8B57"
+      },
+      "use": "Note-taking, personal productivity, tactile consumer software",
+      "preview": "previews/palette-forest-cream.png"
+    },
+    {
+      "id": "palette-flat-matte-black",
+      "name": "Pure Flat Matte Black & White",
+      "mode": "dark",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "evidence": [],
+      "roles": {
+        "canvas": "#000000",
+        "panel": "#111113",
+        "panel2": "#1A1A1D",
+        "hairline": "rgba(255,255,255,0.14)",
+        "text": "#FFFFFF",
+        "muted": "#A1A1AA",
+        "accent": "#FFFFFF",
+        "accent2": "#D4D4D8",
+        "semantic": "#22C55E"
+      },
+      "use": "Clean monochrome dark openings, portrait rows on pure black, and logo lockup endings (ZERO glow, ZERO neon outlines)",
+      "preview": "previews/palette-flat-matte-black.png"
+    },
+    {
+      "id": "palette-flat-slate-studio",
+      "name": "Flat Matte Slate & Crisp Ink",
+      "mode": "dark",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "evidence": [],
+      "roles": {
+        "canvas": "#0E1015",
+        "panel": "#171A21",
+        "panel2": "#20242E",
+        "hairline": "rgba(255,255,255,0.12)",
+        "text": "#F8FAFC",
+        "muted": "#94A3B8",
+        "accent": "#FFFFFF",
+        "accent2": "#3B82F6",
+        "semantic": "#22C55E"
+      },
+      "use": "Developer tools with genuinely dark matte UIs; accent used only as solid flat button fill, never as glowing borders",
+      "preview": "previews/palette-flat-slate-studio.png"
+    },
+    {
+      "id": "palette-midnight-ember",
+      "name": "Matte Carbon & Warm Sand",
+      "mode": "dark",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "evidence": [],
+      "roles": {
+        "canvas": "#0C0C0D",
+        "panel": "#161618",
+        "panel2": "#202024",
+        "hairline": "rgba(255,255,255,0.14)",
+        "text": "#FAFAFA",
+        "muted": "#A1A1AA",
+        "accent": "#F5F5F4",
+        "accent2": "#D97706",
+        "semantic": "#22C55E"
+      },
+      "use": "Hardware, robotics, creative engines on flat dark matte stages without glow",
+      "preview": "previews/palette-midnight-ember.png"
+    },
+    {
+      "id": "palette-cobalt-blueprint",
+      "name": "Muted Navy Editorial Sheet",
+      "mode": "dark",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "evidence": [],
+      "roles": {
+        "canvas": "#0B1628",
+        "panel": "#12213A",
+        "panel2": "#1A2D4D",
+        "hairline": "rgba(255,255,255,0.14)",
+        "text": "#F8FAFC",
+        "muted": "#94A3B8",
+        "accent": "#FFFFFF",
+        "accent2": "#60A5FA",
+        "semantic": "#4ADE80"
+      },
+      "use": "Engineering architecture diagrams and technical briefs using flat matte fills only",
+      "preview": "previews/palette-cobalt-blueprint.png"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "ref-sound-to-cuts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts Film out/still.png --frame=92",
+    "render": "remotion render src/index.ts Film out/film.mp4",
+    "sounds": "bash scripts/make-placeholder-sounds.sh public/audio",
+    "master": "bash scripts/master.sh out/film.mp4 out/film-master.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.508",
+    "@remotion/google-fonts": "4.0.508",
+    "remotion": "4.0.508",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/react": "19.2.7"
+  }
+}

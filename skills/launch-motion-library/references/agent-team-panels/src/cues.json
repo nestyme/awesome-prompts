@@ -1,0 +1,25 @@
+{
+  "fps": 60,
+  "duration": 26.75,
+  "cuts": {
+    "preroll": 0,
+    "create": 0.533,
+    "hello": 2.167,
+    "peach": 4.1,
+    "purple": 6.7,
+    "green": 9.7,
+    "working": 11.8,
+    "liveCard": 14.167,
+    "bring": 17.967,
+    "chatA": 20.767,
+    "replyA": 21.333,
+    "chatB": 21.733,
+    "replyB": 22.3,
+    "chatC": 22.733,
+    "replyC": 23.3,
+    "logo": 24.367,
+    "wordmark": 25.35
+  },
+  "handPress": 1.67,
+  "bringWords": [17.967, 18.067, 18.217, 18.327, 18.397, 18.567]
+}

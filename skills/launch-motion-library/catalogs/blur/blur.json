@@ -1,0 +1,226 @@
+{
+  "version": "5.0-audited",
+  "audited": "2026-12-04",
+  "count_method": "usage_count = number of distinct code lines in the original films (references/<folder>/src) that apply the technique, found with grep and read by hand. Helper definitions are not counted as uses.",
+  "origin_values": "original = seen in the code of an original film; agent-made (not seen in any original) = written by an agent, no original uses it",
+  "total": 8,
+  "blurs": [
+    {
+      "id": "blur-line-focus-pull",
+      "name": "Headline Line Focus-Pull (8 to 10 px)",
+      "origin": "original",
+      "used_in": [
+        "router",
+        "voice-typing"
+      ],
+      "usage_count": 2,
+      "evidence": [
+        "references/router-lines-to-cards/src/scenes/Intro.tsx:10",
+        "references/router-lines-to-cards/src/scenes/Intro.tsx:26",
+        "references/voice-typing-waveform/src/scenes/chat.tsx:60",
+        "references/voice-typing-waveform/src/scenes/chat.tsx:99"
+      ],
+      "type": "CSS filter: blur()",
+      "radius_px": [
+        8,
+        10
+      ],
+      "timing_s": [
+        0.3,
+        0.32
+      ],
+      "falloff": "router: 8 px to 0 over 0.3 s, expo-out bezier(0.16, 1, 0.3, 1), with a 16 px rise; voice-typing: 10 px to 0 over 0.32 s, expo-out",
+      "helps_when": "A whole headline line arrives soft and becomes sharp, together with its fade",
+      "shimmers_when": "Drop the filter once it reaches 0 (the originals pass undefined below a threshold, for example references/voice-typing-waveform/src/scenes/apps.tsx:64)",
+      "preview": "previews/blur-line-focus-pull.png",
+      "code": "const a = ramp(t, start, start + 0.3); // expo-out\nfilter: `blur(${(1 - a) * 8 + (1 - fade) * 6}px)`"
+    },
+    {
+      "id": "blur-card-entrance-soft",
+      "name": "Card and Tile Soft-Focus Arrival (9 to 10 px)",
+      "origin": "original",
+      "used_in": [
+        "voice-typing"
+      ],
+      "usage_count": 2,
+      "evidence": [
+        "references/voice-typing-waveform/src/scenes/chat.tsx:60",
+        "references/voice-typing-waveform/src/scenes/chat.tsx:114",
+        "references/voice-typing-waveform/src/scenes/apps.tsx:44",
+        "references/voice-typing-waveform/src/scenes/apps.tsx:48",
+        "references/voice-typing-waveform/src/scenes/apps.tsx:64"
+      ],
+      "type": "CSS filter: blur()",
+      "radius_px": [
+        0,
+        10
+      ],
+      "timing_s": 0.32,
+      "falloff": "chat card: 10 px to 0 with its opacity over 0.32 s, expo-out; app tiles: (1 - enter + leave) * 9 px, expo-out, removed below 0.3 px",
+      "helps_when": "A card or tile fades in from soft to sharp",
+      "shimmers_when": "Remove the filter at rest",
+      "preview": "previews/blur-card-entrance-soft.png",
+      "code": "const appear = progress(t, CHAT.appear, 0.32, EXPO_OUT);\nfilter: `blur(${(1 - appear) * 10}px)`"
+    },
+    {
+      "id": "blur-velocity-motion",
+      "name": "Flight Blur on Fast Keys (up to 14 px)",
+      "origin": "original",
+      "used_in": [
+        "voice-typing"
+      ],
+      "usage_count": 2,
+      "evidence": [
+        "references/voice-typing-waveform/src/scenes/keys.tsx:36",
+        "references/voice-typing-waveform/src/scenes/keys.tsx:48",
+        "references/voice-typing-waveform/src/scenes/keys.tsx:49",
+        "references/voice-typing-waveform/src/scenes/keys.tsx:55",
+        "references/voice-typing-waveform/src/scenes/keys.tsx:64",
+        "references/voice-typing-waveform/src/scenes/keys.tsx:40",
+        "references/voice-typing-waveform/src/scenes/keys.tsx:79"
+      ],
+      "type": "CSS filter: blur() driven by the share of the flight still left",
+      "radius_px": [
+        0,
+        14
+      ],
+      "timing_s": [
+        0.3,
+        0.45
+      ],
+      "falloff": "grey keys: speed = 1 - flight + scatter, blur = min(14, speed * 16) px; flight 0.3 s soft-out, scatter 0.36 s expo-in. Fn key: min(8, fnDrop * 14) px over 0.45 s, p * p",
+      "helps_when": "Keys fly in fast with a rotation; the blur fades as each key lands",
+      "shimmers_when": "Filter is removed when speed <= 0.02",
+      "preview": "previews/blur-velocity-motion.png",
+      "code": "const speed = 1 - flight + scatter;\nfilter: speed > 0.02 ? `blur(${Math.min(14, speed * 16)}px)` : undefined"
+    },
+    {
+      "id": "blur-ground-contact-shadow",
+      "name": "Device Ground Shadow Blur (18 to 22 px)",
+      "origin": "original",
+      "used_in": [
+        "foldable-duo"
+      ],
+      "usage_count": 3,
+      "evidence": [
+        "references/foldable-phone-unfold/src/scenes/fold.tsx:258",
+        "references/foldable-phone-unfold/src/scenes/phone.tsx:31",
+        "references/foldable-phone-unfold/src/scenes/tent.tsx:35"
+      ],
+      "type": "CSS filter: blur() on a floor ellipse",
+      "radius_px": [
+        18,
+        22
+      ],
+      "timing_s": 0,
+      "falloff": "static radius; the folded phone shadow alpha grows 0.14 to 0.22 as it opens (fold.tsx:236)",
+      "helps_when": "A phone or device needs a soft contact shadow on a paper floor",
+      "shimmers_when": "Keep the radius fixed",
+      "preview": "previews/blur-ground-contact-shadow.png",
+      "code": "style={{ borderRadius: '50%', background: 'rgba(30,30,25,0.2)', filter: 'blur(20px)' }}"
+    },
+    {
+      "id": "blur-backdrop-frosted",
+      "status": "banned",
+      "name": "Dark Frosted Glass Backdrop Blur [BANNED]",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "usage_count": 0,
+      "evidence": [],
+      "banned_by": "banned.json dark-glass-neon-dashboard (alias backdrop-blur-dark-glass)",
+      "type": "CSS backdropFilter: blur()",
+      "radius_px": [
+        12,
+        20
+      ],
+      "timing_s": 0,
+      "falloff": "static glass panel",
+      "helps_when": "Do not use. No original uses backdropFilter; dark glass panels are banned by the reviewer",
+      "shimmers_when": "Banned",
+      "preview": "previews/blur-backdrop-frosted.png",
+      "code": "// BANNED: do not use"
+    },
+    {
+      "id": "blur-crossfade-exit",
+      "name": "Outgoing Line Soft Defocus (6 px)",
+      "origin": "original",
+      "used_in": [
+        "voice-typing",
+        "router"
+      ],
+      "usage_count": 2,
+      "evidence": [
+        "references/voice-typing-waveform/src/scenes/apps.tsx:94",
+        "references/voice-typing-waveform/src/scenes/apps.tsx:123",
+        "references/voice-typing-waveform/src/timeline.ts:53",
+        "references/router-lines-to-cards/src/scenes/Intro.tsx:11",
+        "references/router-lines-to-cards/src/scenes/Intro.tsx:26"
+      ],
+      "type": "CSS filter: blur() on an exiting line",
+      "radius_px": [
+        0,
+        6
+      ],
+      "timing_s": [
+        0.25,
+        0.4
+      ],
+      "falloff": "voice-typing: (1 - out) * 6 px while opacity goes 1 to 0 over 0.4 s, glide-in-out; router: (1 - fade) * 6 px over 0.25 s, cubic-in-out bezier(0.65, 0, 0.35, 1)",
+      "helps_when": "A typed line or headline leaves: it softens while it fades",
+      "shimmers_when": "Let the outgoing line finish before the next readable line enters",
+      "preview": "previews/blur-crossfade-exit.png",
+      "code": "filter: out < 1 ? `blur(${(1 - out) * 6}px)` : undefined"
+    },
+    {
+      "id": "blur-cursor-drop-shadow",
+      "name": "Pointer Drop-Shadow",
+      "origin": "original",
+      "used_in": [
+        "router"
+      ],
+      "usage_count": 1,
+      "evidence": [
+        "references/router-lines-to-cards/src/scenes/Intro.tsx:36"
+      ],
+      "type": "CSS filter: drop-shadow()",
+      "radius_px": [
+        3,
+        3
+      ],
+      "timing_s": 0,
+      "falloff": "static",
+      "helps_when": "Lifts the arrow cursor off the page",
+      "shimmers_when": "Keep it static",
+      "preview": "previews/blur-cursor-drop-shadow.png",
+      "code": "filter: 'drop-shadow(0 2px 3px rgba(0,0,0,.5))'"
+    },
+    {
+      "id": "blur-svg-gooey-merge",
+      "name": "SVG Metaball (Goo) Threshold Filter",
+      "origin": "original",
+      "used_in": [
+        "blobs-merge"
+      ],
+      "usage_count": 2,
+      "evidence": [
+        "references/metaphor-blobs-merge/src/ink.tsx:37",
+        "references/metaphor-blobs-merge/src/ink.tsx:38",
+        "references/metaphor-blobs-merge/src/blobs.tsx:86",
+        "references/metaphor-blobs-merge/src/blobs.tsx:92",
+        "references/metaphor-blobs-merge/src/blobs.tsx:102",
+        "references/metaphor-blobs-merge/src/timeline.ts:81-84"
+      ],
+      "type": "SVG feGaussianBlur + feColorMatrix alpha threshold",
+      "radius_px": [
+        1.2,
+        16
+      ],
+      "timing_s": 16.82,
+      "falloff": "stdDeviation keyed between 1.2 and 16 from 9.0 s to 25.82 s, linear between keys; alpha row 22 -9 (alpha above 0.41 becomes ink)",
+      "helps_when": "Abstract ink blobs fuse and split like liquid",
+      "shimmers_when": "Do not apply to text or UI cards: corners melt",
+      "preview": "previews/blur-svg-gooey-merge.png",
+      "code": "<feGaussianBlur in=\"SourceGraphic\" stdDeviation={blur.toFixed(2)} result=\"blur\" />\n<feColorMatrix in=\"blur\" type=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9\" result=\"goo\" />"
+    }
+  ]
+}

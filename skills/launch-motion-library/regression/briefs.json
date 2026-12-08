@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "verified_on": "2026-12-04",
+  "purpose": "Fixed set of 3 test briefs used to benchmark new models or skill changes objectively without shifting the goalpost.",
+  "briefs": [
+    {
+      "id": "brief-01-b2b-saas-en",
+      "language": "English",
+      "duration_s": 18.0,
+      "subject": "AI meeting notes & action tracker for product teams",
+      "required_elements": [
+        "1 opening + 3 body + 1 ending (ending-logo-part-dock)",
+        "At least 1 light/dark polarity flip across shots",
+        "1 smooth bowed-Bezier cursor click causing a visible UI state change (+60 ms)",
+        "1 strictly locked counter + chart plate (0.0 px drift, >= 0.3 s pre-roll, >= 1.0 s post-roll)"
+      ],
+      "expected_checks": {
+        "check_script": "PASS",
+        "check_structure": "PASS",
+        "check_camera_budget": "PASS (<= 2 zooms, >= 3 motion families)",
+        "check_locked_plate": "PASS (0.0 px drift)",
+        "check_no_sliced_content": "PASS",
+        "check_cursor": "PASS",
+        "check_composition": "PASS (hero >= 50%, empty <= 35%, body >= 40 px)",
+        "check_shake": "PASS",
+        "check_motion": "PASS (max hold <= 2.2 s)",
+        "clipguard_warnings": 0,
+        "sound_stems": "PASS (<= -7.0 dB relative to music)",
+        "sound_master": "PASS (-14.0 +- 0.5 LUFS, < -1.5 dBTP)",
+        "rubric_min_dimension": 4.0,
+        "rubric_min_average": 4.5
+      }
+    },
+    {
+      "id": "brief-02-community-ru",
+      "language": "Russian",
+      "duration_s": 19.5,
+      "subject": "Practitioner AI community with real expert portraits, live case studies, and conference scale",
+      "required_elements": [
+        "All on-screen captions in clean Russian with local Cyrillic font (zero broken glyphs or per-letter splits)",
+        "Real brand names, titles, and figures kept verbatim from live website",
+        "1 opening (portrait row) + 3 body (light-stage expert trio, interactive case cursor click, locked counter+curve plate) + 1 ending (ending-logo-part-dock)",
+        "Custom generated bespoke icon set (passes check-icons.py)"
+      ],
+      "expected_checks": {
+        "check_script": "PASS",
+        "check_structure": "PASS",
+        "check_camera_budget": "PASS",
+        "check_icons": "PASS",
+        "check_locked_plate": "PASS (0.0 px drift)",
+        "check_no_sliced_content": "PASS",
+        "check_cursor": "PASS",
+        "check_composition": "PASS",
+        "check_shake": "PASS",
+        "check_motion": "PASS",
+        "clipguard_warnings": 0,
+        "sound_stems": "PASS",
+        "sound_master": "PASS",
+        "rubric_min_dimension": 4.0,
+        "rubric_min_average": 4.5
+      }
+    },
+    {
+      "id": "brief-03-mobile-feature-en",
+      "language": "English",
+      "duration_s": 16.0,
+      "subject": "Mobile-first voice-to-workflow feature launch",
+      "required_elements": [
+        "Phone-legible typography (>= 40 px everywhere, verified on 390 px contact sheet)",
+        "Clean opening statement + tactile card arrival + locked metric proof + ending-logo-part-dock",
+        "Zero zooms on counters, zero straight-edge wipes, soft ASMR cues only"
+      ],
+      "expected_checks": {
+        "check_script": "PASS",
+        "check_structure": "PASS",
+        "check_camera_budget": "PASS",
+        "check_locked_plate": "PASS (0.0 px drift)",
+        "check_no_sliced_content": "PASS",
+        "check_composition": "PASS",
+        "check_shake": "PASS",
+        "check_motion": "PASS",
+        "clipguard_warnings": 0,
+        "sound_stems": "PASS",
+        "sound_master": "PASS",
+        "rubric_min_dimension": 4.0,
+        "rubric_min_average": 4.5
+      }
+    }
+  ]
+}

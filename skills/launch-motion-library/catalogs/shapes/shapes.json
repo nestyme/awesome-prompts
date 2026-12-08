@@ -1,0 +1,404 @@
+{
+  "version": "5.0-audited",
+  "audited": "2026-12-04",
+  "count_method": "usage_count = number of distinct code lines in the original films (references/<folder>/src) that draw or apply the shape, found with grep and read by hand",
+  "origin_values": "original = seen in the code of an original film; agent-made (not seen in any original) = written by an agent, no original uses it",
+  "brand_marks_policy": "Real company marks and logotypes are excluded and replaced with neutral shapes.",
+  "total": 22,
+  "shapes": [
+    {
+      "id": "shape-metaball-blob-a",
+      "name": "Procedural Ink Blob",
+      "category": "blob",
+      "origin": "original",
+      "used_in": [
+        "blobs-merge"
+      ],
+      "usage_count": 1,
+      "evidence": [
+        "references/metaphor-blobs-merge/src/field.ts:26-47",
+        "references/metaphor-blobs-merge/src/field.ts:79"
+      ],
+      "viewBox": null,
+      "d": null,
+      "generator": "blobPath(rx, ry, rot, rand, points = 28): radius k = 1 + a2 sin(2t + h2) + a3 sin(3t + h3), a2 = 0.04 to 0.10, a3 = 0.02 to 0.06, joined with quadratic curves through midpoints; FIELD = 56 blobs from seed 7",
+      "use": "Ink blobs that gather and fuse through the goo filter (see blur-svg-gooey-merge). The preview image shows an older agent-drawn stand-in path",
+      "preview": "previews/shape-metaball-blob-a.png"
+    },
+    {
+      "id": "shape-metaball-blob-b",
+      "name": "Asymmetric Blob (stand-in path)",
+      "category": "blob",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "usage_count": 0,
+      "evidence": [],
+      "viewBox": "0 0 100 100",
+      "d": "M46 11 C71 6 93 26 88 53 C84 78 65 94 40 89 C16 84 6 63 13 38 C19 18 28 14 46 11 Z",
+      "use": "Static asymmetric blob. The original builds blobs in code instead (see shape-metaball-blob-a)",
+      "preview": "previews/shape-metaball-blob-b.png"
+    },
+    {
+      "id": "shape-focus-ring",
+      "name": "Ring Mark",
+      "category": "ring",
+      "origin": "original",
+      "used_in": [
+        "agent-team",
+        "router"
+      ],
+      "usage_count": 3,
+      "evidence": [
+        "references/agent-team-panels/src/ui.tsx:118",
+        "references/agent-team-panels/src/ui.tsx:119",
+        "references/router-lines-to-cards/src/scenes/Router.tsx:96",
+        "references/router-lines-to-cards/src/scenes/Router.tsx:132"
+      ],
+      "viewBox": "0 0 100 100",
+      "d": "M50 10 A40 40 0 1 1 49.99 10 Z",
+      "stroke": true,
+      "stroke_width": 16,
+      "use": "agent-team: neutral end mark, a ring r 40 with stroke 16 and a center dot r 11; router: thin dial ring r 34 and a lavender circle. Plain flat stroke, no glow",
+      "preview": "previews/shape-focus-ring.png"
+    },
+    {
+      "id": "shape-dashed-orbit-ring",
+      "name": "Rotating Tick Dial",
+      "category": "ring",
+      "origin": "original",
+      "used_in": [
+        "router"
+      ],
+      "usage_count": 1,
+      "evidence": [
+        "references/router-lines-to-cards/src/scenes/Router.tsx:88-102"
+      ],
+      "viewBox": "-80 -80 160 160",
+      "d": null,
+      "parts": "circle r 66 (stroke rgba(255,255,255,0.07), 1.5 px); circle r 34 (rgba(255,255,255,0.4), 1.5 px); 32 tick lines from r 42 to r 47 (rgba(255,255,255,0.3), 1.2 px) in a group rotated t * 18 deg",
+      "use": "Slowly turning dial next to a title on a dark stage. The old dashed ring (dasharray 6 6) is not in any original",
+      "preview": "previews/shape-dashed-orbit-ring.png"
+    },
+    {
+      "id": "shape-cursor-pointer",
+      "name": "Arrow Cursor",
+      "category": "cursor",
+      "origin": "original",
+      "used_in": [
+        "router",
+        "dashboards"
+      ],
+      "usage_count": 2,
+      "evidence": [
+        "references/router-lines-to-cards/src/scenes/Intro.tsx:37",
+        "references/dashboard-motion-city/src/kit.tsx:52"
+      ],
+      "viewBox": "0 0 20 25",
+      "d": "M2 1 L2 19 L6.5 15 L9.5 22 L12.5 20.7 L9.6 14 L15.5 14 Z",
+      "stroke": true,
+      "alt": {
+        "film": "dashboards",
+        "viewBox": "0 0 28 34",
+        "d": "M3 2 L3 26 L9 20.5 L15.5 31 L19.5 29 L13 18.5 L22 18.5 Z"
+      },
+      "use": "White arrow with a thin black outline (router: stroke 1.3, drop-shadow 0 2px 3px; dashboards: stroke 2.2)",
+      "preview": "previews/shape-cursor-pointer.png"
+    },
+    {
+      "id": "shape-arrow-right",
+      "name": "Send Arrow (up)",
+      "category": "arrow",
+      "origin": "original",
+      "used_in": [
+        "router"
+      ],
+      "usage_count": 1,
+      "evidence": [
+        "references/router-lines-to-cards/src/scenes/Intro.tsx:92"
+      ],
+      "viewBox": "0 0 24 24",
+      "d": "M12 19 V5 M5.5 11.5 L12 5 L18.5 11.5",
+      "stroke": true,
+      "stroke_width": 1.8,
+      "use": "Send button arrow in a prompt field. The old right-pointing arrow path is not in any original",
+      "preview": "previews/shape-arrow-right.png"
+    },
+    {
+      "id": "shape-arrow-curved",
+      "name": "Curved Callout Arrow",
+      "category": "arrow",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "usage_count": 0,
+      "evidence": [],
+      "viewBox": "0 0 100 60",
+      "d": "M10 48 Q45 8 88 22 M78 14 L89 22 L77 31",
+      "stroke": true,
+      "use": "Points a label at a UI element",
+      "preview": "previews/shape-arrow-curved.png"
+    },
+    {
+      "id": "shape-bezier-connector",
+      "name": "Cubic Wire with Draw-On",
+      "category": "connector",
+      "origin": "original",
+      "used_in": [
+        "node-graph",
+        "router"
+      ],
+      "usage_count": 4,
+      "evidence": [
+        "references/node-graph-agent-cursor/src/scenes.tsx:388",
+        "references/node-graph-agent-cursor/src/scenes.tsx:685",
+        "references/router-lines-to-cards/src/scenes/Router.tsx:147",
+        "references/router-lines-to-cards/src/scenes/Router.tsx:233"
+      ],
+      "viewBox": "0 0 1920 1080",
+      "d": "M688 440 C 900 440, 980 520, 1188 430",
+      "stroke": true,
+      "stroke_width": 6,
+      "use": "Wires between graph nodes (node-graph: strokeDasharray 420 with dashoffset draw-on) and router lines (pathLength 1, dasharray '1 1', dashoffset 1 - p)",
+      "preview": "previews/shape-bezier-connector.png"
+    },
+    {
+      "id": "shape-elbow-connector",
+      "name": "Orthogonal Rounded Elbow Wire",
+      "category": "connector",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "usage_count": 0,
+      "evidence": [],
+      "viewBox": "0 0 120 60",
+      "d": "M8 14 L52 14 Q60 14 60 22 L60 38 Q60 46 68 46 L112 46",
+      "stroke": true,
+      "use": "Right-angle pipeline wire",
+      "preview": "previews/shape-elbow-connector.png"
+    },
+    {
+      "id": "shape-dotted-grid-tile",
+      "name": "Dot Grid (CSS background)",
+      "category": "grid",
+      "origin": "original",
+      "used_in": [
+        "router",
+        "dashboards"
+      ],
+      "usage_count": 3,
+      "evidence": [
+        "references/router-lines-to-cards/src/scenes/Chrome.tsx:6-7",
+        "references/router-lines-to-cards/src/scenes/Chrome.tsx:23-24",
+        "references/dashboard-motion-city/src/product.tsx:318",
+        "references/dashboard-motion-city/src/kit.tsx:39-40"
+      ],
+      "viewBox": null,
+      "d": null,
+      "css": "router: radial-gradient(circle at 10px 10px, color 1.6px, transparent 2.3px), tile 20 px; dashboards: radial-gradient(#e3dfd6 1.1px, transparent 1.2px), tile 18 px, and radial-gradient(#ddd9cf 1.15px, transparent 1.25px), tile 22 px",
+      "use": "Quiet dot texture on the stage or paper",
+      "preview": "previews/shape-dotted-grid-tile.png"
+    },
+    {
+      "id": "shape-line-grid-tile",
+      "name": "Line Grid (CSS background)",
+      "category": "grid",
+      "origin": "original",
+      "used_in": [
+        "node-graph"
+      ],
+      "usage_count": 1,
+      "evidence": [
+        "references/node-graph-agent-cursor/src/pieces.tsx:19-20"
+      ],
+      "viewBox": null,
+      "d": null,
+      "css": "linear-gradient(#2A2A2A 1px, transparent 1px), linear-gradient(90deg, #2A2A2A 1px, transparent 1px); backgroundSize 92px 92px",
+      "use": "Node editor canvas grid",
+      "preview": "previews/shape-line-grid-tile.png"
+    },
+    {
+      "id": "shape-aperture-iris",
+      "name": "Six-Blade Aperture",
+      "category": "aperture",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "usage_count": 0,
+      "evidence": [],
+      "viewBox": "0 0 100 100",
+      "d": "M50 8 L76 26 L76 74 L50 92 L24 74 L24 26 Z M50 28 A22 22 0 1 1 49.99 28 Z",
+      "stroke": true,
+      "use": "Camera lens motif",
+      "preview": "previews/shape-aperture-iris.png"
+    },
+    {
+      "id": "shape-four-point-spark",
+      "name": "Four-Point Star",
+      "category": "star",
+      "origin": "original",
+      "used_in": [
+        "agent-team"
+      ],
+      "usage_count": 2,
+      "evidence": [
+        "references/agent-team-panels/src/ui.tsx:136",
+        "references/agent-team-panels/src/ui.tsx:175"
+      ],
+      "viewBox": "0 0 100 100",
+      "d": "M50 6 C58 30 70 42 94 50 C70 58 58 70 50 94 C42 70 30 58 6 50 C30 42 42 30 50 6Z",
+      "alt": {
+        "viewBox": "0 0 24 24",
+        "d": "M12 3.5l2 6.5 6.5 2-6.5 2-2 6.5-2-6.5-6.5-2 6.5-2z"
+      },
+      "use": "agent-team: body of the star agent character (fill #8b4cf6, stroke 14, round joins) and a small spark icon",
+      "preview": "previews/shape-four-point-spark.png"
+    },
+    {
+      "id": "shape-rounded-pill-bar",
+      "name": "Pill Bar",
+      "category": "pill",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "usage_count": 0,
+      "evidence": [],
+      "viewBox": "0 0 120 36",
+      "d": "M18 4 L102 4 A14 14 0 0 1 102 32 L18 32 A14 14 0 0 1 18 4 Z",
+      "stroke": true,
+      "use": "Neutral pill shape. The old used_in 'ending-logo-part-dock' points to a folder that does not exist",
+      "preview": "previews/shape-rounded-pill-bar.png"
+    },
+    {
+      "id": "shape-chart-sparkline",
+      "name": "Rising Line Chart",
+      "category": "chart",
+      "origin": "original",
+      "used_in": [
+        "dashboards",
+        "agent-team"
+      ],
+      "usage_count": 2,
+      "evidence": [
+        "references/dashboard-motion-city/src/product.tsx:210",
+        "references/agent-team-panels/src/scenes/Collage.tsx:176"
+      ],
+      "viewBox": "0 0 120 70",
+      "d": "M4 60 L30 40 L55 48 L90 16 L116 22",
+      "stroke": true,
+      "stroke_width": 6,
+      "use": "dashboards: small line chart in a card (stroke #d7a0b8); agent-team: polyline that gains points in 6 steps (Math.floor(grow * 6)) while its card stays put",
+      "preview": "previews/shape-chart-sparkline.png"
+    },
+    {
+      "id": "shape-chart-area-fill",
+      "name": "Area Chart Silhouette",
+      "category": "chart",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "usage_count": 0,
+      "evidence": [],
+      "viewBox": "0 0 120 60",
+      "d": "M8 50 L28 44 L48 46 L70 30 L92 22 L112 10 L112 56 L8 56 Z",
+      "use": "Filled area under a chart line",
+      "preview": "previews/shape-chart-area-fill.png"
+    },
+    {
+      "id": "shape-parallelogram-chip",
+      "name": "Skewed Chip (CSS)",
+      "category": "container",
+      "origin": "original",
+      "used_in": [
+        "node-graph"
+      ],
+      "usage_count": 2,
+      "evidence": [
+        "references/node-graph-agent-cursor/src/pieces.tsx:86",
+        "references/node-graph-agent-cursor/src/pieces.tsx:100"
+      ],
+      "viewBox": null,
+      "d": null,
+      "css": "skewX(-16deg) scale(s), borderRadius 16, padding 10px 16px, fontSize 26, weight 800; inner content skewX(16deg)",
+      "use": "Agent and user tags in a node graph. Built with CSS skew, not an SVG path (see 3d-skew-kinetic-chip)",
+      "preview": "previews/shape-parallelogram-chip.png"
+    },
+    {
+      "id": "shape-waveform-bars",
+      "name": "Voice Pill Waveform Marks",
+      "category": "audio",
+      "origin": "original",
+      "used_in": [
+        "voice-typing"
+      ],
+      "usage_count": 1,
+      "evidence": [
+        "references/voice-typing-waveform/src/pill.tsx:5-13"
+      ],
+      "viewBox": null,
+      "d": null,
+      "generator": "11 marks; envelope [0.08, 0.1, 0.16, 0.42, 0.7, 1, 0.78, 0.5, 0.22, 0.1, 0.08]; height = max(0.075, envelope * (0.55 + 0.45 * noise(t * 9 + i * 1.7)) * 0.62 * level) of the pill height",
+      "use": "Live voice level inside a dark pill",
+      "preview": "previews/shape-waveform-bars.png"
+    },
+    {
+      "id": "shape-squircle-avatar",
+      "name": "Superellipse Avatar Frame",
+      "category": "container",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "usage_count": 0,
+      "evidence": [],
+      "viewBox": "0 0 100 100",
+      "d": "M50 4 C84 4 96 16 96 50 C96 84 84 96 50 96 C16 96 4 84 4 50 C4 16 16 4 50 4 Z",
+      "use": "Rounded-square avatar frame. The originals use round avatars (borderRadius 50 %, references/agent-team-panels/src/ui.tsx:107)",
+      "preview": "previews/shape-squircle-avatar.png"
+    },
+    {
+      "id": "shape-check-badge",
+      "name": "Checkmark",
+      "category": "icon",
+      "origin": "original",
+      "used_in": [
+        "dashboards",
+        "agent-team"
+      ],
+      "usage_count": 3,
+      "evidence": [
+        "references/dashboard-motion-city/src/kit.tsx:17",
+        "references/agent-team-panels/src/ui.tsx:188",
+        "references/agent-team-panels/src/ui.tsx:194"
+      ],
+      "viewBox": "0 0 24 24",
+      "d": "M8 12.5l3 3 5-6",
+      "stroke": true,
+      "alt": {
+        "film": "agent-team",
+        "viewBox": "0 0 20 20",
+        "d": "M3 10.5l4.5 4.5L17 5"
+      },
+      "use": "Static check in a badge or menu (agent-team: stroke #22a35a, 2.4 px). The originals do not stroke-draw the check",
+      "preview": "previews/shape-check-badge.png"
+    },
+    {
+      "id": "shape-canvas-light-cone",
+      "name": "Beam Trapezoid",
+      "category": "canvas",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "usage_count": 0,
+      "evidence": [],
+      "viewBox": "0 0 100 100",
+      "d": "M44 10 L56 10 L86 92 L14 92 Z",
+      "use": "Trapezoid beam shape. night-liftoff has no beam cone; its lights are canvas radial-gradient blobs (references/canvas-night-liftoff/src/paint.ts:23-36, 210-219)",
+      "preview": "previews/shape-canvas-light-cone.png"
+    },
+    {
+      "id": "shape-neutral-mark-hex",
+      "name": "Neutral Hexagon Mark",
+      "category": "brand-neutral",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "usage_count": 0,
+      "evidence": [],
+      "viewBox": "0 0 100 100",
+      "d": "M50 8 L88 29 L88 71 L50 92 L12 71 L12 29 Z M50 28 L70 39 L70 61 L50 72 L30 61 L30 39 Z",
+      "use": "Stand-in logo mark for templates",
+      "preview": "previews/shape-neutral-mark-hex.png"
+    }
+  ]
+}

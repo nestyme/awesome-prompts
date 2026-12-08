@@ -1,0 +1,366 @@
+{
+  "version": "5.0-audited",
+  "audited": "2026-12-04",
+  "count_method": "usage_count = number of distinct code lines in the original films (references/<folder>/src) that apply the technique, found with grep and read by hand. Helper definitions are not counted as uses.",
+  "origin_values": "original = seen in the code of an original film; agent-made (not seen in any original) = written by an agent, no original uses it",
+  "total": 11,
+  "rotations": [
+    {
+      "id": "3d-foldable-hinge-unfold",
+      "name": "Foldable Hinge Unfold",
+      "origin": "original",
+      "used_in": [
+        "foldable-duo"
+      ],
+      "usage_count": 3,
+      "evidence": [
+        "references/foldable-phone-unfold/src/scenes/fold.tsx:265",
+        "references/foldable-phone-unfold/src/scenes/fold.tsx:292",
+        "references/foldable-phone-unfold/src/scenes/fold.tsx:293",
+        "references/foldable-phone-unfold/src/scenes/fold.tsx:28-49",
+        "references/foldable-phone-unfold/src/timeline.ts:27"
+      ],
+      "perspective_px": 1600,
+      "transform_style": "preserve-3d",
+      "backface": "hidden",
+      "origin_point": "right center of the left half (the hinge seam), pushed out by DEPTH/2 = 7 px",
+      "angles": {
+        "rotateY": [
+          180,
+          0
+        ]
+      },
+      "duration_s": 0.5,
+      "frames_30fps": 15,
+      "easing": "hand keys every 0.05 s (180, 168, 124, 108, 97, 82, 70, 58, 36, 14, 0), linear between keys",
+      "story": "The cover of a folded phone opens like a book from shut (180 deg) to flat (0 deg) between 2.6 s and 3.1 s",
+      "preview": "previews/3d-foldable-hinge-unfold.png",
+      "code": "style={{ transformStyle: 'preserve-3d', transformOrigin: 'right center', transform: `translateZ(${DEPTH / 2}px) rotateY(${hinge}deg) translateZ(${-DEPTH / 2}px)` }} // DEPTH = 14, parent perspective: 1600"
+    },
+    {
+      "id": "3d-phone-tilt-settle",
+      "name": "Phone Perspective Tilt Settle",
+      "origin": "original",
+      "used_in": [
+        "foldable-duo"
+      ],
+      "usage_count": 1,
+      "evidence": [
+        "references/foldable-phone-unfold/src/scenes/phone.tsx:13",
+        "references/foldable-phone-unfold/src/scenes/phone.tsx:34",
+        "references/foldable-phone-unfold/src/scenes/phone.tsx:45",
+        "references/foldable-phone-unfold/src/timeline.ts:57"
+      ],
+      "perspective_px": 1500,
+      "transform_style": "flat",
+      "backface": "visible",
+      "origin_point": "center (default)",
+      "angles": {
+        "rotateX": [
+          13,
+          5
+        ],
+        "rotateY": [
+          -17,
+          -7
+        ],
+        "rotateZ": [
+          5,
+          1.5
+        ],
+        "scale": [
+          1.02,
+          0.98
+        ]
+      },
+      "duration_s": 1.483,
+      "frames_30fps": 44,
+      "easing": "glide-in-out",
+      "story": "One phone screen drifts into place and straightens while it moves from (338, 478) to (378, 446)",
+      "preview": "previews/3d-phone-tilt-settle.png",
+      "code": "transform: `translate3d(${x - 338}px, ${y - 478}px, 0) rotateX(${mix(13, 5, p)}deg) rotateY(${mix(-17, -7, p)}deg) rotateZ(${mix(5, 1.5, p)}deg) scale(${mix(1.02, 0.98, p)})` // p = tween(t, [10.517, 12.0], 0, 1, GLIDE)"
+    },
+    {
+      "id": "3d-tent-mode-dual-lean",
+      "name": "Tent Stand: Two Halves Leaning",
+      "origin": "original",
+      "used_in": [
+        "foldable-duo"
+      ],
+      "usage_count": 3,
+      "evidence": [
+        "references/foldable-phone-unfold/src/scenes/tent.tsx:17",
+        "references/foldable-phone-unfold/src/scenes/tent.tsx:22",
+        "references/foldable-phone-unfold/src/scenes/tent.tsx:38",
+        "references/foldable-phone-unfold/src/scenes/tent.tsx:47",
+        "references/foldable-phone-unfold/src/scenes/tent.tsx:55",
+        "references/foldable-phone-unfold/src/scenes/tent.tsx:66"
+      ],
+      "perspective_px": 1300,
+      "transform_style": "preserve-3d",
+      "backface": "visible",
+      "origin_point": "50% 0 (top ridge) for each half",
+      "angles": {
+        "rotateY": [
+          26,
+          22
+        ],
+        "rotateX_static": {
+          "back_half": -30,
+          "front_half": 30
+        }
+      },
+      "duration_s": 1.5,
+      "frames_30fps": 45,
+      "easing": "linear (tween with (q) => q)",
+      "story": "A phone stands as a tent: two halves hinged at the top lean -30 and +30 deg, the whole tent turns slowly from 26 to 22 deg",
+      "preview": "previews/3d-tent-mode-dual-lean.png",
+      "code": "// group: transformStyle 'preserve-3d', transform: `rotateY(${mix(26, 22, p)}deg)`\n// halves: transformOrigin '50% 0', transform: `rotateX(${-lean}deg)` and `rotateX(${lean}deg)`, lean = 30"
+    },
+    {
+      "id": "3d-backface-card-flip",
+      "name": "Two-Sided Device Spin-In (front and back faces)",
+      "origin": "original",
+      "used_in": [
+        "foldable-duo"
+      ],
+      "usage_count": 4,
+      "evidence": [
+        "references/foldable-phone-unfold/src/scenes/fold.tsx:57",
+        "references/foldable-phone-unfold/src/scenes/fold.tsx:58",
+        "references/foldable-phone-unfold/src/scenes/fold.tsx:159",
+        "references/foldable-phone-unfold/src/scenes/fold.tsx:210",
+        "references/foldable-phone-unfold/src/scenes/fold.tsx:225",
+        "references/foldable-phone-unfold/src/scenes/fold.tsx:226",
+        "references/foldable-phone-unfold/src/scenes/fold.tsx:297"
+      ],
+      "perspective_px": 1600,
+      "transform_style": "preserve-3d",
+      "backface": "hidden",
+      "origin_point": "center",
+      "angles": {
+        "rotateY": [
+          125,
+          0
+        ],
+        "rotateZ": [
+          24,
+          0
+        ]
+      },
+      "duration_s": 1.05,
+      "frames_30fps": 32,
+      "easing": "rotateY: 1 - (1 - p) ** 2.6 over 0 to 1.05 s; rotateZ: 1 - (1 - p) ** 2.4 over 0 to 0.62 s",
+      "story": "The folded phone arrives back first and turns to face the camera. Each face sits at translateZ(DEPTH/2) with backfaceVisibility hidden; the back face adds rotateY(180deg)",
+      "preview": "previews/3d-backface-card-flip.png",
+      "code": "// front: { backfaceVisibility: 'hidden', transform: `translateZ(${DEPTH / 2}px)` }\n// back:  { backfaceVisibility: 'hidden', transform: `rotateY(180deg) translateZ(${DEPTH / 2}px)` }\nconst rotateY = mix(125, 0, spin); // spin = tween(t, [0, 1.05], 0, 1, easeOut(2.6))"
+    },
+    {
+      "id": "3d-card-pitch-settle",
+      "name": "Card Pitch-In Settle (rotateX)",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "usage_count": 0,
+      "evidence": [],
+      "perspective_px": 1200,
+      "transform_style": "preserve-3d",
+      "backface": "visible",
+      "origin_point": "50% 100% (bottom edge)",
+      "angles": {
+        "rotateX": [
+          18,
+          0
+        ]
+      },
+      "duration_s": 0.55,
+      "frames_30fps": 17,
+      "easing": "expo-out",
+      "story": "Tilts a card upright from 18 deg to flat 0 deg. No original does this; the agent-made folder references/ref-tilt has a similar tilt",
+      "preview": "previews/3d-card-pitch-settle.png",
+      "code": "style={{ perspective: 1200, transformOrigin: '50% 100%', transform: `rotateX(${((1 - p) * 18).toFixed(2)}deg)` }}"
+    },
+    {
+      "id": "3d-depth-extrude-edges",
+      "name": "Device Edge Thickness (side strips)",
+      "origin": "original",
+      "used_in": [
+        "foldable-duo"
+      ],
+      "usage_count": 2,
+      "evidence": [
+        "references/foldable-phone-unfold/src/scenes/fold.tsx:15",
+        "references/foldable-phone-unfold/src/scenes/fold.tsx:68-84"
+      ],
+      "perspective_px": 1600,
+      "transform_style": "preserve-3d",
+      "backface": "visible",
+      "origin_point": "each long side of a half",
+      "angles": {
+        "rotateY_static": [
+          -90,
+          90
+        ]
+      },
+      "duration_s": null,
+      "frames_30fps": null,
+      "easing": "static (the strips turn with the device)",
+      "story": "Two 14 px strips stand at -90 and +90 deg on the long sides of each half, so the folded phone reads as a solid body when it turns edge on",
+      "preview": "previews/3d-depth-extrude-edges.png",
+      "code": "{ position: 'absolute', left: left - DEPTH / 2, width: DEPTH, background: 'linear-gradient(90deg, #101114, #3a3b44 50%, #101114)', transform: `rotateY(${rotate}deg)` } // DEPTH = 14, rotate = -90 or 90"
+    },
+    {
+      "id": "3d-parallax-z-stack",
+      "name": "Layered Depth Stack (translateZ)",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "usage_count": 0,
+      "evidence": [],
+      "perspective_px": 1400,
+      "transform_style": "preserve-3d",
+      "backface": "visible",
+      "origin_point": "50% 50%",
+      "angles": {
+        "rotateX": [
+          4,
+          0
+        ],
+        "rotateY": [
+          -6,
+          0
+        ]
+      },
+      "duration_s": 0.75,
+      "frames_30fps": 23,
+      "easing": "expo-out",
+      "story": "Separates layers along Z. No original uses translateZ layering",
+      "preview": "previews/3d-parallax-z-stack.png",
+      "code": "style={{ transform: `translateZ(${layerZ}px)` }}"
+    },
+    {
+      "id": "3d-skew-kinetic-chip",
+      "name": "Skewed Chip or Wordmark with Counter-Skewed Label",
+      "origin": "original",
+      "used_in": [
+        "node-graph"
+      ],
+      "usage_count": 11,
+      "evidence": [
+        "references/node-graph-agent-cursor/src/pieces.tsx:60",
+        "references/node-graph-agent-cursor/src/pieces.tsx:86",
+        "references/node-graph-agent-cursor/src/pieces.tsx:100",
+        "references/node-graph-agent-cursor/src/scenes.tsx:100",
+        "references/node-graph-agent-cursor/src/scenes.tsx:106",
+        "references/node-graph-agent-cursor/src/scenes.tsx:109",
+        "references/node-graph-agent-cursor/src/scenes.tsx:128",
+        "references/node-graph-agent-cursor/src/scenes.tsx:134",
+        "references/node-graph-agent-cursor/src/scenes.tsx:942",
+        "references/node-graph-agent-cursor/src/scenes.tsx:1128",
+        "references/node-graph-agent-cursor/src/scenes.tsx:1131"
+      ],
+      "perspective_px": 0,
+      "transform_style": "flat",
+      "backface": "visible",
+      "origin_point": "center",
+      "angles": {
+        "skewX_static": [
+          -12,
+          -14,
+          -16,
+          -18
+        ],
+        "counter_skewX": [
+          12,
+          14,
+          16
+        ]
+      },
+      "duration_s": null,
+      "frames_30fps": null,
+      "easing": "static (the skew does not animate)",
+      "story": "Slanted chips and wordmarks; inner labels get the opposite skew so letters stand upright",
+      "preview": "previews/3d-skew-kinetic-chip.png",
+      "code": "<div style={{ transform: `skewX(-16deg) scale(${scale})`, borderRadius: 16 }}><div style={{ transform: 'skewX(16deg)' }}>{label}</div></div>"
+    },
+    {
+      "id": "3d-skew-stage-cant",
+      "name": "Static SkewY Ground Band",
+      "origin": "original",
+      "used_in": [
+        "node-graph"
+      ],
+      "usage_count": 1,
+      "evidence": [
+        "references/node-graph-agent-cursor/src/scenes.tsx:1022"
+      ],
+      "perspective_px": 0,
+      "transform_style": "flat",
+      "backface": "visible",
+      "origin_point": "center (default)",
+      "angles": {
+        "skewY_static": -4
+      },
+      "duration_s": null,
+      "frames_30fps": null,
+      "easing": "static (no settle)",
+      "story": "A 220 px tall ground band under a product shot is slanted -4 deg; it never animates",
+      "preview": "previews/3d-skew-stage-cant.png",
+      "code": "<div style={{ position: 'absolute', left: 0, right: 0, bottom: 180, height: 220, background: '#3E342C', transform: 'skewY(-4deg)' }} />"
+    },
+    {
+      "id": "3d-micro-yaw-orbit",
+      "name": "Micro-Yaw Showcase Orbit",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "usage_count": 0,
+      "evidence": [],
+      "perspective_px": 1600,
+      "transform_style": "preserve-3d",
+      "backface": "visible",
+      "origin_point": "50% 50%",
+      "angles": {
+        "rotateX": [
+          6,
+          4
+        ],
+        "rotateY": [
+          -10,
+          10
+        ]
+      },
+      "duration_s": 1.4,
+      "frames_30fps": 42,
+      "easing": "sine-in-out",
+      "story": "Slow turntable turn of a device. The old entry cited video measurements only; no code in any original. Never run it while a number or chart animates",
+      "preview": "previews/3d-micro-yaw-orbit.png",
+      "code": "style={{ perspective: 1600, transform: `rotateX(${mix(6, 4, p)}deg) rotateY(${mix(-10, 10, p)}deg)` }}"
+    },
+    {
+      "id": "3d-card-fan-spread",
+      "name": "Three-Card Fan Spread",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "usage_count": 0,
+      "evidence": [],
+      "perspective_px": 1400,
+      "transform_style": "preserve-3d",
+      "backface": "visible",
+      "origin_point": "50% 80%",
+      "angles": {
+        "rotateY": [
+          -14,
+          0
+        ],
+        "rotateZ": [
+          -4,
+          0
+        ]
+      },
+      "duration_s": 0.65,
+      "frames_30fps": 20,
+      "easing": "expo-out",
+      "story": "Unfans stacked cards into a flat row. The old entry cited video measurements only; no code in any original",
+      "preview": "previews/3d-card-fan-spread.png",
+      "code": "style={{ perspective: 1400, transform: `translateX(${dx}px) rotateY(${(1 - p) * (-14 * slot)}deg) rotateZ(${(1 - p) * (-4 * slot)}deg)` }}"
+    }
+  ]
+}

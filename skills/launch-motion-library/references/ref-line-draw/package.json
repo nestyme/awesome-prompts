@@ -1,0 +1,22 @@
+{
+  "name": "ref-line-draw",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts Film out/still.png --frame=50",
+    "render": "remotion render src/index.ts Film out/film.mp4 --scale=2 --image-format=png"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.508",
+    "@remotion/google-fonts": "4.0.508",
+    "remotion": "4.0.508",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/react": "19.2.7"
+  }
+}

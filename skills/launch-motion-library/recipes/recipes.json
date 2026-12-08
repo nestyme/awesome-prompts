@@ -1,0 +1,95 @@
+{
+  "version": "4.1-light-editorial",
+  "default_ending": "ending-logo-part-dock",
+  "total": 24,
+  "ending_recipes": [
+    "ending-logo-part-dock",
+    "ending-mark-dock-left",
+    "ending-dot-first-lockup",
+    "ending-letters-assemble",
+    "logo-lockup"
+  ],
+  "style": {
+    "body_stage": "paper #F7F6F2, white cards, ink #111111, soft card shadow 0 14px 44px rgba(40,20,10,0.08)",
+    "ending_stage": "flat black #000000, white #FFFFFF text, url #D4D4D8",
+    "type_px": {
+      "caption": 72,
+      "headline_min": 64,
+      "body_min": 48
+    },
+    "hero_width": ">= 55% of frame width",
+    "copy": "neutral sample product copy for the fictional product Pulsecraft (pulsecraft.example)"
+  },
+  "recipes": [
+    {
+      "id": "ending-logo-part-dock",
+      "name": "Approved Default Ending: Logo Part Dock",
+      "role": "ending",
+      "is_default_ending": true,
+      "catalog_citations": [
+        "logo-lockup-split",
+        "blur-line-focus-pull",
+        "cubic-out",
+        "cubic-in-out",
+        "sine-in-out"
+      ],
+      "params": {
+        "svgText": "Raw SVG markup of the real product logo",
+        "markIndices": "Top-level shape/group index array (e.g. [15] for a bar, or omit to use suggestLogoParts)",
+        "partKind": "bar | symbol | dot | letter",
+        "arrivalDirection": "center-pop (default) | left | top",
+        "closingLine": "Short plain-language closing line (<= 7 words), e.g. \"Launch videos your team can ship\"",
+        "urlText": "Product web address (any TLD)",
+        "stagePullback": "1.08 -> 1.00 over 1.0 s inOutSine",
+        "scaleFactor": "6.6 in this recipe (lockup about 57% of frame width; component default 5.2)"
+      },
+      "cues_relative_s": {
+        "barPop": [
+          0.0,
+          0.5
+        ],
+        "barSlide": [
+          0.35,
+          0.85
+        ],
+        "nameOpen": [
+          0.85,
+          1.35
+        ],
+        "closing": 1.35,
+        "url": 1.45,
+        "stagePullback": [
+          0.0,
+          1.0
+        ]
+      },
+      "fallback": "When SVG has < 2 top-level shapes (canSplit=false), gracefully executes whole-logo reveal with 4 px focus-pull and 8 px rise.",
+      "preview_png": "previews/ending-logo-part-dock.png",
+      "preview_mp4": "previews/ending-logo-part-dock.mp4",
+      "source_file": "studio/src/Recipes.tsx"
+    },
+    {"id": "ending-mark-dock-left", "name": "Ending Variant: Mark Docks Left & Wordmark Unfolds Whole", "role": "ending", "catalog_citations": ["logo-lockup-split", "cubic-in-out", "blur-line-focus-pull"], "preview_png": "previews/ending-mark-dock-left.png", "preview_mp4": "previews/ending-mark-dock-left.mp4", "source_file": "studio/src/Recipes.tsx"},
+    {"id": "ending-dot-first-lockup", "name": "Ending Variant: Accent Dot-First Lockup", "role": "ending", "catalog_citations": ["logo-lockup-split", "cubic-in-out", "blur-line-focus-pull"], "preview_png": "previews/ending-dot-first-lockup.png", "preview_mp4": "previews/ending-dot-first-lockup.mp4", "source_file": "studio/src/Recipes.tsx"},
+    {"id": "ending-letters-assemble", "name": "Ending Variant: Whole Word Chunks Assemble", "role": "ending", "catalog_citations": ["cubic-out"], "preview_png": "previews/ending-letters-assemble.png", "preview_mp4": "previews/ending-letters-assemble.mp4", "source_file": "studio/src/Recipes.tsx"},
+    {"id": "logo-lockup", "name": "Whole-Logo Lockup (Fallback)", "role": "ending", "catalog_citations": ["blur-line-focus-pull", "sine-in-out"], "preview_png": "previews/logo-lockup.png", "preview_mp4": "previews/logo-lockup.mp4", "source_file": "studio/src/Recipes.tsx"},
+    {"id": "hook-with-metric", "name": "Opening Hook with Hero Metric", "role": "opening", "camera_lock": true, "catalog_citations": ["agent-team-panels--count-only-after-the-card-stops", "expo-out"], "preview_png": "previews/hook-with-metric.png", "preview_mp4": "previews/hook-with-metric.mp4", "source_file": "studio/src/Recipes.tsx"},
+    {"id": "speaker-portrait-row", "name": "Speaker Portrait Row with Accent Focus Rings", "role": "opening", "catalog_citations": ["shape-focus-ring", "expo-out", "shape-focus-ring"], "preview_png": "previews/speaker-portrait-row.png", "preview_mp4": "previews/speaker-portrait-row.mp4", "source_file": "studio/src/Recipes.tsx"},
+    {"id": "kinetic-statement", "name": "Kinetic Statement on a Full Card (Whole-Line Rise)", "role": "opening", "catalog_citations": ["expo-out", "fx-shadow-card-light"], "preview_png": "previews/kinetic-statement.png", "preview_mp4": "previews/kinetic-statement.mp4", "source_file": "studio/src/Recipes.tsx"},
+    {"id": "list-stagger", "name": "Whole-Row Staggered Feature / Case List", "role": "body", "catalog_citations": ["cubic-out", "fx-shadow-card-light"], "preview_png": "previews/list-stagger.png", "preview_mp4": "previews/list-stagger.mp4", "source_file": "studio/src/Recipes.tsx"},
+    {"id": "screen-with-cursor-tour", "name": "UI Screen with Smooth Cursor Tour & Click", "role": "body", "catalog_citations": ["cursor-smooth", "pointer-arc", "spring-press-release"], "preview_png": "previews/screen-with-cursor-tour.png", "preview_mp4": "previews/screen-with-cursor-tour.mp4", "source_file": "studio/src/Recipes.tsx", "notes": "The button is centered on cursor config.to, so the click lands on it."},
+    {"id": "tilt-reveal", "name": "3D Perspective Card Tilt Settle", "role": "body", "catalog_citations": ["3d-card-pitch-settle", "expo-out"], "preview_png": "previews/tilt-reveal.png", "preview_mp4": "previews/tilt-reveal.mp4", "source_file": "studio/src/Recipes.tsx"},
+    {"id": "counter-and-chart", "name": "Locked-Plate Counters & Rising Bezier Chart", "role": "body", "camera_lock": true, "catalog_citations": ["agent-team-panels--count-only-after-the-card-stops", "shape-chart-sparkline", "expo-out"], "preview_png": "previews/counter-and-chart.png", "preview_mp4": "previews/counter-and-chart.mp4", "source_file": "studio/src/Recipes.tsx"},
+    {"id": "testimonial-card", "name": "Phone-Readable Testimonial Card", "role": "body", "catalog_citations": ["cubic-out", "fx-shadow-card-light"], "preview_png": "previews/testimonial-card.png", "preview_mp4": "previews/testimonial-card.mp4", "source_file": "studio/src/Recipes.tsx"},
+    {"id": "expert-card-trio", "name": "Three-Column Expert Credibility Cards", "role": "body", "catalog_citations": ["cubic-out", "fx-shadow-card-light", "fx-spacing-phone-grid"], "preview_png": "previews/expert-card-trio.png", "preview_mp4": "previews/expert-card-trio.mp4", "source_file": "studio/src/Recipes.tsx"},
+    {"id": "case-study-showcase", "name": "Focused Case Study Showcase (Single S-Curve Zoom)", "role": "body", "catalog_citations": ["sine-in-out", "shape-focus-ring"], "preview_png": "previews/case-study-showcase.png", "preview_mp4": "previews/case-study-showcase.mp4", "source_file": "studio/src/Recipes.tsx"},
+    {"id": "before-after-split", "name": "Whole-Panel Before & After Comparison", "role": "body", "catalog_citations": ["cubic-out", "fx-shadow-card-light"], "preview_png": "previews/before-after-split.png", "preview_mp4": "previews/before-after-split.mp4", "source_file": "studio/src/Recipes.tsx"},
+    {"id": "node-flow-diagram", "name": "Node Flow on Paper with Bezier Wires", "role": "body", "catalog_citations": ["shape-bezier-connector", "cubic-in-out", "cubic-out"], "preview_png": "previews/node-flow-diagram.png", "preview_mp4": "previews/node-flow-diagram.mp4", "source_file": "studio/src/Recipes.tsx"},
+    {"id": "command-bar-search", "name": "Locked-Plate Command Bar Typing & Results", "role": "body", "camera_lock": true, "catalog_citations": ["step-discrete", "cubic-out"], "preview_png": "previews/command-bar-search.png", "preview_mp4": "previews/command-bar-search.mp4", "source_file": "studio/src/Recipes.tsx"},
+    {"id": "notification-stack", "name": "Whole-Card Status Notification Stack", "role": "body", "catalog_citations": ["expo-out", "fx-shadow-card-light"], "preview_png": "previews/notification-stack.png", "preview_mp4": "previews/notification-stack.mp4", "source_file": "studio/src/Recipes.tsx"},
+    {"id": "code-diff-reveal", "name": "Phone-Readable Code Diff Highlight", "role": "body", "catalog_citations": ["cubic-out", "fx-shadow-card-light"], "preview_png": "previews/code-diff-reveal.png", "preview_mp4": "previews/code-diff-reveal.mp4", "source_file": "studio/src/Recipes.tsx"},
+    {"id": "mobile-device-unfold", "name": "3D Dual-Pane Hinge Unfold", "role": "body", "catalog_citations": ["3d-foldable-hinge-unfold", "cubic-in-out"], "preview_png": "previews/mobile-device-unfold.png", "preview_mp4": "previews/mobile-device-unfold.mp4", "source_file": "studio/src/Recipes.tsx", "notes": "Right pane opens from 72 deg away from the camera with perspective(1600px) on the pane itself; no preserve-3d."},
+    {"id": "feature-bento-grid", "name": "Full-Stage 2x2 Feature Bento Grid", "role": "body", "catalog_citations": ["cubic-out", "fx-spacing-phone-grid"], "preview_png": "previews/feature-bento-grid.png", "preview_mp4": "previews/feature-bento-grid.mp4", "source_file": "studio/src/Recipes.tsx"},
+    {"id": "timeline-milestone", "name": "Locked-Plate Milestone Progress Bar", "role": "body", "camera_lock": true, "catalog_citations": ["expo-out", "fx-shadow-card-light"], "preview_png": "previews/timeline-milestone.png", "preview_mp4": "previews/timeline-milestone.mp4", "source_file": "studio/src/Recipes.tsx"},
+    {"id": "voice-waveform-prompt", "name": "Live Voice Waveform & Prompt Card", "role": "body", "catalog_citations": ["shape-waveform-bars", "fx-shadow-card-light"], "preview_png": "previews/voice-waveform-prompt.png", "preview_mp4": "previews/voice-waveform-prompt.mp4", "source_file": "studio/src/Recipes.tsx"}
+  ]
+}

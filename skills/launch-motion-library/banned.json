@@ -1,0 +1,161 @@
+{
+  "version": "4.0-flat",
+  "principle": "Never reveal content with a moving straight mask edge that crosses cards or text, and never dress a launch film in neon/cyberpunk aesthetics (colored glowing outlines, halos, gradient borders, radial spotlight blobs, dark glassmorphism, or cramped dense dark dashboards). Use flat, clean, calm editorial surfaces whose brightness and contrast match the real product site.",
+  "evidence_image": "catalogs/masks/previews/banned-straight-edge-wipe.png",
+  "banned_entries": [
+    {
+      "id": "clip-inset-reveal",
+      "aliases": [
+        "clip-inset-panel-reveal",
+        "straight-edge-card-wipe",
+        "gradient-strip-wipe"
+      ],
+      "status": "banned",
+      "category": "masks",
+      "offending_pattern": "clipPath: inset(0 calc(100% - progress%) 0 0) sweeping horizontally across cards or text, especially paired with a colored/gradient vertical bar on the moving edge",
+      "reason": "Slices cards, avatars, and words literally in half mid-frame (\"Content w...\", \"minutes i...\") for 10+ frames. Looks broken and cheap on both desktop and 390 px mobile feeds. Explicitly rejected by the reviewer.",
+      "use_instead": [
+        "agent-team-panels--pop-card-with-soft-overshoot",
+        "router-lines-to-cards--blur-in-text",
+        "agent-team-panels--stage-color-task-beat"
+      ]
+    },
+    {
+      "id": "clip-inset-panel-reveal",
+      "aliases": [
+        "clip-inset-reveal"
+      ],
+      "status": "banned",
+      "category": "masks",
+      "offending_pattern": "Horizontal or vertical straight-line clip-path inset sweeping across a multi-element UI panel or card grid",
+      "reason": "Produces sliced letterforms and cropped portraits while the mask edge travels across readable content.",
+      "use_instead": [
+        "agent-team-panels--pop-card-with-soft-overshoot",
+        "agent-team-panels--status-to-result-in-one-gesture",
+        "agent-team-panels--stage-color-task-beat"
+      ]
+    },
+    {
+      "id": "hard-vertical-slice-wipe",
+      "aliases": [
+        "clip-wipe-out"
+      ],
+      "status": "banned",
+      "category": "masks",
+      "offending_pattern": "Hard vertical wipe dividing a live UI frame into old and new content mid-sentence",
+      "reason": "Cuts live typography and card frames across a sharp seam; disorienting on small mobile screens.",
+      "use_instead": [
+        "router-lines-to-cards--blur-in-text",
+        "hard cut"
+      ]
+    },
+    {
+      "id": "clip-wipe-out",
+      "aliases": [
+        "hard-vertical-slice-wipe"
+      ],
+      "status": "banned",
+      "category": "masks",
+      "offending_pattern": "Erasing text or UI cards by retracting a straight clipPath inset across them",
+      "reason": "Leaves half-eaten words visible during exit.",
+      "use_instead": [
+        "agent-team-panels--words-leave-and-the-line-closes-the-gap",
+        "agent-team-panels--pop-card-with-soft-overshoot"
+      ]
+    },
+    {
+      "id": "stage-edge-partial-card-peek",
+      "aliases": [],
+      "status": "banned",
+      "category": "composition",
+      "offending_pattern": "Parking or slowly dragging a card so half of it stays cut off by the left or right stage border for more than 2 frames",
+      "reason": "Reads as a broken layout crop rather than intentional framing; caught automatically by check-no-sliced-content.py.",
+      "use_instead": [
+        "agent-team-panels--status-to-result-in-one-gesture",
+        "hard cut"
+      ]
+    },
+    {
+      "id": "neon-glow-halos",
+      "aliases": [
+        "focused-card-rim-glow",
+        "neon-portrait-rings",
+        "cyberpunk-halo"
+      ],
+      "status": "banned",
+      "category": "effects",
+      "offending_pattern": "Colored box-shadow or drop-shadow glows (e.g. 0 0 40px rgba(201,180,244,0.22)), glowing cyan/pink/lilac portrait rings, or luminous rims around dark cards",
+      "reason": "Immediately reads as generic dark AI-slop ('neon style') and was explicitly rejected by the reviewer. Distracts from real photography and typography.",
+      "use_instead": [
+        "fx-flat-focus-emphasis",
+        "fx-hairline-border",
+        "fx-shadow-card-light"
+      ]
+    },
+    {
+      "id": "gradient-border-emphasis",
+      "aliases": [
+        "radial-spotlight-wash",
+        "gradient-accent-frame"
+      ],
+      "status": "banned",
+      "category": "effects",
+      "offending_pattern": "Gradient card borders, multi-color neon border trios (pink + cyan + lilac), or glowing radial-gradient spotlight blobs behind cards",
+      "reason": "Clutters clean editorial framing and turns calm product stories into dark neon dashboards. Explicitly rejected by the reviewer.",
+      "use_instead": [
+        "fx-flat-matte-canvas",
+        "fx-hairline-border"
+      ]
+    },
+    {
+      "id": "dark-glass-neon-dashboard",
+      "aliases": [
+        "backdrop-blur-dark-glass",
+        "dense-dark-panel-grid"
+      ],
+      "status": "banned",
+      "category": "composition",
+      "offending_pattern": "Translucent backdrop-filter: blur() dark glass cards packed wall-to-wall in multi-panel dashboards with glowing outlines",
+      "reason": "Overwhelms the viewer on both desktop and 390 px phone feeds and hides the real product story behind dark synthetic chrome.",
+      "use_instead": [
+        "fx-flat-matte-canvas",
+        "fx-spacing-phone-grid"
+      ]
+    },
+    {
+      "id": "fabricated-real-person-fact",
+      "aliases": [
+        "invented-employer",
+        "misspelled-speaker-name",
+        "wrong-case-author"
+      ],
+      "status": "banned",
+      "category": "facts",
+      "offending_pattern": "Writing real speakers' employers, roles, names, or case authors from memory instead of importing verbatim from a captured live-site site-facts.json snapshot",
+      "reason": "Attributing a real person to a company they do not work for (or misspelling their name) is a fatal factual/reputational error that disqualifies any public film. Enforced automatically by checks/check-facts.py.",
+      "use_instead": [
+        "site-facts.json verbatim import + checks/check-facts.py --raw-site"
+      ]
+    },
+    {
+      "id": "invented-chart-data",
+      "aliases": [
+        "synthetic-growth-curve",
+        "fabricated-metric-series"
+      ],
+      "status": "banned",
+      "category": "facts",
+      "offending_pattern": "Drawing an upward growth chart or monthly data curve whose points are not published on the live product website",
+      "reason": "Fabricated data points mislead viewers. Only animate real published numbers or real chronological milestones from site-facts.json.",
+      "use_instead": [
+        "real site stat counters + verified chronological milestone rail"
+      ]
+    }
+  ],
+  "allowed_exceptions": [
+    {
+      "id": "soft-scroll-bottom-mask",
+      "rule": "Static translucent gradient mask at the top/bottom of a scrolling list container (fade zone only, never a hard moving straight edge slicing focal headlines or cards)."
+    }
+  ]
+}

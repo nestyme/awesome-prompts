@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-style="soft-rounded">
+  <mask id="soft-rounded-link-gap0" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff" stroke="none"/><circle cx="9.31" cy="9.31" r="2.25" fill="#000" stroke="none"/></mask>
+  <circle cx="9.7" cy="14.3" r="5" mask="url(#soft-rounded-link-gap0)"/>
+  <mask id="soft-rounded-link-gap1" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff" stroke="none"/><circle cx="14.69" cy="14.69" r="2.25" fill="#000" stroke="none"/></mask>
+  <circle cx="14.3" cy="9.7" r="5" data-main="1" mask="url(#soft-rounded-link-gap1)"/>
+  <circle cx="20.09" cy="3.91" r="1.12" fill="#e8613c" stroke="none" data-signature="dot"/>
+</svg>

@@ -1,0 +1,18 @@
+# Surface Effects (8 entries)
+
+Audited 2026-12-04. Generated from the .json file next to this one; edit the .json, then regenerate.
+
+Origin: original = seen in the code of an original film; agent-made (not seen in any original) = written by an agent, no original uses it.
+
+Rule: Flat, calm surfaces. No neon glow, no glowing outlines, no gradient borders as emphasis, no dark glass dashboards (house rules).
+
+| ID | Category | Origin | Used in | CSS | Rule | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| `fx-flat-matte-canvas` | surface | original | agent-team, dashboards, node-graph, router | one solid stage color: #fdfdfd and #ededed (agent-team), #f1f2ed (dashboards), #F0EEEA (node-graph), #111111 (router) | One calm solid stage per shot. No colored radial spotlight blobs | `agent-team-panels/src/Root.tsx:32`<br>`agent-team-panels/src/scenes/Create.tsx:38`<br>`dashboard-motion-city/src/kit.tsx:5`<br>`node-graph-agent-cursor/src/theme.ts:14`<br>`router-lines-to-cards/src/timeline.ts:47` |
+| `fx-shadow-card-light` | shadow | original | agent-team | 0 14px 44px rgba(40,20,10,0.08), 0 1px 0 rgba(0,0,0,0.03) (cards); 0 20px 50px rgba(0,0,0,0.12) (reply card); 0 8px 40px rgba(0,0,0,0.05) (panel) | Neutral or warm low-alpha lift. Never a saturated colored glow | `agent-team-panels/src/ui.tsx:73`<br>`agent-team-panels/src/scenes/ChatThread.tsx:60`<br>`agent-team-panels/src/scenes/Create.tsx:39` |
+| `fx-shadow-card-dark` | shadow | original | node-graph | 0 16px 36px rgba(0,0,0,0.35); 0 24px 50px rgba(0,0,0,0.35); 0 16px 30px rgba(0,0,0,0.35) | Black shadow only. No colored rim light or glow | `node-graph-agent-cursor/src/pieces.tsx:246`<br>`node-graph-agent-cursor/src/scenes.tsx:165`<br>`node-graph-agent-cursor/src/scenes.tsx:541` |
+| `fx-flat-focus-emphasis` | focus | agent-made (not seen in any original) | none | active card: border 1.5px solid #111111 (light) or #FFFFFF (dark); inactive siblings opacity 0.42 | Shows the active card with border weight and dimmed neighbours. No halo or glow | none |
+| `fx-hairline-border` | border | original | dashboards, agent-team, foldable-duo | 1px solid #eceae4 (dashboards); 2px solid #e3e3e3 (agent-team); inset 0 0 0 1.5px #2c2d33 (foldable device rim) | Single neutral color. Never a gradient or neon border | `dashboard-motion-city/src/film.tsx:75`<br>`agent-team-panels/src/scenes/Create.tsx:39`<br>`foldable-phone-unfold/src/scenes/fold.tsx:95` |
+| `fx-film-grain-subtle` | grain | original | agent-team, foldable-duo, voice-typing | agent-team: fractalNoise baseFrequency 0.9, numOctaves 2, desaturated, mixBlendMode overlay, opacity 0.22 default (0.35 on bubbles, 0.5 with frequency 1.1 on color squares); foldable: baseFrequency 0.85, mixBlendMode multiply, opacity 0.08 over the whole frame | The best original grains its task bubbles and color squares. Keep the grain static | `agent-team-panels/src/ui.tsx:34-41`<br>`agent-team-panels/src/ui.tsx:56`<br>`agent-team-panels/src/ui.tsx:85`<br>`foldable-phone-unfold/src/Film.tsx:55-61`<br>`voice-typing-waveform/src/scenes/collage.tsx:21` |
+| `fx-depth-parallax-3tier` | depth | agent-made (not seen in any original) | none | background 0.20x, hero 1.0x, foreground 1.08x | Only on scene entrances. Freeze it while a number, chart or typed text animates | none |
+| `fx-spacing-phone-grid` | spacing | agent-made (not seen in any original) | none | outer margin 80 to 120 px, card gap 28 to 36 px, card padding 36 to 48 px, hero width 65 to 88 % of 1920 px | Agent guidance. For comparison, the best original's hero bubble and cards fill 53 to 65 % of the frame width (see the agent-team breakdown) | none |

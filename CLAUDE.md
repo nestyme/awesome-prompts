@@ -100,6 +100,12 @@ to `xai-org/x-algorithm` in `references/algorithm-notes.md` (weights, author
 cold start ≤50k followers, 48 h recommendation window); re-check them against
 the current repo before quoting numbers.
 
+**[launch-motion-library](skills/launch-motion-library/SKILL.md)** (by Dora
+Akulshina, MIT, mirrored from `acooldora/launch-video-skills`) builds product
+launch films in Remotion: site facts → script → shot plan → build → checks.
+Start at its `SKILL.md`; rules and thresholds live in `quality-bar.md`,
+`banned.md` and `checks/`. Fix upstream first, then re-copy.
+
 Prompts in [prompts/](prompts/) are standalone (startup roast, Meta ads
 safe-zones).
 

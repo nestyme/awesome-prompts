@@ -1,0 +1,79 @@
+{
+  "style": {
+    "name": "soft-rounded",
+    "displaySize": 40,
+    "snap": true,
+    "strokeWidth": 1.7999999999999998,
+    "strokePx": 3,
+    "cornerRadius": 3.5,
+    "cap": "round",
+    "join": "round",
+    "signature": {
+      "type": "dot",
+      "corner": "top-right"
+    },
+    "accent": "#e8613c"
+  },
+  "icons": [
+    {
+      "name": "calendar",
+      "motif": "calendar",
+      "file": "calendar.svg"
+    },
+    {
+      "name": "people",
+      "motif": "people",
+      "file": "people.svg"
+    },
+    {
+      "name": "chat",
+      "motif": "chat",
+      "file": "chat.svg"
+    },
+    {
+      "name": "chart",
+      "motif": "chart",
+      "file": "chart.svg"
+    },
+    {
+      "name": "star",
+      "motif": "star",
+      "file": "star.svg"
+    },
+    {
+      "name": "link",
+      "motif": "link",
+      "file": "link.svg"
+    },
+    {
+      "name": "spark",
+      "motif": "spark",
+      "file": "spark.svg"
+    },
+    {
+      "name": "bell",
+      "motif": "bell",
+      "file": "bell.svg"
+    },
+    {
+      "name": "search",
+      "motif": "search",
+      "file": "search.svg"
+    },
+    {
+      "name": "check",
+      "motif": "check",
+      "file": "check.svg"
+    },
+    {
+      "name": "arrow",
+      "motif": "arrow",
+      "file": "arrow.svg"
+    },
+    {
+      "name": "lock",
+      "motif": "lock",
+      "file": "lock.svg"
+    }
+  ]
+}

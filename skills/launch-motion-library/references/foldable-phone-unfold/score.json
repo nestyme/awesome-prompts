@@ -1,0 +1,42 @@
+{
+  "about": "The music plan and its cue grid. The picture reads timings from src/timeline.ts; this file keeps the sound beats the cuts were built against. No audio ships with the reference.",
+  "bpm": 95,
+  "key": "C sharp minor",
+  "firstBeat": 0.026,
+  "bars": { "groove": 2, "main": 3, "end": 2 },
+  "styles": [
+    "swung future beats hip-hop instrumental",
+    "95 BPM",
+    "C sharp minor",
+    "punchy kick, crisp snare on 2 and 4, swung 16th hi-hats",
+    "gritty sub bass with glides between C sharp and G sharp",
+    "bright plucked keys, short pitched vocal chops as an instrument, no words",
+    "dry, loud, modern"
+  ],
+  "negative": ["lyrics", "sung words", "spoken word", "rap", "long reverb", "risers", "cinematic", "slow intro"],
+  "sections": [
+    {
+      "name": "Groove",
+      "bars": 2,
+      "direction": "full groove from the very first beat, no intro; in the last two beats the drums and hats drop out and only the sub bass holds"
+    },
+    {
+      "name": "Main",
+      "bars": 3,
+      "direction": "a crash and the full groove return on the very first beat, plucked keys answer the bass, a pitched vocal chop every two bars"
+    },
+    {
+      "name": "End",
+      "bars": 2,
+      "direction": "one more beat of groove, then a final hit on beat 2 with a short tail, then complete silence"
+    }
+  ],
+  "cues": [
+    { "at": 4.42, "what": "low-pass closes over the groove (18 kHz to 320 Hz by 4.72s) under the zoom onto the list" },
+    { "at": 5.079, "what": "downbeat: the groove snaps back with a crash, just after the row press" },
+    { "at": 5.175, "what": "one bright off-grid paper swish as the panes push and the note opens" },
+    { "at": 13.29, "what": "first end hit, on the cut to the tent" },
+    { "at": 13.605, "what": "second end hit, 5 dB down, as the mark lands on the end card" },
+    { "at": 14.5, "what": "a high ring fades out from 14.25s; silence from here to the end" }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "version": "5.0-audited",
+  "audited": "2026-12-04",
+  "count_method": "usage_count = number of distinct code lines in the original films (references/<folder>/src) that apply the technique, found with grep and read by hand. Helper definitions are not counted as uses.",
+  "origin_values": "original = seen in the code of an original film; agent-made (not seen in any original) = written by an agent, no original uses it",
+  "total": 7,
+  "active": 5,
+  "banned": 2,
+  "masks": [
+    {
+      "id": "list-edge-fade-mask",
+      "name": "List Bottom Fade Mask",
+      "status": "active",
+      "origin": "original",
+      "used_in": [
+        "foldable-duo"
+      ],
+      "usage_count": 4,
+      "evidence": [
+        "references/foldable-phone-unfold/src/ui.tsx:291",
+        "references/foldable-phone-unfold/src/screens/phone-note.tsx:37",
+        "references/foldable-phone-unfold/src/screens/today.tsx:114",
+        "references/foldable-phone-unfold/src/screens/wide.tsx:146",
+        "references/foldable-phone-unfold/src/screens/wide.tsx:305"
+      ],
+      "shape": "CSS linear-gradient maskImage: opaque to 78 %, transparent at 96 %",
+      "direction": "static, bottom edge only",
+      "duration_s": 0,
+      "frames_30fps": 0,
+      "easing": "static",
+      "rule": "Static soft fade at the bottom of a list inside a phone screen; the mask never moves",
+      "preview": "previews/list-edge-fade-mask.png",
+      "code": "export const LIST_FADE = 'linear-gradient(to bottom, #000 0%, #000 78%, transparent 96%)';\nstyle={{ maskImage: LIST_FADE }}"
+    },
+    {
+      "id": "radial-grid-tint-mask",
+      "name": "Drifting Radial Mask on a Dot Grid",
+      "status": "active",
+      "origin": "original",
+      "used_in": [
+        "router"
+      ],
+      "usage_count": 1,
+      "evidence": [
+        "references/router-lines-to-cards/src/scenes/Chrome.tsx:12",
+        "references/router-lines-to-cards/src/scenes/Chrome.tsx:26",
+        "references/router-lines-to-cards/src/scenes/Chrome.tsx:27",
+        "references/router-lines-to-cards/src/Root.tsx:20"
+      ],
+      "shape": "three radial-gradient ellipses (520x300, 600x260, 420x300 px), #000 at center to transparent at 70 %",
+      "direction": "ellipse centers drift 9 px per second and sway on slow sines",
+      "duration_s": null,
+      "frames_30fps": null,
+      "easing": "continuous drift (t * 9 px)",
+      "rule": "Shows the dot grid only in a few soft patches so the background breathes; it never cuts a card or text",
+      "preview": "previews/radial-grid-tint-mask.png",
+      "code": "const drift = t * 9;\nconst tintMask = `radial-gradient(ellipse 520px 300px at ${520 + drift}px ${360 + Math.sin(t * 0.4) * 60}px, #000 0%, transparent 70%), radial-gradient(ellipse 600px 260px at ${1500 - drift}px ${700 + Math.cos(t * 0.3) * 80}px, #000 0%, transparent 70%), radial-gradient(ellipse 420px 300px at ${1150 + drift * 0.5}px 200px, #000 0%, transparent 70%)`;\nstyle={{ maskImage: tintMask, WebkitMaskImage: tintMask }}"
+    },
+    {
+      "id": "odometer-digit-slot-mask",
+      "name": "Single-Digit Odometer Slot Mask",
+      "status": "active",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "usage_count": 0,
+      "evidence": [],
+      "shape": "overflow: hidden around one digit, height 1.05 em",
+      "direction": "vertical roll",
+      "duration_s": 0.6,
+      "frames_30fps": 18,
+      "easing": "expo-out",
+      "rule": "Only for tabular digits while the card and camera stay locked. No original uses a digit slot; the originals count numbers with plain text (for example references/agent-team-panels/src/scenes/Collage.tsx:33)",
+      "preview": "previews/odometer-digit-slot-mask.png",
+      "code": "<span style={{ display: 'inline-block', overflow: 'hidden', height: '1.05em', fontVariantNumeric: 'tabular-nums' }}>{digitStrip}</span>"
+    },
+    {
+      "id": "spotlight-svg-cutout",
+      "name": "SVG Dim Mask with a Card Cutout",
+      "status": "active",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "usage_count": 0,
+      "evidence": [],
+      "shape": "SVG <mask>: white full frame, black rounded rect over the focus card",
+      "direction": "static",
+      "duration_s": 0.5,
+      "frames_30fps": 15,
+      "easing": "sine-in-out (dim opacity only)",
+      "rule": "Dims the background while the focus card stays whole. Do not add a glow to the cutout",
+      "preview": "previews/spotlight-svg-cutout.png",
+      "code": "<svg><defs><mask id=\"spot\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><rect x={fx} y={fy} width={fw} height={fh} rx=\"18\" fill=\"black\"/></mask></defs><rect width=\"100%\" height=\"100%\" fill=\"rgba(0,0,0,0.62)\" mask=\"url(#spot)\"/></svg>"
+    },
+    {
+      "id": "rounded-card-clip-container",
+      "name": "Rounded Card Clip (borderRadius + overflow hidden)",
+      "status": "active",
+      "origin": "original",
+      "used_in": [
+        "agent-team",
+        "dashboards",
+        "foldable-duo"
+      ],
+      "usage_count": 13,
+      "evidence": [
+        "references/agent-team-panels/src/ui.tsx:55",
+        "references/agent-team-panels/src/ui.tsx:73",
+        "references/agent-team-panels/src/ui.tsx:107",
+        "references/agent-team-panels/src/scenes/ChatThread.tsx:16",
+        "references/dashboard-motion-city/src/film.tsx:75",
+        "references/dashboard-motion-city/src/film.tsx:94",
+        "references/dashboard-motion-city/src/kit.tsx:82",
+        "references/foldable-phone-unfold/src/scenes/fold.tsx:117",
+        "references/foldable-phone-unfold/src/scenes/fold.tsx:130",
+        "references/foldable-phone-unfold/src/scenes/fold.tsx:141",
+        "references/foldable-phone-unfold/src/scenes/phone.tsx:54",
+        "references/foldable-phone-unfold/src/scenes/tent.tsx:70",
+        "references/foldable-phone-unfold/src/scenes/tent.tsx:73"
+      ],
+      "shape": "static rounded frame; radii seen: 18, 22, 28 px on cards, 50 % on round avatars",
+      "direction": "static",
+      "duration_s": 0,
+      "frames_30fps": 0,
+      "easing": "static",
+      "rule": "Static container clip for cards, bubbles, screens and avatars. It never moves across content",
+      "preview": "previews/rounded-card-clip-container.png",
+      "code": "style={{ position: 'absolute', inset: 0, borderRadius: radius, background: bg, boxShadow: '0 14px 44px rgba(40,20,10,0.08), 0 1px 0 rgba(0,0,0,0.03)', overflow: 'hidden' }} // radius default 22"
+    },
+    {
+      "id": "clip-inset-reveal",
+      "name": "Straight-Edge Clip-Inset Wipe [BANNED]",
+      "status": "banned",
+      "origin": "original (seen once), banned by the reviewer",
+      "used_in": [
+        "voice-typing"
+      ],
+      "usage_count": 1,
+      "evidence": [
+        "references/voice-typing-waveform/src/scenes/collage.tsx:109"
+      ],
+      "banned_by": "banned.json clip-inset-reveal",
+      "shape": "moving clipPath: inset(0 X% 0 0)",
+      "direction": "right edge moves left across the frame",
+      "duration_s": null,
+      "frames_30fps": null,
+      "easing": "n/a",
+      "rule": "HARD BANNED by the reviewer. The voice-typing original wipes a full-frame background sheet this way; do not copy it. A moving straight edge slices cards and words",
+      "preview": "previews/banned-straight-edge-wipe.png",
+      "code": "// BANNED: do not use\n// clipPath: `inset(0 ${wipe * 100}% 0 0)`"
+    },
+    {
+      "id": "clip-inset-panel-reveal",
+      "name": "Straight-Edge Panel Sweep Wipe [BANNED]",
+      "status": "banned",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "usage_count": 0,
+      "evidence": [],
+      "banned_by": "banned.json clip-inset-panel-reveal",
+      "shape": "moving horizontal or vertical clip-path edge across a UI panel",
+      "direction": "horizontal or vertical sweep",
+      "duration_s": null,
+      "frames_30fps": null,
+      "easing": "n/a",
+      "rule": "HARD BANNED. Let the panel appear whole instead (fade, rise or scale)",
+      "preview": "previews/banned-straight-edge-wipe.png",
+      "code": "// BANNED: do not use"
+    }
+  ]
+}

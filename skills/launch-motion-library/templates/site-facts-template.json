@@ -1,0 +1,43 @@
+{
+  "source_url": "https://product.example/",
+  "captured_on": "2026-12-04",
+  "bundle_file": "index.html",
+  "people": [
+    {
+      "slug": "alex-mercer",
+      "name": "Alex Mercer",
+      "role": "Head of Engineering",
+      "company": "Northwind Labs",
+      "photo": "site/alex-mercer.jpg"
+    }
+  ],
+  "cases": [
+    {
+      "slug": "automated-release-notes",
+      "company": "Northwind Labs",
+      "title": "Automated release notes from pull requests",
+      "author": "Alex Mercer",
+      "role": "Head of Engineering",
+      "metric": "4x faster weekly shipping",
+      "description": "How Northwind Labs generates launch changelogs directly from merged pull requests.",
+      "photo": "site/alex-mercer.jpg"
+    }
+  ],
+  "stats": [
+    {
+      "value": "50+",
+      "label": "engineering teams in production"
+    },
+    {
+      "value": "12 000+",
+      "label": "monthly releases shipped"
+    }
+  ],
+  "conferences": [
+    {
+      "date": "April 2026",
+      "caption": "Spring release showcase"
+    }
+  ],
+  "chart_series": []
+}

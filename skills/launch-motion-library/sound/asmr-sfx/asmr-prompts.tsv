@@ -1,0 +1,10 @@
+tap	0.5	Very soft single fingertip tap on a smooth surface, clean studio recording, silent background, no room noise, ASMR, gentle, light and dry, high and delicate	
+click	0.5	Tiny delicate soft mouse click, clean studio recording, silent background, no noise, ASMR, very light and rounded, not sharp	lowpass=f=5500
+whoosh	1.0	Extremely light airy cloth swish, a soft breath of air, clean studio recording, silent background, no noise, ASMR, gentle and smooth, no bass	afftdn=nr=26:nf=-50
+swipe	0.8	Very gentle silky slide of a soft card on a smooth desk, clean studio recording, silent background, no noise, ASMR, smooth and light, no scratchy sound	afftdn=nr=28:nf=-50
+pop	0.5	Soft tiny bubble pop, clean studio recording, silent background, ASMR, gentle, round and light	
+key	0.5	Single very soft quiet keyboard key press, rubber dome, clean studio recording, silent background, no noise, ASMR, light and muted, not clicky	highpass=f=450,lowpass=f=5000
+chime	1.6	Tiny soft glass chime with gentle decay, clean studio recording, silent background, ASMR, delicate and airy	lowpass=f=6500
+air	1.2	Very soft gentle airy shimmer swell that fades out, clean studio recording, silent background, no noise, ASMR, light and smooth, no bass, no impact	afftdn=nr=30:nf=-50
+sparkle	1.0	Very soft tiny sparkle of three light glass tones, clean studio recording, silent background, no noise, ASMR, delicate and quiet	lowpass=f=6000
+toast	0.8	Soft felt piano single note with a gentle pluck, quiet, close, warm, delicate, clean studio recording, silent background	

@@ -1,0 +1,138 @@
+{
+  "version": "5.0-audited",
+  "audited": "2026-12-04",
+  "origin_values": "original = seen in the code of an original film; agent-made (not seen in any original) = written by an agent, no original uses it",
+  "total": 8,
+  "rule": "Flat, calm surfaces. No neon glow, no glowing outlines, no gradient borders as emphasis, no dark glass dashboards (house rules).",
+  "effects": [
+    {
+      "id": "fx-flat-matte-canvas",
+      "name": "Flat Solid Stage",
+      "category": "surface",
+      "origin": "original",
+      "used_in": [
+        "agent-team",
+        "dashboards",
+        "node-graph",
+        "router"
+      ],
+      "evidence": [
+        "references/agent-team-panels/src/Root.tsx:32",
+        "references/agent-team-panels/src/scenes/Create.tsx:38",
+        "references/dashboard-motion-city/src/kit.tsx:5",
+        "references/node-graph-agent-cursor/src/theme.ts:14",
+        "references/router-lines-to-cards/src/timeline.ts:47"
+      ],
+      "css": "one solid stage color: #fdfdfd and #ededed (agent-team), #f1f2ed (dashboards), #F0EEEA (node-graph), #111111 (router)",
+      "rule": "One calm solid stage per shot. No colored radial spotlight blobs",
+      "preview": "previews/fx-flat-matte-canvas.png"
+    },
+    {
+      "id": "fx-shadow-card-light",
+      "name": "Soft Warm Card Shadow (light stage)",
+      "category": "shadow",
+      "origin": "original",
+      "used_in": [
+        "agent-team"
+      ],
+      "evidence": [
+        "references/agent-team-panels/src/ui.tsx:73",
+        "references/agent-team-panels/src/scenes/ChatThread.tsx:60",
+        "references/agent-team-panels/src/scenes/Create.tsx:39"
+      ],
+      "css": "0 14px 44px rgba(40,20,10,0.08), 0 1px 0 rgba(0,0,0,0.03) (cards); 0 20px 50px rgba(0,0,0,0.12) (reply card); 0 8px 40px rgba(0,0,0,0.05) (panel)",
+      "rule": "Neutral or warm low-alpha lift. Never a saturated colored glow",
+      "preview": "previews/fx-shadow-card-light.png"
+    },
+    {
+      "id": "fx-shadow-card-dark",
+      "name": "Card Shadow (dark stage)",
+      "category": "shadow",
+      "origin": "original",
+      "used_in": [
+        "node-graph"
+      ],
+      "evidence": [
+        "references/node-graph-agent-cursor/src/pieces.tsx:246",
+        "references/node-graph-agent-cursor/src/scenes.tsx:165",
+        "references/node-graph-agent-cursor/src/scenes.tsx:541"
+      ],
+      "css": "0 16px 36px rgba(0,0,0,0.35); 0 24px 50px rgba(0,0,0,0.35); 0 16px 30px rgba(0,0,0,0.35)",
+      "rule": "Black shadow only. No colored rim light or glow",
+      "preview": "previews/fx-shadow-card-dark.png"
+    },
+    {
+      "id": "fx-flat-focus-emphasis",
+      "name": "Focus by Dimming Siblings",
+      "category": "focus",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "evidence": [],
+      "css": "active card: border 1.5px solid #111111 (light) or #FFFFFF (dark); inactive siblings opacity 0.42",
+      "rule": "Shows the active card with border weight and dimmed neighbours. No halo or glow",
+      "preview": "previews/fx-flat-focus-emphasis.png"
+    },
+    {
+      "id": "fx-hairline-border",
+      "name": "Thin Neutral Border",
+      "category": "border",
+      "origin": "original",
+      "used_in": [
+        "dashboards",
+        "agent-team",
+        "foldable-duo"
+      ],
+      "evidence": [
+        "references/dashboard-motion-city/src/film.tsx:75",
+        "references/agent-team-panels/src/scenes/Create.tsx:39",
+        "references/foldable-phone-unfold/src/scenes/fold.tsx:95"
+      ],
+      "css": "1px solid #eceae4 (dashboards); 2px solid #e3e3e3 (agent-team); inset 0 0 0 1.5px #2c2d33 (foldable device rim)",
+      "rule": "Single neutral color. Never a gradient or neon border",
+      "preview": "previews/fx-hairline-border.png"
+    },
+    {
+      "id": "fx-film-grain-subtle",
+      "name": "Paper Grain (feTurbulence)",
+      "category": "grain",
+      "origin": "original",
+      "used_in": [
+        "agent-team",
+        "foldable-duo",
+        "voice-typing"
+      ],
+      "evidence": [
+        "references/agent-team-panels/src/ui.tsx:34-41",
+        "references/agent-team-panels/src/ui.tsx:56",
+        "references/agent-team-panels/src/ui.tsx:85",
+        "references/foldable-phone-unfold/src/Film.tsx:55-61",
+        "references/voice-typing-waveform/src/scenes/collage.tsx:21"
+      ],
+      "css": "agent-team: fractalNoise baseFrequency 0.9, numOctaves 2, desaturated, mixBlendMode overlay, opacity 0.22 default (0.35 on bubbles, 0.5 with frequency 1.1 on color squares); foldable: baseFrequency 0.85, mixBlendMode multiply, opacity 0.08 over the whole frame",
+      "rule": "The best original grains its task bubbles and color squares. Keep the grain static",
+      "preview": "previews/fx-film-grain-subtle.png"
+    },
+    {
+      "id": "fx-depth-parallax-3tier",
+      "name": "Three-Layer Parallax",
+      "category": "depth",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "evidence": [],
+      "css": "background 0.20x, hero 1.0x, foreground 1.08x",
+      "rule": "Only on scene entrances. Freeze it while a number, chart or typed text animates",
+      "preview": "previews/fx-depth-parallax-3tier.png"
+    },
+    {
+      "id": "fx-spacing-phone-grid",
+      "name": "1920x1080 Spacing Grid",
+      "category": "spacing",
+      "origin": "agent-made (not seen in any original)",
+      "used_in": [],
+      "evidence": [],
+      "css": "outer margin 80 to 120 px, card gap 28 to 36 px, card padding 36 to 48 px, hero width 65 to 88 % of 1920 px",
+      "rule": "Agent guidance. For comparison, the best original's hero bubble and cards fill 53 to 65 % of the frame width (see the agent-team breakdown)",
+      "preview": "previews/fx-spacing-phone-grid.png"
+    }
+  ]
+}
