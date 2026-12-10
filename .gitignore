@@ -17,3 +17,6 @@ skills/*/screencasts/
 # almost-paid skill state (user ids, campaign logs)
 skills/almost-paid/cohorts/
 skills/almost-paid/campaigns.md
+
+# super-users skill state (run outputs with user-level data)
+skills/super-users/runs/

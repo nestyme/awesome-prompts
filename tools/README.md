@@ -59,6 +59,7 @@ Legend: **offline** = no network/keys, runs anywhere · **net** = calls an API �
 | Tool | Type | One-liner | Key flags |
 |---|---|---|---|
 | [`cohort_value.py`](cohort_value.py) | offline | "Almost paid" cohort CSV/JSON → per-segment size, net ARPPU (refunds subtracted), expected revenue at labelled assumed/measured conversion, discount cost on organic payers, priority; renders the almost-paid dashboard and per-segment send lists. | `--arppu [platform=]x --refund-rate --conversion seg=r --discount seg=d --holdout --exclude-hours --dashboard --csv-dir` |
+| [`superuser_stats.py`](superuser_stats.py) | offline | Super-user statistics, stdlib only: `compare` (per-feature rates with Wilson CI, lift, odds ratio, Fisher exact p, Benjamini–Hochberg q, verdict), `sweep` (best "N+ times" threshold by Youden's J), `channels` (super users per 1,000 new users by source, each vs the rest), `power` (users per arm for a lift, or the lift a sample can detect). | `compare --a --b --features --threshold col=N` · `sweep --feature` · `channels --channel-col --flag-col` · `power --baseline --lift/--n --weekly-new` |
 
 ## Env keys (only for `key` tools)
 `GEMINI_API_KEY` (gen_image) · `FAL_KEY` (gen_video) · `POSTIZ_API_KEY` + optional `POSTIZ_BASE_URL` (schedule_post).

@@ -82,6 +82,17 @@ dashboard with an offer per segment, and hands off to the user's own sender
 behind a dry-run/confirm gate. Its state (`brief.md`, `cohorts/`,
 `campaigns.md`) is product-specific and gitignored.
 
+**[super-users](skills/super-users/SKILL.md)** is a standalone growth skill,
+the upstream of almost-paid: define super users (pays + returns + time, two
+28-day windows), connect analytics + billing + source code, compare them with
+people who left one row per person, find first-week signals and test them
+(`tools/superuser_stats.py compare` / `sweep`: Fisher exact, Wilson CI,
+Benjamini–Hochberg; replicate on the next cohort), nudge near-misses behind a
+holdout (`power` for sample size), and rank sources by super users per 1,000
+new users (`channels`). Stats method in `references/stats.md`, attribution
+playbook in `references/attribution.md`. Read-only; its state (`brief.md`,
+`runs/`) is product-specific and gitignored.
+
 **[capcut-edit](skills/capcut-edit/SKILL.md)** is the editing step for
 person-on-camera videos when the final cut happens in CapCut desktop: the
 agent writes a copy of the CapCut project (drafts are plain JSON) with cuts on
@@ -111,7 +122,7 @@ safe-zones).
 
 ## Tools ([tools/](tools/README.md))
 
-14 composable Python CLIs the skills call on demand. **Uniform contract**: CLI
+15 composable Python CLIs the skills call on demand. **Uniform contract**: CLI
 flags and/or JSON on stdin → exactly ONE JSON envelope on stdout
 (`{"ok", "tool", "data"|"error"}`), logs to stderr, exit 0/1/2. Field aliases
 from any collector (TikTokApi / yt-dlp / instaloader) are normalized, so tools
@@ -124,7 +135,7 @@ pipe into each other. Full map + canonical chains: [tools/README.md](tools/READM
 | Decompose | `decompose_video` (keyframes + thumb-stop + transcript) |
 | Trends | `trending_sounds` (Creative Center; falls back to WebFetch) |
 | Generate | `gen_image` (Gemini), `gen_video` (Kling/fal.ai), `caption_composite` (PIL, safe margins), `render_video` (Remotion: **hook ≤3s + demo**) |
-| Growth (offline) | `cohort_value` (almost-paid segments → size, expected revenue, discount cost, dashboard) |
+| Growth (offline) | `cohort_value` (almost-paid segments → size, expected revenue, discount cost, dashboard), `superuser_stats` (group differences with Fisher + BH, threshold sweep, per-1,000 by source, A/B power) |
 | Distribute/QA | `safe_zones` (bands/crop/thumbnail), `schedule_post` (Postiz, **--dry-run default**, AI-disclosure on) |
 
 Canonical chain: `tiktok_account` → `account_stats` (median/signals) →
